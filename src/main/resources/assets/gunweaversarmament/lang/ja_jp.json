@@ -1,0 +1,17 @@
+{
+  "itemGroup.gunweaversarmament": "Gunweaver's Armament",
+
+  "school.gunweaversarmament.gunweaving": "銃織り",
+
+  "attribute.gunweaversarmament.gunweaving_spell_power": "銃織り魔法の威力",
+  "attribute.gunweaversarmament.gunweaving_magic_resist": "銃織り魔法耐性",
+
+  "material.gunweaversarmament.gunweaving_rune": "銃織りのルーン",
+
+  "item.gunweaversarmament.arcane_round_type_reagent": "秘術の実包型試薬",
+  "item.gunweaversarmament.gunweaving_rune": "銃織りのルーン",
+  "item.gunweaversarmament.gunweaving_upgrade_orb": "銃織りのアップグレードオーブ",
+
+  "death.attack.gunweaving_spell": "%1$sは撃ち抜かれた",
+  "death.attack.gunweaving_spell.player": "%1$sは%2$sによって撃ち抜かれた"
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gunweaversarmament:item/gunweaving_rune"
+  }
+}

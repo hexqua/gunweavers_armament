@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gunweaversarmament:item/arcane_round_type_reagent"
+  }
+}
