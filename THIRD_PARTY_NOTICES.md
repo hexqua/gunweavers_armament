@@ -1,6 +1,5 @@
 # Third-Party Notices
 
-This project contains third-party assets. Each asset is used under its original license.
+There are currently no third-party assets to list. If third-party assets are added, this file records their sources, authors, and applicable license terms.
 
-| File(s)                                                        | Source | Author | License | Notes           |
-|----------------------------------------------------------------|---|---|---|-----------------|
+The NeoForge mod development template notice is provided in [TEMPLATE_LICENSE.txt](TEMPLATE_LICENSE.txt).

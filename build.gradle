@@ -1,0 +1,209 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.149'
+    id 'idea'
+}
+
+apply from: 'scripts/text-encoding.gradle'
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+sourceSets.main.resources {
+    srcDir('src/generated/resources')
+
+    exclude('**/.cache/**')
+}
+
+sourceSets {
+    // IDEA と Gradle の両方で Jewelry 付きの実行構成を分離する。
+    devIrons {
+        java.setSrcDirs([])
+        resources.setSrcDirs([])
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+repositories {
+    maven {
+        url = uri('https://code.redspace.io/releases')
+        content { includeGroup 'io.redspace' }
+    }
+    maven {
+        url = uri('https://maven.theillusivec4.top/')
+        content { includeGroup 'top.theillusivec4.curios' }
+    }
+    maven {
+        url = uri('https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/')
+        content { includeGroup 'software.bernie.geckolib' }
+    }
+    maven {
+        url = uri('https://api.modrinth.com/maven')
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+def gameTestDirectory = layout.buildDirectory.dir('gametest/base')
+def gameTestIronsDirectory = layout.buildDirectory.dir('gametest/irons')
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        clientIrons {
+            client()
+            sourceSet = sourceSets.devIrons
+            gameDirectory = file('run-irons')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'gunweaversarmament.gametest.expectJewelry', 'true'
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = gameTestDirectory.get().asFile
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        gameTestServerIrons {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.devIrons
+            gameDirectory = gameTestIronsDirectory.get().asFile
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'gunweaversarmament.gametest.expectJewelry', 'true'
+        }
+
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+    devIronsRuntimeClasspath.extendsFrom runtimeClasspath
+}
+
+dependencies {
+    implementation "io.redspace:irons_spellbooks:${irons_spells_version}"
+    implementation("io.redspace:irons_artifice:${irons_artifice_version}") {
+        // Artifice が同梱する Companion を NeoForge の Jar-in-Jar から読み込む。
+        exclude group: 'dev.ryanhcode.sable-companion'
+    }
+    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+
+    // 配布先では依存 MOD が要求する前提。開発環境ではここで揃える。
+    runtimeOnly "io.redspace:irons_lib:${irons_lib_version}"
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    runtimeOnly "maven.modrinth:playeranimator:${playeranimator_modrinth_version_id}"
+
+    localRuntime "maven.modrinth:jei:${jei_modrinth_version_id}"
+    localRuntime "maven.modrinth:jade:${jade_modrinth_version_id}"
+    localRuntime "maven.modrinth:moonlight:${moonlight_modrinth_version_id}"
+    localRuntime "maven.modrinth:Adega8YN:${target_dummy_modrinth_version_id}"
+
+    compileOnly "io.redspace:irons_jewelry:${irons_jewelry_version}"
+    devIronsRuntimeOnly "io.redspace:irons_jewelry:${irons_jewelry_version}"
+    devIronsRuntimeOnly "io.redspace:atlas_api:${atlas_api_version}"
+}
+
+def cleanGameTestWorld = tasks.register('cleanGameTestWorld', Delete) {
+    delete gameTestDirectory.map { it.dir('world') }
+}
+def cleanGameTestIronsWorld = tasks.register('cleanGameTestIronsWorld', Delete) {
+    delete gameTestIronsDirectory.map { it.dir('world') }
+}
+tasks.named('runGameTestServer') { dependsOn cleanGameTestWorld }
+tasks.named('runGameTestServerIrons') { dependsOn cleanGameTestIronsWorld }
+
+tasks.named('jar', Jar) {
+    from('LICENSE', 'ASSETS_LICENSE.md', 'TEMPLATE_LICENSE.txt', 'THIRD_PARTY_NOTICES.md')
+    exclude('jp/aquafactory/gunweaversarmament/gametest/**')
+    exclude('data/gunweaversarmament/structure/gametest/**')
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            irons_spells_version   : irons_spells_version,
+            irons_artifice_version : irons_artifice_version,
+            geckolib_version       : geckolib_version,
+            irons_jewelry_version  : irons_jewelry_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url = uri('repo')
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
