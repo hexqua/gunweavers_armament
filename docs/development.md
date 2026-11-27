@@ -14,8 +14,21 @@ macOS / Linux では `./gradlew` を使用します。ビルドした JAR は `b
 - [gradle.properties](../gradle.properties) でバージョンと配布ファイル ID を固定します。[build.gradle](../build.gradle) は開発時の依存と実行構成を、[neoforge.mods.toml](../src/main/templates/META-INF/neoforge.mods.toml) は配布時の必須・任意依存を定義します。
 - 必須の Spellbooks、Artifice、GeckoLib はコンパイルと実行の両方で参照できます。IDEA の Gradle ソース取得を有効にしているため、依存元が公開しているソース JAR から実装を確認できます。Iron's Lib、Curios、playerAnimator は必須 MOD の前提として開発環境に追加しています。
 - 全開発構成に JEI、Jade、MmmMmmMmmMmm と、その前提の Moonlight Lib が入ります。JEI が使う Mezz Config は固定した JEI の JAR に同梱されています。
-- Jewelry はコンパイル時に参照でき、Irons 構成の実行時に Atlas API と一緒に追加されます。
-- 依存を更新したら、標準・Irons 両構成の直接依存、推移依存、同梱 MOD の NeoForge 要件を確認し、最も高い下限を `neo_version` に設定します。現在の下限 `21.1.238` は JEI の要求です。
+- Jewelry はコンパイル時に参照でき、Irons と Compat の実行時に Atlas API と一緒に追加されます。
+- 依存を更新したら、標準・Irons・Compat の直接依存、推移依存、同梱 MOD の NeoForge 要件を確認し、最も高い下限を `neo_version` に設定します。現在の下限 `21.1.265` は Artifices Assortie の要求です。
+
+### Compat
+
+Compat は Irons をベースに、外部 MOD との同時使用時のバランスを確認する開発用構成です。以下の MOD と、Armaments の動作に必要な [HazentouveLib 1.0.11](https://www.curseforge.com/minecraft/mc-mods/hazentouvelib/files/8977077) および [Caelus API 7.0.1](https://modrinth.com/mod/caelus/version/KsfI4QsR) を実行時に読み込みます。HazentouveLib は Armaments 1.0.3 との互換性のために固定しています。
+
+| MOD | 固定バージョン |
+| --- | --- |
+| Apprentice's Codex | [1.0.1.1](https://www.curseforge.com/minecraft/mc-mods/apprentices-codex/files/9773393) |
+| Artifices Assortie | [0.2.0](https://www.curseforge.com/minecraft/mc-mods/artifices-assortie/files/9728873) |
+| Arms 'n Artifice: Heavy Artillery | [1.21.1-0.2.2](https://www.curseforge.com/minecraft/mc-mods/arms-n-artifice-heavy-artillery/files/9766444) |
+| Expansion Pack for Iron's Arms 'n Artifice | [1.1.1](https://www.curseforge.com/minecraft/mc-mods/expansion-pack-for-irons-arms-n-artifice/files/9239326) |
+| Hazen's Archaic Hexerei Armaments | [1.0.3](https://www.curseforge.com/minecraft/mc-mods/hazens-archaic-hexerei-armaments/files/8982223) |
+| Q's artifices and additions | [1.3.2](https://www.curseforge.com/minecraft/mc-mods/qs-arms-addon/files/9831881) |
 
 ## Gradle タスク
 
@@ -23,7 +36,9 @@ macOS / Linux では `./gradlew` を使用します。ビルドした JAR は `b
 | --- | --- |
 | `build` | ビルド、文字コード検査、配布 JAR の生成 |
 | `runClient` / `runClientIrons` | 標準／Jewelry 付きクライアントの手動確認。作業ディレクトリは `run/`、`run-irons/` |
+| `runClientCompat` | 外部 MOD と同時使用するクライアントの手動確認。作業ディレクトリは `run-compat/` |
 | `runGameTestServer` / `runGameTestServerIrons` | 標準／Jewelry 付きのサーバー検証。作業ディレクトリは `build/gametest/base/`、`build/gametest/irons/` |
+| `runGameTestServerCompat` | 外部 MOD を含む構成のサーバー検証。作業ディレクトリは `build/gametest/compat/` |
 | `runServer` / `runData` | 標準構成の専用サーバー起動／データ生成 |
 | `neoForgeIdeSync` | IDE 実行構成の生成。Gradle 設定を変えたら IDEA でプロジェクトを再読み込みする |
 | `checkTextEncodingHygiene` | UTF-8、BOM、明らかな文字化けの単独検査 |
