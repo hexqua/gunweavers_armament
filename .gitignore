@@ -1,21 +1,60 @@
+# idea
+
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/**/out/
+.idea/*
+!.idea/inspectionProfiles/
+.idea/inspectionProfiles/*
+!.idea/inspectionProfiles/Project_Default.xml
+
+
+# gradle
+
+build
 .gradle
-**/build/
-!**/src/**/build/
 
-# Ignore Gradle GUI config
-gradle-app.setting
 
-# Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
-!gradle-wrapper.jar
+# other
 
-# Avoid ignore Gradle wrapper properties
-!gradle-wrapper.properties
+run-data/
+.cache/
 
-# Cache of project
-.gradletasknamecache
 
-# Eclipse Gradle plugin generated files
-# Eclipse Core
-.project
-# JDT-specific (Eclipse Java Development Tools)
+# Codex-Search
+
+.tmp*
+tmp
+
+
+# Files from Forge MDK
+
+forge*changelog.txt
+
+
+# Files from Neoforge ModdevGradle Gegerator
+
+.run/
+
+.apt_generated
 .classpath
+.eclipse/
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/**/bin/
+
+.vscode/
+
+.DS_Store
+
+run/
+!**/src/**/run/
+**/src/generated/**/.cache/
+repo/
+!**/src/**/repo/
