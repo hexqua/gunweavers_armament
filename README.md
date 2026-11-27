@@ -7,14 +7,14 @@ Iron's Arms 'n ArtificeとIron's Spells 'n Spellbooksの二つのMODの要素を
 ### ブランチとサポート方針
 
 - 開発ブランチ `main` では Java 21 を使用します。
-- `main` は Minecraft 1.21.1 / NeoForge の主要開発ブランチです。
-- 現在、Minecraft 1.20.1 / Forge の保守・backport 運用は設けていません。
-- `build.gradle` では Java toolchain を 21 に固定していますが、`gradlew.bat` 自体が使う JVM は `JAVA_HOME` または `PATH` に依存します。
+- 開発対象は Minecraft 1.21.1 / NeoForge です。Minecraft 1.20.1 への backport は予定していません。
 
 ## 導入方法
 
-- `mods`配下に`jar`を入れればOKです。
-- 現時点でIron's Spells 'n Spellbooks及びIron's Arms 'n Artifice及びそれの前提MOD以外の前提MODはありません.
+Minecraft 1.21.1 / NeoForge 21.1.238 以降で、本 MOD と依存 MOD の JAR を `mods` フォルダーに入れます。
+
+- 必須は Iron's Spells 'n Spellbooks、Iron's Arms 'n Artifice、GeckoLib と、それらが要求する前提 MOD です。
+- Iron's Gems 'n Jewelry は任意です。導入する場合は Atlas API など、Jewelry が要求する前提 MOD も揃えてください。
 
 ## 不具合報告
 
@@ -23,29 +23,17 @@ Iron's Arms 'n ArtificeとIron's Spells 'n Spellbooksの二つのMODの要素を
 
 ## 開発環境
 
-- Minecraft 1.21.1 / NeoForge 21.1.265 / Java 21
-- MOD ID: `gunweaversarmament`
-- バージョン・依存の正は `gradle.properties` と `build.gradle` です。
+Java 21 と Gradle Wrapper を使用します。MOD ID は `gunweaversarmament` です。
 
-PowerShell では `JDK21_HOME` を設定するか、JDK 21 を `%USERPROFILE%\.jdks` または `%USERPROFILE%\.gradle\jdks` に配置します。
-
-```powershell
-.\scripts\use-java.ps1
-./gradlew.bat build
-./gradlew.bat runGameTestServer
-```
-
-データ生成は `./gradlew.bat runData`、人間による client 確認は `./gradlew.bat runClient`、IDE 実行構成の同期は `./gradlew.bat neoForgeIdeSync` を使います。client の表示・操作は GameTest では検証できません。
-
-`build` では UTF-8・BOM・明らかな文字化けの検査も行います。文書・翻訳の変更時は `./gradlew.bat checkTextEncodingHygiene` で単独実行できます。
+- [開発構成と実行コマンド](docs/development.md)
+- [テスト設計・整理方針](docs/testing-policy.md)
+- [リポジトリの作業ルールとスキル](AGENTS.md)
 
 ## PR 運用
 
 `main` への取り込みはブランチと PR を使い、バージョン更新を含め merge commit に統一します。rebase merge と squash merge は使用しません。
 
-通常の実装・修正は自動検証とローカルレビューを終えた未コミット差分で人間へ引き渡し、人間確認後の明示指示を受けてコミットします。リモート操作の可否は開発環境の共通ルールと作業時の指示に従います。
-
-CI は `PR CI / build` と `PR CI / gametest` を確認する方針です。GameTest の CI 対象は通常構成の `runGameTestServer` のみで追加構成はローカル検証用です。GitHub 側の設定・適用状況は [GitHub PR・Actions 設定](docs/github-pr-protection.md) を参照してください。
+PR では `PR CI / build` と `PR CI / gametest` を確認します。CI の GameTest は標準構成で実行し、Jewelry との連携は対応するローカル構成で検証します。管理者向けの適用手順は [GitHub PR・Actions 設定](docs/github-pr-protection.md) を参照してください。
 
 ## ライセンスや使用について
 
@@ -64,6 +52,6 @@ CI は `PR CI / build` と `PR CI / gametest` を確認する方針です。Game
 
 ### License
 
-- Code: MIT (see `LICENSE`).
-- Original assets created for this project: CC0-1.0 (free to use).
-- Third-party assets: see `THIRD_PARTY_NOTICES.md` for the applicable licenses.
+- コードは [MIT](LICENSE) です。
+- 本プロジェクトのオリジナルアセットは [CC0-1.0](ASSETS_LICENSE.md) です。
+- 第三者のアセットには [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) に記載するライセンスが適用されます。

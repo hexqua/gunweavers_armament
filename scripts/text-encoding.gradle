@@ -24,13 +24,9 @@ def textEncodingHygieneExcludes = [
         'repo/**',
         'out/**',
         'run/**',
+        'run-irons/**',
         'run-data/**',
 ]
-
-def textEncodingMojibakeHeuristicSkips = [
-        // 中国語本文は単純な CJK 断片ヒューリスティックと衝突しやすいため、BOM/UTF-8 検査だけ行う.
-        'src/main/resources/assets/artificesassortie/lang/zh_cn.json',
-] as Set
 
 def textEncodingHygieneRootDir = layout.projectDirectory.asFile
 def textEncodingHygieneRootPath = textEncodingHygieneRootDir.toPath()
@@ -81,11 +77,10 @@ tasks.register('checkTextEncodingHygiene') {
             }
 
             text.readLines().eachWithIndex { line, index ->
-                boolean skipMojibakeHeuristic = textEncodingMojibakeHeuristicSkips.contains(relativePath)
                 boolean hasReplacementCharacter = line.indexOf('\uFFFD') >= 0
                 int fragmentHitCount = suspiciousFragments.count { fragment -> line.contains(fragment) }
-                boolean hasLikelyMojibake = !skipMojibakeHeuristic
-                        && (fragmentHitCount >= 2 || (fragmentHitCount >= 1 && line ==~ halfwidthKatakana))
+                boolean hasLikelyMojibake = fragmentHitCount >= 2
+                        || (fragmentHitCount >= 1 && line ==~ halfwidthKatakana)
 
                 if (hasReplacementCharacter || hasLikelyMojibake) {
                     String excerpt = line.trim()
@@ -109,4 +104,3 @@ tasks.register('checkTextEncodingHygiene') {
 tasks.named('check').configure {
     dependsOn tasks.named('checkTextEncodingHygiene')
 }
-
