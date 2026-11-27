@@ -55,6 +55,7 @@ bin/
 
 run/
 run-irons/
+run-compat/
 !**/src/**/run/
 **/src/generated/**/.cache/
 repo/

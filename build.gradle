@@ -27,6 +27,11 @@ sourceSets {
         resources.setSrcDirs([])
         runtimeClasspath += sourceSets.main.output
     }
+    devCompat {
+        java.setSrcDirs([])
+        resources.setSrcDirs([])
+        runtimeClasspath += sourceSets.main.output
+    }
 }
 
 repositories {
@@ -46,6 +51,10 @@ repositories {
         url = uri('https://api.modrinth.com/maven')
         content { includeGroup 'maven.modrinth' }
     }
+    maven {
+        url = uri('https://www.cursemaven.com')
+        content { includeGroup 'curse.maven' }
+    }
 }
 
 base {
@@ -56,6 +65,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 def gameTestDirectory = layout.buildDirectory.dir('gametest/base')
 def gameTestIronsDirectory = layout.buildDirectory.dir('gametest/irons')
+def gameTestCompatDirectory = layout.buildDirectory.dir('gametest/compat')
 
 neoForge {
     version = project.neo_version
@@ -79,6 +89,14 @@ neoForge {
             systemProperty 'gunweaversarmament.gametest.expectJewelry', 'true'
         }
 
+        clientCompat {
+            client()
+            sourceSet = sourceSets.devCompat
+            gameDirectory = file('run-compat')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'gunweaversarmament.gametest.expectJewelry', 'true'
+        }
+
         server {
             server()
             programArgument '--nogui'
@@ -95,6 +113,14 @@ neoForge {
             type = 'gameTestServer'
             sourceSet = sourceSets.devIrons
             gameDirectory = gameTestIronsDirectory.get().asFile
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'gunweaversarmament.gametest.expectJewelry', 'true'
+        }
+
+        gameTestServerCompat {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.devCompat
+            gameDirectory = gameTestCompatDirectory.get().asFile
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             systemProperty 'gunweaversarmament.gametest.expectJewelry', 'true'
         }
@@ -121,6 +147,7 @@ neoForge {
 configurations {
     runtimeClasspath.extendsFrom localRuntime
     devIronsRuntimeClasspath.extendsFrom runtimeClasspath
+    devCompatRuntimeClasspath.extendsFrom devIronsRuntimeClasspath
 }
 
 dependencies {
@@ -144,6 +171,15 @@ dependencies {
     compileOnly "io.redspace:irons_jewelry:${irons_jewelry_version}"
     devIronsRuntimeOnly "io.redspace:irons_jewelry:${irons_jewelry_version}"
     devIronsRuntimeOnly "io.redspace:atlas_api:${atlas_api_version}"
+
+    devCompatRuntimeOnly "curse.maven:apprentices-codex-1450885:${apprentices_codex_curseforge_file_id}"
+    devCompatRuntimeOnly "curse.maven:artifices-assortie-1796239:${artifices_assortie_curseforge_file_id}"
+    devCompatRuntimeOnly "curse.maven:arms-n-artifice-heavy-artillery-1777174:${heavy_artillery_curseforge_file_id}"
+    devCompatRuntimeOnly "curse.maven:expansion-pack-for-irons-arms-n-artifice-1684245:${artifice_expansion_curseforge_file_id}"
+    devCompatRuntimeOnly "curse.maven:hazens-archaic-hexerei-armaments-1693767:${hexerei_armaments_curseforge_file_id}"
+    devCompatRuntimeOnly "curse.maven:qs-arms-addon-1785778:${qs_arms_addon_curseforge_file_id}"
+    devCompatRuntimeOnly "curse.maven:hazentouvelib-1528722:${hazentouvelib_curseforge_file_id}"
+    devCompatRuntimeOnly "maven.modrinth:caelus:${caelus_modrinth_version_id}"
 }
 
 def cleanGameTestWorld = tasks.register('cleanGameTestWorld', Delete) {
@@ -152,8 +188,12 @@ def cleanGameTestWorld = tasks.register('cleanGameTestWorld', Delete) {
 def cleanGameTestIronsWorld = tasks.register('cleanGameTestIronsWorld', Delete) {
     delete gameTestIronsDirectory.map { it.dir('world') }
 }
+def cleanGameTestCompatWorld = tasks.register('cleanGameTestCompatWorld', Delete) {
+    delete gameTestCompatDirectory.map { it.dir('world') }
+}
 tasks.named('runGameTestServer') { dependsOn cleanGameTestWorld }
 tasks.named('runGameTestServerIrons') { dependsOn cleanGameTestIronsWorld }
+tasks.named('runGameTestServerCompat') { dependsOn cleanGameTestCompatWorld }
 
 tasks.named('jar', Jar) {
     from('LICENSE', 'ASSETS_LICENSE.md', 'TEMPLATE_LICENSE.txt', 'THIRD_PARTY_NOTICES.md')
