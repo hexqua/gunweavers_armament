@@ -1,0 +1,17 @@
+{
+  "itemGroup.gunweaversarmament": "Gunweaver's Armament",
+
+  "school.gunweaversarmament.gunweaving": "Gunweaving",
+
+  "attribute.gunweaversarmament.gunweaving_spell_power": "Gunweaving Spell Power",
+  "attribute.gunweaversarmament.gunweaving_magic_resist": "Gunweaving Magic Resistance",
+
+  "material.gunweaversarmament.gunweaving_rune": "Gunweaving Rune",
+
+  "item.gunweaversarmament.arcane_round_type_reagent": "Arcane Round-Type Reagent",
+  "item.gunweaversarmament.gunweaving_rune": "Gunweaving Rune",
+  "item.gunweaversarmament.gunweaving_upgrade_orb": "Gunweaving Upgrade Orb",
+
+  "death.attack.gunweaving_spell": "%1$s was shot through",
+  "death.attack.gunweaving_spell.player": "%1$s was shot through by %2$s"
+}

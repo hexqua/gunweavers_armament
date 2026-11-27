@@ -1,0 +1,15 @@
+{
+  "bonusParameters": {
+    "irons_jewelry:attribute": {
+      "amount": 0.025,
+      "attribute": "gunweaversarmament:gunweaving_spell_power",
+      "operation": "add_multiplied_total"
+    }
+  },
+  "descriptionId": "material.gunweaversarmament.gunweaving_rune",
+  "ingredient": {
+    "item": "gunweaversarmament:gunweaving_rune"
+  },
+  "paletteLocation": "gunweaversarmament:palettes/gunweaving_rune",
+  "quality": 1.5
+}

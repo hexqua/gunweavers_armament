@@ -39,7 +39,8 @@ Compat は Irons をベースに、外部 MOD との同時使用時のバラン�
 | `runClientCompat` | 外部 MOD と同時使用するクライアントの手動確認。作業ディレクトリは `run-compat/` |
 | `runGameTestServer` / `runGameTestServerIrons` | 標準／Jewelry 付きのサーバー検証。作業ディレクトリは `build/gametest/base/`、`build/gametest/irons/` |
 | `runGameTestServerCompat` | 外部 MOD を含む構成のサーバー検証。作業ディレクトリは `build/gametest/compat/` |
-| `runServer` / `runData` | 標準構成の専用サーバー起動／データ生成 |
+| `runServer` | 標準構成の専用サーバー起動 |
+| `runData` | Jewelry と Atlas API を含む Irons 構成でデータ生成。銃織りのルーンの素材定義には Jewelry の Codec を使う |
 | `neoForgeIdeSync` | IDE 実行構成の生成。Gradle 設定を変えたら IDEA でプロジェクトを再読み込みする |
 | `checkTextEncodingHygiene` | UTF-8、BOM、明らかな文字化けの単独検査 |
 

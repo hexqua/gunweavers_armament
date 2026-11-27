@@ -1,0 +1,27 @@
+package jp.aquafactory.gunweaversarmament.datagen;
+
+import io.redspace.ironsspellbooks.util.ModTags;
+import jp.aquafactory.gunweaversarmament.GunweaversArmament;
+import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
+import jp.aquafactory.gunweaversarmament.registry.SchoolTags;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.ItemTagsProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.concurrent.CompletableFuture;
+
+public final class GunweavingItemTags extends ItemTagsProvider {
+    public GunweavingItemTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
+                              ExistingFileHelper existingFiles) {
+        super(output, lookup, CompletableFuture.completedFuture(TagLookup.empty()), GunweaversArmament.MODID, existingFiles);
+    }
+
+    @Override
+    protected void addTags(@NotNull HolderLookup.Provider lookup) {
+        tag(SchoolTags.GUNWEAVING_FOCUS).add(ItemRegistry.ARCANE_ROUND_TYPE_REAGENT.get());
+        tag(ModTags.SCHOOL_FOCUS).addTag(SchoolTags.GUNWEAVING_FOCUS);
+        tag(ModTags.INSCRIBED_RUNES).add(ItemRegistry.GUNWEAVING_RUNE.get());
+    }
+}
