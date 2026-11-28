@@ -12,6 +12,17 @@
   "item.gunweaversarmament.gunweaving_rune": "Gunweaving Rune",
   "item.gunweaversarmament.gunweaving_upgrade_orb": "Gunweaving Upgrade Orb",
 
+  "spell.gunweaversarmament.mana_bullet": "Mana Bullet",
+
+  "spell.gunweaversarmament.mana_bullet.guide": "(todo:翻訳)手持ちの銃に魔力を込めて銃弾を消費せずに射撃する。あくまでも銃弾代わりにマナを込めるだけのため、攻撃性能は使用する銃のみに依存する。銃を利き手に持っていないと使用できない。",
+
+  "ui.gunweaversarmament.require_firearm": "(todo:翻訳)%sを詠唱するには利き手に銃を持つ必要がある！",
+  "ui.gunweaversarmament.failed_by_firerate": "(todo:翻訳)%sは手持ちの銃の連射速度を無視して詠唱できない！",
+  "ui.gunweaversarmament.failed_by_reloading": "(todo:翻訳)%sはリロード中には詠唱できない！",
+  "ui.gunweaversarmament.canceled_by_swap": "(todo:翻訳)銃を持ち替えたことで集中力が途切れてしまった！",
+
   "death.attack.gunweaving_spell": "%1$s was shot through",
-  "death.attack.gunweaving_spell.player": "%1$s was shot through by %2$s"
+  "death.attack.gunweaving_spell.player": "%1$s was shot through by %2$s",
+
+  "subtitle.gunweaversarmament.sound.gunweave_cast": "(todo:字幕向け翻訳)銃を紡ぐ"
 }
