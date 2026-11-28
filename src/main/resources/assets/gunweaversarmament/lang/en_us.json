@@ -18,6 +18,7 @@
   "spell.gunweaversarmament.quick_bullet": "Quick Bullet",
   "spell.gunweaversarmament.precision_shot": "Precision Shot",
   "spell.gunweaversarmament.triple_burst": "Triple Burst",
+  "spell.gunweaversarmament.rigged_soul": "Rigged Soul",
 
   "spell.gunweaversarmament.mana_bullet.guide": "Infuse the gun in your main hand with mana and fire without spending ammunition. The shot uses the gun's normal stats.",
   "spell.gunweaversarmament.recoil_jump.guide": "Fire the gun in your main hand straight down and ride the blowback upward. This spends one round and can fire while the gun is cycling.",
@@ -25,6 +26,7 @@
   "spell.gunweaversarmament.quick_bullet.guide": "Instantly infuse the gun in your main hand with mana and fire without spending ammunition. Gunweaving leaves almost no opening while casting, at a steep cost to mana efficiency and shot damage.",
   "spell.gunweaversarmament.precision_shot.guide": "Instantly fires your main-hand gun and consumes one round. The shot ignores Bullet Spread penalties and has no bullet drop. Shots that fire multiple projectiles have a minimum Bullet Spread.",
   "spell.gunweaversarmament.triple_burst.guide": "Infuse your main-hand gun with mana to fire a three-shot burst using one round. Even with reduced recoil, the rapid burst is difficult to control, and each shot deals less damage.",
+  "spell.gunweaversarmament.rigged_soul.guide": "Conjures Soulfire Coins and flicks them forward. When shot, these coins select a ricochet target differently from coins created by the modifier.",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "No Ammo Required",
   "ui.gunweaversarmament.tooltip.require_ammo": "Ammo Required",
@@ -34,6 +36,7 @@
   "ui.gunweaversarmament.tooltip.bullet_spread_bonus": "Bullet Spread: %s%%",
   "ui.gunweaversarmament.tooltip.bullet_spread_limit": "Minimum Bullet Spread for Multiple Projectiles: %s",
   "ui.gunweaversarmament.tooltip.recoil_rate": "Recoil: %s%%",
+  "ui.gunweaversarmament.tooltip.coin_count": "%s Coins",
 
   "ui.gunweaversarmament.require_firearm": "Hold a gun in the main hand to cast %s.",
   "ui.gunweaversarmament.failed_by_firerate": "Can't cast %s while the gun is cycling.",
@@ -50,5 +53,6 @@
 
   "subtitle.gunweaversarmament.sound.gunweave_cast": "Gunweaving",
   "subtitle.gunweaversarmament.sound.weaving_reload": "Guns magically reload",
-  "subtitle.gunweaversarmament.sound.weaving_quick": "Instantly Gunweaving"
+  "subtitle.gunweaversarmament.sound.weaving_quick": "Instantly Gunweaving",
+  "subtitle.gunweaversarmament.sound.weaving_coin": "Coin shot"
 }

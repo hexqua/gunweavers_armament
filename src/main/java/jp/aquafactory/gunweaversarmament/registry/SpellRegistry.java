@@ -7,6 +7,7 @@ import jp.aquafactory.gunweaversarmament.spell.PrecisionShotSpell;
 import jp.aquafactory.gunweaversarmament.spell.QuickBulletSpell;
 import jp.aquafactory.gunweaversarmament.spell.QuickReloadSpell;
 import jp.aquafactory.gunweaversarmament.spell.RecoilJumpSpell;
+import jp.aquafactory.gunweaversarmament.spell.RiggedSoulSpell;
 import jp.aquafactory.gunweaversarmament.spell.TripleBurstSpell;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -26,6 +27,8 @@ public final class SpellRegistry {
             SPELLS.register("precision_shot", PrecisionShotSpell::new);
     public static final DeferredHolder<AbstractSpell, TripleBurstSpell> TRIPLE_BURST =
             SPELLS.register("triple_burst", TripleBurstSpell::new);
+    public static final DeferredHolder<AbstractSpell, RiggedSoulSpell> RIGGED_SOUL =
+            SPELLS.register("rigged_soul", RiggedSoulSpell::new);
 
     private SpellRegistry() {
     }

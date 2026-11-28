@@ -22,6 +22,10 @@ public final class SoundRegistry {
             ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID, "weaving_quick");
     public static final DeferredHolder<SoundEvent, SoundEvent> WEAVING_QUICK =
             SOUNDS.register(WEAVING_QUICK_ID.getPath(), () -> SoundEvent.createVariableRangeEvent(WEAVING_QUICK_ID));
+    private static final ResourceLocation WEAVING_COIN_ID =
+            ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID, "weaving_coin");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WEAVING_COIN =
+            SOUNDS.register(WEAVING_COIN_ID.getPath(), () -> SoundEvent.createVariableRangeEvent(WEAVING_COIN_ID));
 
     private SoundRegistry() {
     }
