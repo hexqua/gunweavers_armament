@@ -94,7 +94,14 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
                             @Nullable Float precisionSpreadMultiplier) {
         return (getCastType() == CastType.INSTANT || isStillHeld(player, magicData))
                 && GunweavingShot.fire(player, ammunition, fireDelay(), downwardBlowbackMultiplier, damageMultiplier,
-                        precisionSpreadMultiplier);
+                        precisionSpreadMultiplier, 1.0F);
+    }
+
+    protected final boolean fireBurstOpeningShot(ServerPlayer player, MagicData magicData,
+                                                 float damageMultiplier, float recoilMultiplier) {
+        return isStillHeld(player, magicData)
+                && GunweavingShot.fire(player, Ammunition.NORMAL, FireDelay.RESPECT, null, damageMultiplier,
+                        null, recoilMultiplier);
     }
 
     private @Nullable Component checkGun(ServerPlayer player, boolean firing) {

@@ -42,13 +42,14 @@ public final class GunweavingShot {
     private final @Nullable Float downwardBlowbackMultiplier;
     private final float damageMultiplier;
     private final @Nullable Float precisionSpreadMultiplier;
+    private final float recoilMultiplier;
     private ShotProfile profile;
     private Vec2 permanentRecoil = Vec2.ZERO;
     private Vec2 cameraRecoil = Vec2.ZERO;
 
     private GunweavingShot(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
                            AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
-                           float damageMultiplier, @Nullable Float precisionSpreadMultiplier) {
+                           float damageMultiplier, @Nullable Float precisionSpreadMultiplier, float recoilMultiplier) {
         this.shooter = shooter;
         this.gun = shooter.getMainHandItem();
         this.slot = shooter.getInventory().selected;
@@ -57,13 +58,14 @@ public final class GunweavingShot {
         this.downwardBlowbackMultiplier = downwardBlowbackMultiplier;
         this.damageMultiplier = damageMultiplier;
         this.precisionSpreadMultiplier = precisionSpreadMultiplier;
+        this.recoilMultiplier = recoilMultiplier;
     }
 
     static boolean fire(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
                         AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
-                        float damageMultiplier, @Nullable Float precisionSpreadMultiplier) {
+                        float damageMultiplier, @Nullable Float precisionSpreadMultiplier, float recoilMultiplier) {
         var shot = new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier, damageMultiplier,
-                precisionSpreadMultiplier);
+                precisionSpreadMultiplier, recoilMultiplier);
         var previous = ACTIVE.get();
         ACTIVE.set(shot);
         try {
@@ -109,12 +111,21 @@ public final class GunweavingShot {
                 // Assortie が予備弾を選ぶ LOWEST より先に必要弾数をゼロにする。
                 event.setAmmoToConsume(0);
             }
+            if (shot.recoilMultiplier != 1.0F) {
+                profile.modifyValue(ShotComponents.CAMERA_RECOIL_MULTIPLIER,
+                        new ValueModifier(shot.recoilMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
+            }
         }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void preventOrdinaryShotWhileCasting(GunAboutToShootEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || isSpellShot(player, event.getShotProfile())) {
+            return;
+        }
+
+        if (TripleBurstSequence.blocksOrdinaryFire(player, event.getShotProfile().itemStack())) {
+            event.setCanceled(true);
             return;
         }
 

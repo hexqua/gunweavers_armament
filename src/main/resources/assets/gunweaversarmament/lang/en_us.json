@@ -17,12 +17,14 @@
   "spell.gunweaversarmament.quick_reload": "Quick Reload",
   "spell.gunweaversarmament.quick_bullet": "Quick Bullet",
   "spell.gunweaversarmament.precision_shot": "Precision Shot",
+  "spell.gunweaversarmament.triple_burst": "Triple Burst",
 
   "spell.gunweaversarmament.mana_bullet.guide": "Infuse the gun in your main hand with mana and fire without spending ammunition. The shot uses the gun's normal stats.",
   "spell.gunweaversarmament.recoil_jump.guide": "Fire the gun in your main hand straight down and ride the blowback upward. This spends one round and can fire while the gun is cycling.",
   "spell.gunweaversarmament.quick_reload.guide": "Reload all guns in your inventory and Ender Chest, including those inside shulker boxes and bundles, without spending ammunition.",
   "spell.gunweaversarmament.quick_bullet.guide": "Instantly infuse the gun in your main hand with mana and fire without spending ammunition. Gunweaving leaves almost no opening while casting, at a steep cost to mana efficiency and shot damage.",
   "spell.gunweaversarmament.precision_shot.guide": "Instantly fires your main-hand gun and consumes one round. The shot ignores Bullet Spread penalties and has no bullet drop. Shots that fire multiple projectiles have a minimum Bullet Spread.",
+  "spell.gunweaversarmament.triple_burst.guide": "Infuse your main-hand gun with mana to fire a three-shot burst using one round. Even with reduced recoil, the rapid burst is difficult to control, and each shot deals less damage.",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "No Ammo Required",
   "ui.gunweaversarmament.tooltip.require_ammo": "Ammo Required",
@@ -31,6 +33,7 @@
   "ui.gunweaversarmament.tooltip.full_reload": "Full Reload",
   "ui.gunweaversarmament.tooltip.bullet_spread_bonus": "Bullet Spread: %s%%",
   "ui.gunweaversarmament.tooltip.bullet_spread_limit": "Minimum Bullet Spread for Multiple Projectiles: %s",
+  "ui.gunweaversarmament.tooltip.recoil_rate": "Recoil: %s%%",
 
   "ui.gunweaversarmament.require_firearm": "Hold a gun in the main hand to cast %s.",
   "ui.gunweaversarmament.failed_by_firerate": "Can't cast %s while the gun is cycling.",
