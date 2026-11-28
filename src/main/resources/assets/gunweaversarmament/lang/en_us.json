@@ -13,8 +13,13 @@
   "item.gunweaversarmament.gunweaving_upgrade_orb": "Gunweaving Upgrade Orb",
 
   "spell.gunweaversarmament.mana_bullet": "Mana Bullet",
+  "spell.gunweaversarmament.recoil_jump": "Recoil Jump",
 
   "spell.gunweaversarmament.mana_bullet.guide": "Infuse the gun in your main hand with mana and fire without spending ammunition. The shot uses the gun's normal stats.",
+  "spell.gunweaversarmament.recoil_jump.guide": "Fire the gun in your main hand straight down and ride the blowback upward. This spends one round and can fire while the gun is cycling.",
+
+  "ui.gunweaversarmament.tooltip.require_ammo": "Ammo Required",
+  "ui.gunweaversarmament.tooltip.blowback_rate": "Character Blowback: %s%%",
 
   "ui.gunweaversarmament.require_firearm": "Hold a gun in the main hand to cast %s.",
   "ui.gunweaversarmament.failed_by_firerate": "Can't cast %s while the gun is cycling.",
@@ -22,6 +27,8 @@
   "ui.gunweaversarmament.canceled_by_swap": "Cast interrupted by switching guns.",
   "ui.gunweaversarmament.canceled_by_fire": "Firing interrupted %s.",
   "ui.gunweaversarmament.fire_blocked_by_casting": "Can't fire while casting %s.",
+  "ui.gunweaversarmament.insufficient_ammo": "Not enough ammo to cast %s.",
+  "ui.gunweaversarmament.no_blowback": "%s has no character blowback.",
 
   "death.attack.gunweaving_spell": "%1$s was shot through",
   "death.attack.gunweaving_spell.player": "%1$s was shot through by %2$s",

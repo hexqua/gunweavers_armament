@@ -82,7 +82,7 @@ public final class ManaBulletSpell extends AbstractGunweavingSpell {
     @Override
     public void onCast(Level level, int spellLevel, LivingEntity caster, CastSource source, MagicData magicData) {
         if (caster instanceof ServerPlayer player) {
-            fireGun(player, magicData, Ammunition.FREE);
+            fireGun(player, magicData, Ammunition.FREE, null);
         }
     }
 }

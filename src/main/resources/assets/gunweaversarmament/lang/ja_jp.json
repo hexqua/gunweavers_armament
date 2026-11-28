@@ -13,8 +13,13 @@
   "item.gunweaversarmament.gunweaving_upgrade_orb": "銃織りのアップグレードオーブ",
 
   "spell.gunweaversarmament.mana_bullet": "マナバレット",
+  "spell.gunweaversarmament.recoil_jump": "リコイルジャンプ",
 
   "spell.gunweaversarmament.mana_bullet.guide": "利き手に持っている銃に魔力を込めて銃弾を消費せずに射撃する。あくまでも銃弾代わりにマナを込めるだけのため、攻撃性能は使用する銃のみに依存する。",
+  "spell.gunweaversarmament.recoil_jump.guide": "利き手に持っている銃を視線に関係なく真下へ撃ち、後退反動で上へ跳ぶ。銃の発射間隔を無視して撃てるが、弾を一発消費する。",
+
+  "ui.gunweaversarmament.tooltip.require_ammo": "弾薬を消費する",
+  "ui.gunweaversarmament.tooltip.blowback_rate": "プレイヤー後退反動: %s%%",
 
   "ui.gunweaversarmament.require_firearm": "%sを詠唱するには利き手に銃を持つ必要がある！",
   "ui.gunweaversarmament.failed_by_firerate": "%sは手持ちの銃の連射速度を無視して詠唱できない！",
@@ -22,6 +27,8 @@
   "ui.gunweaversarmament.canceled_by_swap": "銃を持ち替えたことで集中が途切れてしまった！",
   "ui.gunweaversarmament.canceled_by_fire": "%sの詠唱が射撃で中断された！",
   "ui.gunweaversarmament.fire_blocked_by_casting": "%sの詠唱中は射撃できない！",
+  "ui.gunweaversarmament.insufficient_ammo": "%sを詠唱する分の弾がない！",
+  "ui.gunweaversarmament.no_blowback": "%sにはプレイヤー後退反動が無い！",
 
   "death.attack.gunweaving_spell": "%1$sは撃ち抜かれた",
   "death.attack.gunweaving_spell.player": "%1$sは%2$sによって撃ち抜かれた",

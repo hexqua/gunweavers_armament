@@ -3,6 +3,8 @@ package jp.aquafactory.gunweaversarmament.spell;
 import io.redspace.irons_artifice.api.AmmoEvent;
 import io.redspace.irons_artifice.api.GunAboutToShootEvent;
 import io.redspace.irons_artifice.api.GunShootEvent;
+import io.redspace.irons_artifice.data.ShotComponents;
+import io.redspace.irons_artifice.data.ValueModifier;
 import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.FireDelayState;
 import io.redspace.irons_artifice.item.GunplayManager;
@@ -18,37 +20,47 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec2;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoItem;
 
 @EventBusSubscriber(modid = GunweaversArmament.MODID)
 public final class GunweavingShot {
     private static final ThreadLocal<GunweavingShot> ACTIVE = new ThreadLocal<>();
+    private static final Vec3 DOWN = new Vec3(0, -1, 0);
 
     private final ServerPlayer shooter;
     private final ItemStack gun;
     private final int slot;
     private final AbstractGunweavingSpell.Ammunition ammunition;
+    private final AbstractGunweavingSpell.FireDelay fireDelay;
+    private final @Nullable Float downwardBlowbackMultiplier;
     private ShotProfile profile;
     private Vec2 permanentRecoil = Vec2.ZERO;
     private Vec2 cameraRecoil = Vec2.ZERO;
 
-    private GunweavingShot(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition) {
+    private GunweavingShot(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
+                           AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier) {
         this.shooter = shooter;
         this.gun = shooter.getMainHandItem();
         this.slot = shooter.getInventory().selected;
         this.ammunition = ammunition;
+        this.fireDelay = fireDelay;
+        this.downwardBlowbackMultiplier = downwardBlowbackMultiplier;
     }
 
-    static boolean fire(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition) {
-        var shot = new GunweavingShot(shooter, ammunition);
+    static boolean fire(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
+                        AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier) {
+        var shot = new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier);
         var previous = ACTIVE.get();
         ACTIVE.set(shot);
         try {
-            if (!GunplayManager.tryFire(shooter, shooter.getLookAngle()).fired()) {
+            Vec3 direction = downwardBlowbackMultiplier == null ? shooter.getLookAngle() : DOWN;
+            if (!GunplayManager.tryFire(shooter, direction).fired()) {
                 return false;
             }
             var delay = FireDelayState.get(shooter);
@@ -63,6 +75,19 @@ public final class GunweavingShot {
                 ACTIVE.set(previous);
             }
         }
+    }
+
+    public static boolean ignoresFireDelay(LivingEntity shooter, ItemStack gun) {
+        var shot = ACTIVE.get();
+        return shot != null && shot.shooter == shooter && shot.gun == gun && shot.profile == null
+                && shot.fireDelay == AbstractGunweavingSpell.FireDelay.IGNORE;
+    }
+
+    static @Nullable Component checkBlowback(ShotProfile profile) {
+        if ((float) profile.value(ShotComponents.CHARACTER_BLOWBACK) > 0) {
+            return null;
+        }
+        return Component.translatable("ui.gunweaversarmament.no_blowback", profile.itemStack().getHoverName());
     }
 
     @SubscribeEvent
@@ -93,6 +118,34 @@ public final class GunweavingShot {
         }
     }
 
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void validateDownwardBlowback(GunAboutToShootEvent event) {
+        var shot = findShot(event.getEntity(), event.getShotProfile());
+        if (shot != null && shot.downwardBlowbackMultiplier != null) {
+            var failure = checkBlowback(event.getShotProfile());
+            if (failure != null) {
+                event.setCanceled(true);
+                AbstractGunweavingSpell.notifyFailure(shot.shooter, failure);
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void aimDownward(GunShootEvent.Pre event) {
+        var profile = event.getShotProfile();
+        var shot = findShot(event.getEntity(), profile);
+        if (shot != null && shot.downwardBlowbackMultiplier != null) {
+            event.setDirection(DOWN);
+            profile.modifyValue(ShotComponents.CHARACTER_BLOWBACK,
+                    new ValueModifier(shot.downwardBlowbackMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
+        }
+    }
+
+    public static Vec3 blowbackLookDirection(LivingEntity shooter, ShotProfile profile, Vec3 lookDirection) {
+        var shot = findShot(shooter, profile);
+        return shot != null && shot.downwardBlowbackMultiplier != null ? DOWN : lookDirection;
+    }
+
     @SubscribeEvent
     public static void interruptCastAfterOrdinaryShot(GunShootEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || isSpellShot(player, event.getShotProfile())) {
@@ -109,8 +162,12 @@ public final class GunweavingShot {
     }
 
     private static boolean isSpellShot(ServerPlayer player, ShotProfile profile) {
+        return findShot(player, profile) != null;
+    }
+
+    private static @Nullable GunweavingShot findShot(LivingEntity shooter, ShotProfile profile) {
         var shot = ACTIVE.get();
-        return shot != null && shot.shooter == player && shot.profile == profile;
+        return shot != null && shot.shooter == shooter && shot.profile == profile ? shot : null;
     }
 
     public static void notifyBlockedShot(Player player, AbstractGunweavingSpell spell) {
@@ -120,8 +177,8 @@ public final class GunweavingShot {
     }
 
     public static void captureRecoil(LivingEntity shooter, ShotProfile profile) {
-        var shot = ACTIVE.get();
-        if (shot != null && shot.shooter == shooter && shot.profile == profile) {
+        var shot = findShot(shooter, profile);
+        if (shot != null) {
             shot.permanentRecoil = RecoilHelper.calculatePermanentRecoil(profile);
             shot.cameraRecoil = RecoilHelper.calculateCameraRecoil(profile);
         }

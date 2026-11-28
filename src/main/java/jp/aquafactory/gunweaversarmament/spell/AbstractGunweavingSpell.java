@@ -34,6 +34,15 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
         INTERRUPT
     }
 
+    protected enum FireDelay {
+        RESPECT,
+        IGNORE
+    }
+
+    protected FireDelay fireDelay() {
+        return FireDelay.RESPECT;
+    }
+
     protected OrdinaryFireDuringCast ordinaryFireDuringCast() {
         return OrdinaryFireDuringCast.BLOCK;
     }
@@ -63,23 +72,27 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
         super.onServerPreCast(level, spellLevel, caster, magicData);
     }
 
-    protected final boolean fireGun(ServerPlayer player, MagicData magicData, Ammunition ammunition) {
-        return checkGun(player, true) == null
-                && (getCastType() == CastType.INSTANT || isStillHeld(player, magicData))
-                && GunweavingShot.fire(player, ammunition);
+    protected final boolean fireGun(ServerPlayer player, MagicData magicData, Ammunition ammunition,
+                                    @Nullable Float downwardBlowbackMultiplier) {
+        return (getCastType() == CastType.INSTANT || isStillHeld(player, magicData))
+                && GunweavingShot.fire(player, ammunition, fireDelay(), downwardBlowbackMultiplier);
     }
 
-    private @Nullable Component checkGun(ServerPlayer player, boolean checkFireDelay) {
+    private @Nullable Component checkGun(ServerPlayer player, boolean firing) {
         ItemStack stack = player.getMainHandItem();
-        if (!(stack.getItem() instanceof GunItem)) {
+        if (!(stack.getItem() instanceof GunItem gun)) {
             return Component.translatable("ui.gunweaversarmament.require_firearm", getDisplayName(player));
         }
         if (GunItem.isReloading(stack)) {
             return Component.translatable("ui.gunweaversarmament.failed_by_reloading", getDisplayName(player));
         }
-        if (checkFireDelay && FireDelayState.isActive(player, stack)) {
+        if (firing && fireDelay() == FireDelay.RESPECT && FireDelayState.isActive(player, stack)) {
             return Component.translatable("ui.gunweaversarmament.failed_by_firerate", getDisplayName(player));
         }
+        return firing ? checkShotConditions(player, stack, gun) : null;
+    }
+
+    protected @Nullable Component checkShotConditions(ServerPlayer player, ItemStack stack, GunItem gun) {
         return null;
     }
 
@@ -115,7 +128,7 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
                 && player.getInventory().selected == slot && player.getMainHandItem() == stack;
     }
 
-    private static void notifyFailure(ServerPlayer player, Component failure) {
+    static void notifyFailure(ServerPlayer player, Component failure) {
         player.displayClientMessage(failure.copy().withStyle(ChatFormatting.RED), true);
     }
 
