@@ -3,6 +3,7 @@ package jp.aquafactory.gunweaversarmament.registry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.spell.ManaBulletSpell;
+import jp.aquafactory.gunweaversarmament.spell.PrecisionShotSpell;
 import jp.aquafactory.gunweaversarmament.spell.QuickBulletSpell;
 import jp.aquafactory.gunweaversarmament.spell.QuickReloadSpell;
 import jp.aquafactory.gunweaversarmament.spell.RecoilJumpSpell;
@@ -20,6 +21,8 @@ public final class SpellRegistry {
             SPELLS.register("quick_reload", QuickReloadSpell::new);
     public static final DeferredHolder<AbstractSpell, QuickBulletSpell> QUICK_BULLET =
             SPELLS.register("quick_bullet", QuickBulletSpell::new);
+    public static final DeferredHolder<AbstractSpell, PrecisionShotSpell> PRECISION_SHOT =
+            SPELLS.register("precision_shot", PrecisionShotSpell::new);
 
     private SpellRegistry() {
     }

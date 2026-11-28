@@ -16,17 +16,21 @@
   "spell.gunweaversarmament.recoil_jump": "リコイルジャンプ",
   "spell.gunweaversarmament.quick_reload": "クイックリロード",
   "spell.gunweaversarmament.quick_bullet": "クイックバレット",
+  "spell.gunweaversarmament.precision_shot": "プレシジョンショット",
 
   "spell.gunweaversarmament.mana_bullet.guide": "利き手に持っている銃に魔力を込めて銃弾を消費せずに射撃する。あくまでも銃弾代わりにマナを込めるだけのため、攻撃性能は使用する銃のみに依存する。",
   "spell.gunweaversarmament.recoil_jump.guide": "利き手に持っている銃を視線に関係なく真下へ撃ち、後退反動で上へ跳ぶ。銃の発射間隔を無視して撃てるが、弾を一発消費する。",
   "spell.gunweaversarmament.quick_reload.guide": "エンダーチェストやシュルカーボックス内のものも含めたインベントリにある全ての銃を銃弾を消費せずリロードする。",
   "spell.gunweaversarmament.quick_bullet.guide": "利き手に持っている銃に瞬時に魔力を込めて銃弾を消費せずに射撃する。銃織りの業によって魔術的な隙をほぼ解消する代わりにマナ効率と威力が大幅に低下する。",
+  "spell.gunweaversarmament.precision_shot.guide": "利き手に持っている銃を魔力を用いて瞬時に射撃する。集弾率にかかるペナルティを無視し弾の重力落下を無効化するが、弾を一発消費する。発射弾数が2発以上の場合は集弾率上昇の限界値が下がる。",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "弾薬を消費しない",
   "ui.gunweaversarmament.tooltip.require_ammo": "弾薬を消費する",
   "ui.gunweaversarmament.tooltip.damage": "銃ダメージ: %s%%",
   "ui.gunweaversarmament.tooltip.blowback_rate": "プレイヤー後退反動: %s%%",
   "ui.gunweaversarmament.tooltip.full_reload": "完全リロード",
+  "ui.gunweaversarmament.tooltip.bullet_spread_bonus": "集弾率/拡散: %s%%",
+  "ui.gunweaversarmament.tooltip.bullet_spread_limit": "散弾時の集弾率/拡散限界: %s",
 
   "ui.gunweaversarmament.require_firearm": "%sを詠唱するには利き手に銃を持つ必要がある！",
   "ui.gunweaversarmament.failed_by_firerate": "%sは手持ちの銃の連射速度を無視して詠唱できない！",

@@ -16,6 +16,7 @@ import jp.aquafactory.gunweaversarmament.network.GunShotPayload;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -40,13 +41,14 @@ public final class GunweavingShot {
     private final AbstractGunweavingSpell.FireDelay fireDelay;
     private final @Nullable Float downwardBlowbackMultiplier;
     private final float damageMultiplier;
+    private final @Nullable Float precisionSpreadMultiplier;
     private ShotProfile profile;
     private Vec2 permanentRecoil = Vec2.ZERO;
     private Vec2 cameraRecoil = Vec2.ZERO;
 
     private GunweavingShot(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
                            AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
-                           float damageMultiplier) {
+                           float damageMultiplier, @Nullable Float precisionSpreadMultiplier) {
         this.shooter = shooter;
         this.gun = shooter.getMainHandItem();
         this.slot = shooter.getInventory().selected;
@@ -54,12 +56,14 @@ public final class GunweavingShot {
         this.fireDelay = fireDelay;
         this.downwardBlowbackMultiplier = downwardBlowbackMultiplier;
         this.damageMultiplier = damageMultiplier;
+        this.precisionSpreadMultiplier = precisionSpreadMultiplier;
     }
 
     static boolean fire(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
                         AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
-                        float damageMultiplier) {
-        var shot = new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier, damageMultiplier);
+                        float damageMultiplier, @Nullable Float precisionSpreadMultiplier) {
+        var shot = new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier, damageMultiplier,
+                precisionSpreadMultiplier);
         var previous = ACTIVE.get();
         ACTIVE.set(shot);
         try {
@@ -145,6 +149,9 @@ public final class GunweavingShot {
             profile.modifyValue(ShotComponents.DAMAGE,
                     new ValueModifier(shot.damageMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
         }
+        if (shot.precisionSpreadMultiplier != null) {
+            profile.modifyValue(ShotComponents.GRAVITY, new ValueModifier(-1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
+        }
         if (shot.downwardBlowbackMultiplier != null) {
             event.setDirection(DOWN);
             profile.modifyValue(ShotComponents.CHARACTER_BLOWBACK,
@@ -155,6 +162,22 @@ public final class GunweavingShot {
     public static Vec3 blowbackLookDirection(LivingEntity shooter, ShotProfile profile, Vec3 lookDirection) {
         var shot = findShot(shooter, profile);
         return shot != null && shot.downwardBlowbackMultiplier != null ? DOWN : lookDirection;
+    }
+
+    public static @Nullable Float precisionSpread(Entity shooter, ShotProfile profile) {
+        var shot = findShot(shooter, profile);
+        if (shot == null || shot.precisionSpreadMultiplier == null) {
+            return null;
+        }
+        float baseSpread = Math.max(0.0F, (float) profile.value(ShotComponents.SPREAD));
+        if (shooter.isCrouching()) {
+            // Artifice と同じしゃがみ補正を、姿勢以外の拡散ペナルティを加える前の値に適用する。
+            baseSpread *= 0.667F;
+        }
+        float spread = baseSpread * shot.precisionSpreadMultiplier;
+        int count = Math.max(1, (int) Math.round(profile.value(ShotComponents.PROJECTILE_COUNT)));
+        return count >= 2 ? Math.max(spread, Math.min(baseSpread, PrecisionShotSpell.MULTI_PROJECTILE_MIN_SPREAD))
+                : spread;
     }
 
     @SubscribeEvent
@@ -176,7 +199,7 @@ public final class GunweavingShot {
         return findShot(player, profile) != null;
     }
 
-    private static @Nullable GunweavingShot findShot(LivingEntity shooter, ShotProfile profile) {
+    private static @Nullable GunweavingShot findShot(Entity shooter, ShotProfile profile) {
         var shot = ACTIVE.get();
         return shot != null && shot.shooter == shooter && shot.profile == profile ? shot : null;
     }

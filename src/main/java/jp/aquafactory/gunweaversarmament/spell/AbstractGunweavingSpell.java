@@ -1,5 +1,7 @@
 package jp.aquafactory.gunweaversarmament.spell;
 
+import io.redspace.irons_artifice.api.AmmoEvent;
+import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.FireDelayState;
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
@@ -19,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.jetbrains.annotations.Nullable;
 
@@ -79,8 +82,19 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
 
     protected final boolean fireGun(ServerPlayer player, MagicData magicData, Ammunition ammunition,
                                     @Nullable Float downwardBlowbackMultiplier, float damageMultiplier) {
+        return fireGun(player, magicData, ammunition, downwardBlowbackMultiplier, damageMultiplier, null);
+    }
+
+    protected final boolean firePrecisionShot(ServerPlayer player, MagicData magicData, float spreadMultiplier) {
+        return fireGun(player, magicData, Ammunition.NORMAL, null, 1.0F, spreadMultiplier);
+    }
+
+    private boolean fireGun(ServerPlayer player, MagicData magicData, Ammunition ammunition,
+                            @Nullable Float downwardBlowbackMultiplier, float damageMultiplier,
+                            @Nullable Float precisionSpreadMultiplier) {
         return (getCastType() == CastType.INSTANT || isStillHeld(player, magicData))
-                && GunweavingShot.fire(player, ammunition, fireDelay(), downwardBlowbackMultiplier, damageMultiplier);
+                && GunweavingShot.fire(player, ammunition, fireDelay(), downwardBlowbackMultiplier, damageMultiplier,
+                        precisionSpreadMultiplier);
     }
 
     private @Nullable Component checkGun(ServerPlayer player, boolean firing) {
@@ -98,6 +112,15 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
     }
 
     protected @Nullable Component checkShotConditions(ServerPlayer player, ItemStack stack, GunItem gun) {
+        return null;
+    }
+
+    protected final @Nullable Component checkShotAmmo(ServerPlayer player, ShotProfile profile) {
+        // 空の弾倉でも、Assortie のように予備弾を選べる銃は詠唱できる。
+        if (profile.magazineContents().isEmpty()
+                && NeoForge.EVENT_BUS.post(new AmmoEvent.Amount(player, profile, 1)).getAmmoToConsume() > 0) {
+            return Component.translatable("ui.gunweaversarmament.insufficient_ammo", getDisplayName(player));
+        }
         return null;
     }
 

@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.GunplayManager;
 import jp.aquafactory.gunweaversarmament.spell.GunweavingShot;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -15,6 +16,13 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(value = GunplayManager.class, remap = false)
 @SuppressWarnings("unused")
 abstract class GunplayManagerMixin {
+    @WrapOperation(method = "fireShot", at = @At(value = "INVOKE",
+            target = "Lio/redspace/irons_artifice/item/GunplayManager;getSpreadForEntity(Lio/redspace/irons_artifice/gun/ShotProfile;Lnet/minecraft/world/entity/Entity;)F"))
+    private static float gunweaversarmament$resolveSpread(ShotProfile profile, Entity shooter, Operation<Float> original) {
+        var spread = GunweavingShot.precisionSpread(shooter, profile);
+        return spread != null ? spread : original.call(profile, shooter);
+    }
+
     @WrapOperation(method = "tryFire", at = @At(value = "INVOKE",
             target = "Lio/redspace/irons_artifice/item/FireDelayState;isActive(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;)Z"))
     private static boolean gunweaversarmament$checkFireDelay(LivingEntity living, ItemStack heldGun,
