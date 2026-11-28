@@ -21,5 +21,9 @@ final class SoundDataProvider extends SoundDefinitionsProvider {
         add(reloadSound.getId(), definition()
                 .subtitle("subtitle.gunweaversarmament.sound.weaving_reload")
                 .with(sound(reloadSound.getId())));
+        var quickSound = SoundRegistry.WEAVING_QUICK;
+        add(quickSound.getId(), definition()
+                .subtitle("subtitle.gunweaversarmament.sound.weaving_quick")
+                .with(sound(quickSound.getId())));
     }
 }

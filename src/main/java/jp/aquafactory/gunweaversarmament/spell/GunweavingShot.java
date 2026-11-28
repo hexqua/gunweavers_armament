@@ -39,23 +39,27 @@ public final class GunweavingShot {
     private final AbstractGunweavingSpell.Ammunition ammunition;
     private final AbstractGunweavingSpell.FireDelay fireDelay;
     private final @Nullable Float downwardBlowbackMultiplier;
+    private final float damageMultiplier;
     private ShotProfile profile;
     private Vec2 permanentRecoil = Vec2.ZERO;
     private Vec2 cameraRecoil = Vec2.ZERO;
 
     private GunweavingShot(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
-                           AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier) {
+                           AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
+                           float damageMultiplier) {
         this.shooter = shooter;
         this.gun = shooter.getMainHandItem();
         this.slot = shooter.getInventory().selected;
         this.ammunition = ammunition;
         this.fireDelay = fireDelay;
         this.downwardBlowbackMultiplier = downwardBlowbackMultiplier;
+        this.damageMultiplier = damageMultiplier;
     }
 
     static boolean fire(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
-                        AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier) {
-        var shot = new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier);
+                        AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
+                        float damageMultiplier) {
+        var shot = new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier, damageMultiplier);
         var previous = ACTIVE.get();
         ACTIVE.set(shot);
         try {
@@ -131,10 +135,17 @@ public final class GunweavingShot {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void aimDownward(GunShootEvent.Pre event) {
+    public static void applySpellShotEffects(GunShootEvent.Pre event) {
         var profile = event.getShotProfile();
         var shot = findShot(event.getEntity(), profile);
-        if (shot != null && shot.downwardBlowbackMultiplier != null) {
+        if (shot == null) {
+            return;
+        }
+        if (shot.damageMultiplier != 1.0F) {
+            profile.modifyValue(ShotComponents.DAMAGE,
+                    new ValueModifier(shot.damageMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
+        }
+        if (shot.downwardBlowbackMultiplier != null) {
             event.setDirection(DOWN);
             profile.modifyValue(ShotComponents.CHARACTER_BLOWBACK,
                     new ValueModifier(shot.downwardBlowbackMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));

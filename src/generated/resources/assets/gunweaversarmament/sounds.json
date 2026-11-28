@@ -5,6 +5,12 @@
     ],
     "subtitle": "subtitle.gunweaversarmament.sound.gunweave_cast"
   },
+  "weaving_quick": {
+    "sounds": [
+      "gunweaversarmament:weaving_quick"
+    ],
+    "subtitle": "subtitle.gunweaversarmament.sound.weaving_quick"
+  },
   "weaving_reload": {
     "sounds": [
       "gunweaversarmament:weaving_reload"
