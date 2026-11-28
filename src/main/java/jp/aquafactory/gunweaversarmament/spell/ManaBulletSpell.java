@@ -9,12 +9,15 @@ import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.registry.GunweavingSchoolRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
+import java.util.List;
 import java.util.Optional;
 
 public final class ManaBulletSpell extends AbstractGunweavingSpell {
@@ -77,6 +80,11 @@ public final class ManaBulletSpell extends AbstractGunweavingSpell {
     @Override
     public AnimationHolder getCastFinishAnimation() {
         return AnimationHolder.none();
+    }
+
+    @Override
+    public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
+        return List.of(Component.translatable("ui.gunweaversarmament.tooltip.free_ammo"));
     }
 
     @Override

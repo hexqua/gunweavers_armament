@@ -20,8 +20,10 @@
   "spell.gunweaversarmament.recoil_jump.guide": "利き手に持っている銃を視線に関係なく真下へ撃ち、後退反動で上へ跳ぶ。銃の発射間隔を無視して撃てるが、弾を一発消費する。",
   "spell.gunweaversarmament.quick_reload.guide": "エンダーチェストやシュルカーボックス内のものも含めたインベントリにある全ての銃を銃弾を消費せずリロードする。",
 
+  "ui.gunweaversarmament.tooltip.free_ammo": "弾薬を消費しない",
   "ui.gunweaversarmament.tooltip.require_ammo": "弾薬を消費する",
   "ui.gunweaversarmament.tooltip.blowback_rate": "プレイヤー後退反動: %s%%",
+  "ui.gunweaversarmament.tooltip.full_reload": "完全リロード",
 
   "ui.gunweaversarmament.require_firearm": "%sを詠唱するには利き手に銃を持つ必要がある！",
   "ui.gunweaversarmament.failed_by_firerate": "%sは手持ちの銃の連射速度を無視して詠唱できない！",

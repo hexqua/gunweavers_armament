@@ -20,8 +20,10 @@
   "spell.gunweaversarmament.recoil_jump.guide": "Fire the gun in your main hand straight down and ride the blowback upward. This spends one round and can fire while the gun is cycling.",
   "spell.gunweaversarmament.quick_reload.guide": "Reload all guns in your inventory and Ender Chest, including those inside shulker boxes and bundles, without spending ammunition.",
 
+  "ui.gunweaversarmament.tooltip.free_ammo": "No Ammo Required",
   "ui.gunweaversarmament.tooltip.require_ammo": "Ammo Required",
   "ui.gunweaversarmament.tooltip.blowback_rate": "Character Blowback: %s%%",
+  "ui.gunweaversarmament.tooltip.full_reload": "Full Reload",
 
   "ui.gunweaversarmament.require_firearm": "Hold a gun in the main hand to cast %s.",
   "ui.gunweaversarmament.failed_by_firerate": "Can't cast %s while the gun is cycling.",
