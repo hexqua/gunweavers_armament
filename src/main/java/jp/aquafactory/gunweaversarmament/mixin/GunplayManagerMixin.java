@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import io.redspace.irons_artifice.gun.ShotProfile;
+import io.redspace.irons_artifice.item.FireOutcome;
 import io.redspace.irons_artifice.item.GunplayManager;
 import jp.aquafactory.gunweaversarmament.spell.GunweavingShot;
 import net.minecraft.world.entity.Entity;
@@ -12,10 +13,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = GunplayManager.class, remap = false)
 @SuppressWarnings("unused")
 abstract class GunplayManagerMixin {
+    @Inject(method = "tryFire", at = @At("HEAD"), cancellable = true)
+    private static void gunweaversarmament$blockTurretInput(LivingEntity shooter, Vec3 direction,
+                                                            CallbackInfoReturnable<FireOutcome> callback) {
+        if (GunweavingShot.blocksTurretInput(shooter)) {
+            callback.setReturnValue(FireOutcome.EVENT_CANCELLED);
+        }
+    }
+
     @WrapOperation(method = "fireShot", at = @At(value = "INVOKE",
             target = "Lio/redspace/irons_artifice/item/GunplayManager;getSpreadForEntity(Lio/redspace/irons_artifice/gun/ShotProfile;Lnet/minecraft/world/entity/Entity;)F"))
     private static float gunweaversarmament$resolveSpread(ShotProfile profile, Entity shooter, Operation<Float> original) {

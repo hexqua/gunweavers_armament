@@ -19,6 +19,7 @@
   "spell.gunweaversarmament.precision_shot": "プレシジョンショット",
   "spell.gunweaversarmament.triple_burst": "トリプルバースト",
   "spell.gunweaversarmament.rigged_soul": "リグドソウル",
+  "spell.gunweaversarmament.like_turret": "ライクタレット",
 
   "spell.gunweaversarmament.mana_bullet.guide": "利き手に持っている銃に魔力を込めて銃弾を消費せずに射撃する。あくまでも銃弾代わりにマナを込めるだけのため、攻撃性能は使用する銃のみに依存する。",
   "spell.gunweaversarmament.recoil_jump.guide": "利き手に持っている銃を視線に関係なく真下へ撃ち、後退反動で上へ跳ぶ。銃の発射間隔を無視して撃てるが、弾を一発消費する。",
@@ -27,6 +28,7 @@
   "spell.gunweaversarmament.precision_shot.guide": "利き手に持っている銃を魔力を用いて瞬時に射撃する。集弾率にかかるペナルティを無視し弾の重力落下を無効化するが、弾を一発消費する。発射弾数が2発以上の場合は集弾率上昇の限界値が下がる。",
   "spell.gunweaversarmament.triple_burst.guide": "利き手に持っている銃に魔力を込めて一発の銃弾で三連射する。通常の連射と比べてリコイルなどは抑えられるものの強制的に連射することから制御が困難で、一発辺りの威力も減少する。",
   "spell.gunweaversarmament.rigged_soul.guide": "ソウルファイアコインを錬成し前方に向かって弾き出す。このソウルファイアコインは跳弾させた際に跳弾先がモディファイアのものとは異なる。",
+  "spell.gunweaversarmament.like_turret.guide": "利き手に持っている銃に魔力を流し込み続け、強制的にフルオート銃として連射する。魔力によって連射速度とリコイルが変化するものの、機構に介入するだけのため銃弾は通常通り消費する。",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "弾薬を消費しない",
   "ui.gunweaversarmament.tooltip.require_ammo": "弾薬を消費する",
@@ -37,6 +39,7 @@
   "ui.gunweaversarmament.tooltip.bullet_spread_limit": "散弾時の集弾率/拡散限界: %s",
   "ui.gunweaversarmament.tooltip.recoil_rate": "反動: %s%%",
   "ui.gunweaversarmament.tooltip.coin_count": "コイン数: %s",
+  "ui.gunweaversarmament.tooltip.fire_rate_bonus": "連射速度: %s%%",
 
   "ui.gunweaversarmament.require_firearm": "%sを詠唱するには利き手に銃を持つ必要がある！",
   "ui.gunweaversarmament.failed_by_firerate": "%sは手持ちの銃の連射速度を無視して詠唱できない！",
@@ -47,6 +50,7 @@
   "ui.gunweaversarmament.insufficient_ammo": "%sを詠唱する分の弾がない！",
   "ui.gunweaversarmament.no_blowback": "%sにはプレイヤー後退反動が無い！",
   "ui.gunweaversarmament.no_reloadable_firearm": "リロードできる銃がインベントリに無い！",
+  "ui.gunweaversarmament.denied_by_spell": "別の魔法による射撃で詠唱が阻害されている！",
 
   "death.attack.gunweaving_spell": "%1$sは撃ち抜かれた",
   "death.attack.gunweaving_spell.player": "%1$sは%2$sによって撃ち抜かれた",

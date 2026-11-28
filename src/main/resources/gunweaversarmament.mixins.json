@@ -3,6 +3,6 @@
   "package": "jp.aquafactory.gunweaversarmament.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["GunplayManagerMixin"],
-  "client": ["client.RecoilManagerAccessor"],
+  "client": ["client.RecoilManagerAccessor", "client.InputHandlerMixin"],
   "injectors": { "defaultRequire": 1 }
 }

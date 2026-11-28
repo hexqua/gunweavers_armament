@@ -7,6 +7,7 @@ import io.redspace.irons_artifice.data.ShotComponents;
 import io.redspace.irons_artifice.data.ValueModifier;
 import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.FireDelayState;
+import io.redspace.irons_artifice.item.FireOutcome;
 import io.redspace.irons_artifice.item.GunplayManager;
 import io.redspace.irons_artifice.utils.RecoilHelper;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
@@ -43,13 +44,16 @@ public final class GunweavingShot {
     private final float damageMultiplier;
     private final @Nullable Float precisionSpreadMultiplier;
     private final float recoilMultiplier;
+    private final @Nullable Double fireRateMultiplier;
+    private boolean enteredTurretShot;
     private ShotProfile profile;
     private Vec2 permanentRecoil = Vec2.ZERO;
     private Vec2 cameraRecoil = Vec2.ZERO;
 
     private GunweavingShot(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
                            AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
-                           float damageMultiplier, @Nullable Float precisionSpreadMultiplier, float recoilMultiplier) {
+                           float damageMultiplier, @Nullable Float precisionSpreadMultiplier, float recoilMultiplier,
+                           @Nullable Double fireRateMultiplier) {
         this.shooter = shooter;
         this.gun = shooter.getMainHandItem();
         this.slot = shooter.getInventory().selected;
@@ -59,25 +63,37 @@ public final class GunweavingShot {
         this.damageMultiplier = damageMultiplier;
         this.precisionSpreadMultiplier = precisionSpreadMultiplier;
         this.recoilMultiplier = recoilMultiplier;
+        this.fireRateMultiplier = fireRateMultiplier;
     }
 
     static boolean fire(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
                         AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
                         float damageMultiplier, @Nullable Float precisionSpreadMultiplier, float recoilMultiplier) {
-        var shot = new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier, damageMultiplier,
-                precisionSpreadMultiplier, recoilMultiplier);
+        return fire(new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier, damageMultiplier,
+                precisionSpreadMultiplier, recoilMultiplier, null)).fired();
+    }
+
+    static FireOutcome fireTurretShot(ServerPlayer shooter, AbstractGunweavingSpell.FireDelay fireDelay,
+                                      double fireRateMultiplier, float recoilMultiplier) {
+        return fire(new GunweavingShot(shooter, AbstractGunweavingSpell.Ammunition.NORMAL, fireDelay,
+                null, 1.0F, null, recoilMultiplier, fireRateMultiplier));
+    }
+
+    private static FireOutcome fire(GunweavingShot shot) {
+        var shooter = shot.shooter;
         var previous = ACTIVE.get();
         ACTIVE.set(shot);
         try {
-            Vec3 direction = downwardBlowbackMultiplier == null ? shooter.getLookAngle() : DOWN;
-            if (!GunplayManager.tryFire(shooter, direction).fired()) {
-                return false;
+            Vec3 direction = shot.downwardBlowbackMultiplier == null ? shooter.getLookAngle() : DOWN;
+            FireOutcome outcome = GunplayManager.tryFire(shooter, direction);
+            if (!outcome.fired()) {
+                return outcome;
             }
             var delay = FireDelayState.get(shooter);
             // 一射ごとに同期し、継続詠唱の装備記録や各魔法の詠唱データを上書きしない。
             PacketDistributor.sendToPlayer(shooter, new GunShotPayload(GeoItem.getId(shot.gun), shot.slot,
                     delay.duration(), delay.pitchMultiplier(), shot.permanentRecoil, shot.cameraRecoil));
-            return true;
+            return outcome;
         } finally {
             if (previous == null) {
                 ACTIVE.remove();
@@ -85,6 +101,24 @@ public final class GunweavingShot {
                 ACTIVE.set(previous);
             }
         }
+    }
+
+    public static boolean blocksTurretInput(LivingEntity shooter) {
+        if (!(shooter instanceof ServerPlayer player)) {
+            return false;
+        }
+        var data = MagicData.getPlayerMagicData(player);
+        if (!data.isCasting() || !(data.getCastingSpell().getSpell() instanceof LikeTurretSpell)) {
+            return false;
+        }
+        var shot = ACTIVE.get();
+        if (shot == null || shot.shooter != player || shot.gun != player.getMainHandItem()
+                || shot.fireRateMultiplier == null || shot.enteredTurretShot) {
+            return true;
+        }
+        // イベントのリスナーから同じ銃の射撃が再入しても、許可は一射で使い切る。
+        shot.enteredTurretShot = true;
+        return false;
     }
 
     public static boolean ignoresFireDelay(LivingEntity shooter, ItemStack gun) {
@@ -114,6 +148,10 @@ public final class GunweavingShot {
             if (shot.recoilMultiplier != 1.0F) {
                 profile.modifyValue(ShotComponents.CAMERA_RECOIL_MULTIPLIER,
                         new ValueModifier(shot.recoilMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
+            }
+            if (shot.fireRateMultiplier != null && shot.fireRateMultiplier != 1.0) {
+                profile.modifyValue(ShotComponents.FIRE_RATE,
+                        new ValueModifier(shot.fireRateMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
             }
         }
     }
