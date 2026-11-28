@@ -2,7 +2,6 @@ package jp.aquafactory.gunweaversarmament.registry;
 
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.SchoolType;
-import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -17,7 +16,7 @@ public final class GunweavingSchoolRegistry {
             () -> new SchoolType(ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID, NAME),
                     SchoolTags.GUNWEAVING_FOCUS, Component.translatable("school.gunweaversarmament.gunweaving").withColor(0xC6CCD2),
                     AttributeRegistry.GUNWEAVING_SPELL_POWER, AttributeRegistry.GUNWEAVING_MAGIC_RESIST,
-                    SoundRegistry.EVOCATION_CAST, MagicRegistry.GUNWEAVING_MAGIC));
+                    SoundRegistry.GUNWEAVE_CAST, MagicRegistry.GUNWEAVING_MAGIC));
 
     private GunweavingSchoolRegistry() {
     }
