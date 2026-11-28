@@ -4,5 +4,11 @@
       "gunweaversarmament:gunweave_cast"
     ],
     "subtitle": "subtitle.gunweaversarmament.sound.gunweave_cast"
+  },
+  "weaving_reload": {
+    "sounds": [
+      "gunweaversarmament:weaving_reload"
+    ],
+    "subtitle": "subtitle.gunweaversarmament.sound.weaving_reload"
   }
 }

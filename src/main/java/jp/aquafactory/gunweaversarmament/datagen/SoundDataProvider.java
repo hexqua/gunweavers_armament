@@ -17,5 +17,9 @@ final class SoundDataProvider extends SoundDefinitionsProvider {
         add(castSound.getId(), definition()
                 .subtitle("subtitle.gunweaversarmament.sound.gunweave_cast")
                 .with(sound(castSound.getId())));
+        var reloadSound = SoundRegistry.WEAVING_RELOAD;
+        add(reloadSound.getId(), definition()
+                .subtitle("subtitle.gunweaversarmament.sound.weaving_reload")
+                .with(sound(reloadSound.getId())));
     }
 }

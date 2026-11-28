@@ -14,9 +14,11 @@
 
   "spell.gunweaversarmament.mana_bullet": "Mana Bullet",
   "spell.gunweaversarmament.recoil_jump": "Recoil Jump",
+  "spell.gunweaversarmament.quick_reload": "Quick Reload",
 
   "spell.gunweaversarmament.mana_bullet.guide": "Infuse the gun in your main hand with mana and fire without spending ammunition. The shot uses the gun's normal stats.",
   "spell.gunweaversarmament.recoil_jump.guide": "Fire the gun in your main hand straight down and ride the blowback upward. This spends one round and can fire while the gun is cycling.",
+  "spell.gunweaversarmament.quick_reload.guide": "Reload all guns in your inventory and Ender Chest, including those inside shulker boxes and bundles, without spending ammunition.",
 
   "ui.gunweaversarmament.tooltip.require_ammo": "Ammo Required",
   "ui.gunweaversarmament.tooltip.blowback_rate": "Character Blowback: %s%%",
@@ -29,9 +31,11 @@
   "ui.gunweaversarmament.fire_blocked_by_casting": "Can't fire while casting %s.",
   "ui.gunweaversarmament.insufficient_ammo": "Not enough ammo to cast %s.",
   "ui.gunweaversarmament.no_blowback": "%s has no character blowback.",
+  "ui.gunweaversarmament.no_reloadable_firearm": "No guns need reloading.",
 
   "death.attack.gunweaving_spell": "%1$s was shot through",
   "death.attack.gunweaving_spell.player": "%1$s was shot through by %2$s",
 
-  "subtitle.gunweaversarmament.sound.gunweave_cast": "Gunweaving"
+  "subtitle.gunweaversarmament.sound.gunweave_cast": "Gunweaving",
+  "subtitle.gunweaversarmament.sound.weaving_reload": "Guns magically reload"
 }
