@@ -14,15 +14,17 @@
 
   "spell.gunweaversarmament.mana_bullet": "Mana Bullet",
 
-  "spell.gunweaversarmament.mana_bullet.guide": "(todo:翻訳)手持ちの銃に魔力を込めて銃弾を消費せずに射撃する。あくまでも銃弾代わりにマナを込めるだけのため、攻撃性能は使用する銃のみに依存する。銃を利き手に持っていないと使用できない。",
+  "spell.gunweaversarmament.mana_bullet.guide": "Infuse the gun in your main hand with mana and fire without spending ammunition. The shot uses the gun's normal stats.",
 
-  "ui.gunweaversarmament.require_firearm": "(todo:翻訳)%sを詠唱するには利き手に銃を持つ必要がある！",
-  "ui.gunweaversarmament.failed_by_firerate": "(todo:翻訳)%sは手持ちの銃の連射速度を無視して詠唱できない！",
-  "ui.gunweaversarmament.failed_by_reloading": "(todo:翻訳)%sはリロード中には詠唱できない！",
-  "ui.gunweaversarmament.canceled_by_swap": "(todo:翻訳)銃を持ち替えたことで集中力が途切れてしまった！",
+  "ui.gunweaversarmament.require_firearm": "Hold a gun in the main hand to cast %s.",
+  "ui.gunweaversarmament.failed_by_firerate": "Can't cast %s while the gun is cycling.",
+  "ui.gunweaversarmament.failed_by_reloading": "Can't cast %s while reloading.",
+  "ui.gunweaversarmament.canceled_by_swap": "Cast interrupted by switching guns.",
+  "ui.gunweaversarmament.canceled_by_fire": "Firing interrupted %s.",
+  "ui.gunweaversarmament.fire_blocked_by_casting": "Can't fire while casting %s.",
 
   "death.attack.gunweaving_spell": "%1$s was shot through",
   "death.attack.gunweaving_spell.player": "%1$s was shot through by %2$s",
 
-  "subtitle.gunweaversarmament.sound.gunweave_cast": "(todo:字幕向け翻訳)銃を紡ぐ"
+  "subtitle.gunweaversarmament.sound.gunweave_cast": "Gunweaving"
 }

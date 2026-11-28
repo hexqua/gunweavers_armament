@@ -1,0 +1,8 @@
+{
+  "gunweave_cast": {
+    "sounds": [
+      "gunweaversarmament:gunweave_cast"
+    ],
+    "subtitle": "subtitle.gunweaversarmament.sound.gunweave_cast"
+  }
+}

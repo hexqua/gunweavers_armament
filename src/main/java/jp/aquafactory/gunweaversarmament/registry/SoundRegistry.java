@@ -1,0 +1,20 @@
+package jp.aquafactory.gunweaversarmament.registry;
+
+import jp.aquafactory.gunweaversarmament.GunweaversArmament;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class SoundRegistry {
+    public static final DeferredRegister<SoundEvent> SOUNDS =
+            DeferredRegister.create(Registries.SOUND_EVENT, GunweaversArmament.MODID);
+    private static final ResourceLocation GUNWEAVE_CAST_ID =
+            ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID, "gunweave_cast");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUNWEAVE_CAST =
+            SOUNDS.register(GUNWEAVE_CAST_ID.getPath(), () -> SoundEvent.createVariableRangeEvent(GUNWEAVE_CAST_ID));
+
+    private SoundRegistry() {
+    }
+}
