@@ -24,7 +24,7 @@ Compat は Irons をベースに、外部 MOD との同時使用時のバラン�
 | MOD | 固定バージョン |
 | --- | --- |
 | Apprentice's Codex | [1.0.1.1](https://www.curseforge.com/minecraft/mc-mods/apprentices-codex/files/9773393) |
-| Artifices Assortie | [0.2.0](https://www.curseforge.com/minecraft/mc-mods/artifices-assortie/files/9728873) |
+| Artifices Assortie | [0.3.0](https://www.curseforge.com/minecraft/mc-mods/artifices-assortie/files/9861514) |
 | Arms 'n Artifice: Heavy Artillery | [1.21.1-0.2.2](https://www.curseforge.com/minecraft/mc-mods/arms-n-artifice-heavy-artillery/files/9766444) |
 | Expansion Pack for Iron's Arms 'n Artifice | [1.1.1](https://www.curseforge.com/minecraft/mc-mods/expansion-pack-for-irons-arms-n-artifice/files/9239326) |
 | Hazen's Archaic Hexerei Armaments | [1.0.3](https://www.curseforge.com/minecraft/mc-mods/hazens-archaic-hexerei-armaments/files/8982223) |
