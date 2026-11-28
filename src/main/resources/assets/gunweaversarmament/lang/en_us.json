@@ -20,7 +20,7 @@
   "spell.gunweaversarmament.mana_bullet.guide": "Infuse the gun in your main hand with mana and fire without spending ammunition. The shot uses the gun's normal stats.",
   "spell.gunweaversarmament.recoil_jump.guide": "Fire the gun in your main hand straight down and ride the blowback upward. This spends one round and can fire while the gun is cycling.",
   "spell.gunweaversarmament.quick_reload.guide": "Reload all guns in your inventory and Ender Chest, including those inside shulker boxes and bundles, without spending ammunition.",
-  "spell.gunweaversarmament.quick_bullet.guide": "Instantly fire the gun in your main hand without spending ammunition. Spell Power below 100 reduces shot damage, and at 100 or higher the shot deals the gun's normal damage. Mana cost increases with spell level.",
+  "spell.gunweaversarmament.quick_bullet.guide": "Instantly infuse the gun in your main hand with mana and fire without spending ammunition. Gunweaving leaves almost no opening while casting, at a steep cost to mana efficiency and shot damage.",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "No Ammo Required",
   "ui.gunweaversarmament.tooltip.require_ammo": "Ammo Required",
