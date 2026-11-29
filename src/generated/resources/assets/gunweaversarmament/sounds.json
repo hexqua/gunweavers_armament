@@ -5,6 +5,12 @@
     ],
     "subtitle": "subtitle.gunweaversarmament.sound.gunweave_cast"
   },
+  "weaving_coin": {
+    "sounds": [
+      "gunweaversarmament:weaving_coin"
+    ],
+    "subtitle": "subtitle.gunweaversarmament.sound.weaving_coin"
+  },
   "weaving_quick": {
     "sounds": [
       "gunweaversarmament:weaving_quick"

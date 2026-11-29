@@ -16,17 +16,34 @@
   "spell.gunweaversarmament.recoil_jump": "Recoil Jump",
   "spell.gunweaversarmament.quick_reload": "Quick Reload",
   "spell.gunweaversarmament.quick_bullet": "Quick Bullet",
+  "spell.gunweaversarmament.precision_shot": "Precision Shot",
+  "spell.gunweaversarmament.triple_burst": "Triple Burst",
+  "spell.gunweaversarmament.rigged_soul": "Rigged Soul",
+  "spell.gunweaversarmament.like_turret": "Like Turret",
+  "spell.gunweaversarmament.condense_bullet": "Condense Bullet",
 
   "spell.gunweaversarmament.mana_bullet.guide": "Infuse the gun in your main hand with mana and fire without spending ammunition. The shot uses the gun's normal stats.",
   "spell.gunweaversarmament.recoil_jump.guide": "Fire the gun in your main hand straight down and ride the blowback upward. This spends one round and can fire while the gun is cycling.",
   "spell.gunweaversarmament.quick_reload.guide": "Reload all guns in your inventory and Ender Chest, including those inside shulker boxes and bundles, without spending ammunition.",
   "spell.gunweaversarmament.quick_bullet.guide": "Instantly infuse the gun in your main hand with mana and fire without spending ammunition. Gunweaving leaves almost no opening while casting, at a steep cost to mana efficiency and shot damage.",
+  "spell.gunweaversarmament.precision_shot.guide": "Instantly fires your main-hand gun and consumes one round. The shot ignores Bullet Spread penalties and has no bullet drop. Shots that fire multiple projectiles have a minimum Bullet Spread.",
+  "spell.gunweaversarmament.triple_burst.guide": "Infuse your main-hand gun with mana to fire a three-shot burst using one round. Even with reduced recoil, the rapid burst is difficult to control, and each shot deals less damage.",
+  "spell.gunweaversarmament.rigged_soul.guide": "Conjures Soulfire Coins and flicks them forward. When shot, these coins select a ricochet target differently from coins created by the modifier.",
+  "spell.gunweaversarmament.like_turret.guide": "Channel mana into your main-hand gun to fire it in full auto. Spell power affects fire rate and recoil, and the gun consumes ammunition as usual.",
+  "spell.gunweaversarmament.condense_bullet.guide": "Infuse a shot from your main-hand gun with mana. Its damage scales with the round count, and it always consumes all loaded and usable reserve rounds. The shot uses Gunweaving magic unless a modifier has already imbued it, and spell resistance applies accordingly.",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "No Ammo Required",
   "ui.gunweaversarmament.tooltip.require_ammo": "Ammo Required",
   "ui.gunweaversarmament.tooltip.damage": "Gun Damage: %s%%",
   "ui.gunweaversarmament.tooltip.blowback_rate": "Character Blowback: %s%%",
   "ui.gunweaversarmament.tooltip.full_reload": "Full Reload",
+  "ui.gunweaversarmament.tooltip.bullet_spread_bonus": "Bullet Spread: %s%%",
+  "ui.gunweaversarmament.tooltip.bullet_spread_limit": "Minimum Bullet Spread for Multiple Projectiles: %s",
+  "ui.gunweaversarmament.tooltip.recoil_rate": "Recoil: %s%%",
+  "ui.gunweaversarmament.tooltip.coin_count": "%s Coins",
+  "ui.gunweaversarmament.tooltip.fire_rate_bonus": "Fire Rate: %s%%",
+  "ui.gunweaversarmament.tooltip.damage_per_ammo": "Current Ammo Damage Factor: %s%%",
+  "ui.gunweaversarmament.tooltip.damage_per_ammo.no_gun": "Base Ammo Bonus: %s%% (diminishing returns)",
 
   "ui.gunweaversarmament.require_firearm": "Hold a gun in the main hand to cast %s.",
   "ui.gunweaversarmament.failed_by_firerate": "Can't cast %s while the gun is cycling.",
@@ -37,11 +54,13 @@
   "ui.gunweaversarmament.insufficient_ammo": "Not enough ammo to cast %s.",
   "ui.gunweaversarmament.no_blowback": "%s has no character blowback.",
   "ui.gunweaversarmament.no_reloadable_firearm": "No guns need reloading.",
+  "ui.gunweaversarmament.denied_by_spell": "Another spell is already firing your gun!",
 
   "death.attack.gunweaving_spell": "%1$s was shot through",
   "death.attack.gunweaving_spell.player": "%1$s was shot through by %2$s",
 
   "subtitle.gunweaversarmament.sound.gunweave_cast": "Gunweaving",
   "subtitle.gunweaversarmament.sound.weaving_reload": "Guns magically reload",
-  "subtitle.gunweaversarmament.sound.weaving_quick": "Instantly Gunweaving"
+  "subtitle.gunweaversarmament.sound.weaving_quick": "Instantly Gunweaving",
+  "subtitle.gunweaversarmament.sound.weaving_coin": "Coin shot"
 }

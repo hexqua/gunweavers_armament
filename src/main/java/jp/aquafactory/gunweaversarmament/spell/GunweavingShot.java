@@ -7,6 +7,7 @@ import io.redspace.irons_artifice.data.ShotComponents;
 import io.redspace.irons_artifice.data.ValueModifier;
 import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.FireDelayState;
+import io.redspace.irons_artifice.item.FireOutcome;
 import io.redspace.irons_artifice.item.GunplayManager;
 import io.redspace.irons_artifice.utils.RecoilHelper;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
@@ -16,6 +17,7 @@ import jp.aquafactory.gunweaversarmament.network.GunShotPayload;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -40,13 +42,19 @@ public final class GunweavingShot {
     private final AbstractGunweavingSpell.FireDelay fireDelay;
     private final @Nullable Float downwardBlowbackMultiplier;
     private final float damageMultiplier;
+    private final @Nullable Float precisionSpreadMultiplier;
+    private final float recoilMultiplier;
+    private final @Nullable Double fireRateMultiplier;
+    private final @Nullable CondenseBulletShot condensedShot;
+    private boolean enteredTurretShot;
     private ShotProfile profile;
     private Vec2 permanentRecoil = Vec2.ZERO;
     private Vec2 cameraRecoil = Vec2.ZERO;
 
     private GunweavingShot(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
                            AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
-                           float damageMultiplier) {
+                           float damageMultiplier, @Nullable Float precisionSpreadMultiplier, float recoilMultiplier,
+                           @Nullable Double fireRateMultiplier, @Nullable CondenseBulletShot condensedShot) {
         this.shooter = shooter;
         this.gun = shooter.getMainHandItem();
         this.slot = shooter.getInventory().selected;
@@ -54,24 +62,46 @@ public final class GunweavingShot {
         this.fireDelay = fireDelay;
         this.downwardBlowbackMultiplier = downwardBlowbackMultiplier;
         this.damageMultiplier = damageMultiplier;
+        this.precisionSpreadMultiplier = precisionSpreadMultiplier;
+        this.recoilMultiplier = recoilMultiplier;
+        this.fireRateMultiplier = fireRateMultiplier;
+        this.condensedShot = condensedShot;
     }
 
     static boolean fire(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
                         AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
-                        float damageMultiplier) {
-        var shot = new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier, damageMultiplier);
+                        float damageMultiplier, @Nullable Float precisionSpreadMultiplier, float recoilMultiplier) {
+        return fire(new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier, damageMultiplier,
+                precisionSpreadMultiplier, recoilMultiplier, null, null)).fired();
+    }
+
+    static FireOutcome fireTurretShot(ServerPlayer shooter, AbstractGunweavingSpell.FireDelay fireDelay,
+                                      double fireRateMultiplier, float recoilMultiplier) {
+        return fire(new GunweavingShot(shooter, AbstractGunweavingSpell.Ammunition.NORMAL, fireDelay,
+                null, 1.0F, null, recoilMultiplier, fireRateMultiplier, null));
+    }
+
+    static boolean fireCondensedShot(ServerPlayer shooter, AbstractGunweavingSpell.FireDelay fireDelay,
+                                      float spellPower) {
+        return fire(new GunweavingShot(shooter, AbstractGunweavingSpell.Ammunition.NORMAL, fireDelay,
+                null, 1.0F, null, 1.0F, null, new CondenseBulletShot(spellPower))).fired();
+    }
+
+    private static FireOutcome fire(GunweavingShot shot) {
+        var shooter = shot.shooter;
         var previous = ACTIVE.get();
         ACTIVE.set(shot);
         try {
-            Vec3 direction = downwardBlowbackMultiplier == null ? shooter.getLookAngle() : DOWN;
-            if (!GunplayManager.tryFire(shooter, direction).fired()) {
-                return false;
+            Vec3 direction = shot.downwardBlowbackMultiplier == null ? shooter.getLookAngle() : DOWN;
+            FireOutcome outcome = GunplayManager.tryFire(shooter, direction);
+            if (!outcome.fired()) {
+                return outcome;
             }
             var delay = FireDelayState.get(shooter);
             // 一射ごとに同期し、継続詠唱の装備記録や各魔法の詠唱データを上書きしない。
             PacketDistributor.sendToPlayer(shooter, new GunShotPayload(GeoItem.getId(shot.gun), shot.slot,
                     delay.duration(), delay.pitchMultiplier(), shot.permanentRecoil, shot.cameraRecoil));
-            return true;
+            return outcome;
         } finally {
             if (previous == null) {
                 ACTIVE.remove();
@@ -79,6 +109,24 @@ public final class GunweavingShot {
                 ACTIVE.set(previous);
             }
         }
+    }
+
+    public static boolean blocksTurretInput(LivingEntity shooter) {
+        if (!(shooter instanceof ServerPlayer player)) {
+            return false;
+        }
+        var data = MagicData.getPlayerMagicData(player);
+        if (!data.isCasting() || !(data.getCastingSpell().getSpell() instanceof LikeTurretSpell)) {
+            return false;
+        }
+        var shot = ACTIVE.get();
+        if (shot == null || shot.shooter != player || shot.gun != player.getMainHandItem()
+                || shot.fireRateMultiplier == null || shot.enteredTurretShot) {
+            return true;
+        }
+        // イベントのリスナーから同じ銃の射撃が再入しても、許可は一射で使い切る。
+        shot.enteredTurretShot = true;
+        return false;
     }
 
     public static boolean ignoresFireDelay(LivingEntity shooter, ItemStack gun) {
@@ -101,16 +149,55 @@ public final class GunweavingShot {
         if (shot != null && shot.profile == null && shot.shooter == event.getEntity()
                 && shot.gun == profile.itemStack()) {
             shot.profile = profile;
-            if (shot.ammunition == AbstractGunweavingSpell.Ammunition.FREE) {
+            if (shot.ammunition == AbstractGunweavingSpell.Ammunition.FREE || shot.condensedShot != null) {
                 // Assortie が予備弾を選ぶ LOWEST より先に必要弾数をゼロにする。
                 event.setAmmoToConsume(0);
             }
+            if (shot.recoilMultiplier != 1.0F) {
+                profile.modifyValue(ShotComponents.CAMERA_RECOIL_MULTIPLIER,
+                        new ValueModifier(shot.recoilMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
+            }
+            if (shot.fireRateMultiplier != null && shot.fireRateMultiplier != 1.0) {
+                profile.modifyValue(ShotComponents.FIRE_RATE,
+                        new ValueModifier(shot.fireRateMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void validateCondensedShot(GunAboutToShootEvent event) {
+        var shot = findShot(event.getEntity(), event.getShotProfile());
+        if (shot != null && shot.condensedShot != null
+                && !CondenseBulletShot.hasAmmo(shot.shooter, shot.gun)) {
+            event.setCanceled(true);
+            AbstractGunweavingSpell.notifyFailure(shot.shooter, CondenseBulletSpell.insufficientAmmo(shot.shooter));
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void prepareCondensedShot(GunShootEvent.Pre event) {
+        var shot = findShot(event.getEntity(), event.getShotProfile());
+        if (shot != null && shot.condensedShot != null) {
+            shot.condensedShot.prepare(shot.shooter, event.getShotProfile());
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void finishCondensedShot(GunShootEvent.Post event) {
+        var shot = findShot(event.getEntity(), event.getShotProfile());
+        if (shot != null && shot.condensedShot != null) {
+            shot.condensedShot.finish(shot.shooter, shot.gun);
         }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void preventOrdinaryShotWhileCasting(GunAboutToShootEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || isSpellShot(player, event.getShotProfile())) {
+            return;
+        }
+
+        if (TripleBurstSequence.blocksOrdinaryFire(player, event.getShotProfile().itemStack())) {
+            event.setCanceled(true);
             return;
         }
 
@@ -145,6 +232,9 @@ public final class GunweavingShot {
             profile.modifyValue(ShotComponents.DAMAGE,
                     new ValueModifier(shot.damageMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
         }
+        if (shot.precisionSpreadMultiplier != null) {
+            profile.modifyValue(ShotComponents.GRAVITY, new ValueModifier(-1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
+        }
         if (shot.downwardBlowbackMultiplier != null) {
             event.setDirection(DOWN);
             profile.modifyValue(ShotComponents.CHARACTER_BLOWBACK,
@@ -155,6 +245,22 @@ public final class GunweavingShot {
     public static Vec3 blowbackLookDirection(LivingEntity shooter, ShotProfile profile, Vec3 lookDirection) {
         var shot = findShot(shooter, profile);
         return shot != null && shot.downwardBlowbackMultiplier != null ? DOWN : lookDirection;
+    }
+
+    public static @Nullable Float precisionSpread(Entity shooter, ShotProfile profile) {
+        var shot = findShot(shooter, profile);
+        if (shot == null || shot.precisionSpreadMultiplier == null) {
+            return null;
+        }
+        float baseSpread = Math.max(0.0F, (float) profile.value(ShotComponents.SPREAD));
+        if (shooter.isCrouching()) {
+            // Artifice と同じしゃがみ補正を、姿勢以外の拡散ペナルティを加える前の値に適用する。
+            baseSpread *= 0.667F;
+        }
+        float spread = baseSpread * shot.precisionSpreadMultiplier;
+        int count = Math.max(1, (int) Math.round(profile.value(ShotComponents.PROJECTILE_COUNT)));
+        return count >= 2 ? Math.max(spread, Math.min(baseSpread, PrecisionShotSpell.MULTI_PROJECTILE_MIN_SPREAD))
+                : spread;
     }
 
     @SubscribeEvent
@@ -176,7 +282,7 @@ public final class GunweavingShot {
         return findShot(player, profile) != null;
     }
 
-    private static @Nullable GunweavingShot findShot(LivingEntity shooter, ShotProfile profile) {
+    private static @Nullable GunweavingShot findShot(Entity shooter, ShotProfile profile) {
         var shot = ACTIVE.get();
         return shot != null && shot.shooter == shooter && shot.profile == profile ? shot : null;
     }

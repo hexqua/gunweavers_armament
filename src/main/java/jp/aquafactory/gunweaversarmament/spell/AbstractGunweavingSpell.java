@@ -1,5 +1,7 @@
 package jp.aquafactory.gunweaversarmament.spell;
 
+import io.redspace.irons_artifice.api.AmmoEvent;
+import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.FireDelayState;
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
@@ -19,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.jetbrains.annotations.Nullable;
 
@@ -56,7 +59,10 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
         if (!(caster instanceof ServerPlayer player)) {
             return false;
         }
-        Component failure = checkGun(player, true);
+        Component failure = checkCastStart(player);
+        if (failure == null) {
+            failure = checkGun(player, true);
+        }
         if (failure != null) {
             notifyFailure(player, failure);
             return false;
@@ -67,7 +73,7 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
     @Override
     public void onServerPreCast(Level level, int spellLevel, LivingEntity caster, @Nullable MagicData magicData) {
         if (caster instanceof ServerPlayer player && magicData != null && getCastType() != CastType.INSTANT) {
-            magicData.setAdditionalCastData(new HeldGun(player.getMainHandItem(), player.getInventory().selected));
+            magicData.setAdditionalCastData(createHeldGun(player));
         }
         super.onServerPreCast(level, spellLevel, caster, magicData);
     }
@@ -79,8 +85,30 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
 
     protected final boolean fireGun(ServerPlayer player, MagicData magicData, Ammunition ammunition,
                                     @Nullable Float downwardBlowbackMultiplier, float damageMultiplier) {
+        return fireGun(player, magicData, ammunition, downwardBlowbackMultiplier, damageMultiplier, null);
+    }
+
+    protected final boolean firePrecisionShot(ServerPlayer player, MagicData magicData, float spreadMultiplier) {
+        return fireGun(player, magicData, Ammunition.NORMAL, null, 1.0F, spreadMultiplier);
+    }
+
+    protected final boolean fireCondensedShot(ServerPlayer player, MagicData magicData, float spellPower) {
+        return isStillHeld(player, magicData) && GunweavingShot.fireCondensedShot(player, fireDelay(), spellPower);
+    }
+
+    private boolean fireGun(ServerPlayer player, MagicData magicData, Ammunition ammunition,
+                            @Nullable Float downwardBlowbackMultiplier, float damageMultiplier,
+                            @Nullable Float precisionSpreadMultiplier) {
         return (getCastType() == CastType.INSTANT || isStillHeld(player, magicData))
-                && GunweavingShot.fire(player, ammunition, fireDelay(), downwardBlowbackMultiplier, damageMultiplier);
+                && GunweavingShot.fire(player, ammunition, fireDelay(), downwardBlowbackMultiplier, damageMultiplier,
+                        precisionSpreadMultiplier, 1.0F);
+    }
+
+    protected final boolean fireBurstOpeningShot(ServerPlayer player, MagicData magicData,
+                                                 float damageMultiplier, float recoilMultiplier) {
+        return isStillHeld(player, magicData)
+                && GunweavingShot.fire(player, Ammunition.NORMAL, FireDelay.RESPECT, null, damageMultiplier,
+                        null, recoilMultiplier);
     }
 
     private @Nullable Component checkGun(ServerPlayer player, boolean firing) {
@@ -101,6 +129,27 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
         return null;
     }
 
+    protected @Nullable Component checkCastStart(ServerPlayer player) {
+        return null;
+    }
+
+    protected HeldGun createHeldGun(ServerPlayer player) {
+        return new HeldGun(player);
+    }
+
+    protected boolean recheckShotConditionsDuringCast() {
+        return true;
+    }
+
+    protected final @Nullable Component checkShotAmmo(ServerPlayer player, ShotProfile profile) {
+        // 空の弾倉でも、Assortie のように予備弾を選べる銃は詠唱できる。
+        if (profile.magazineContents().isEmpty()
+                && NeoForge.EVENT_BUS.post(new AmmoEvent.Amount(player, profile, 1)).getAmmoToConsume() > 0) {
+            return Component.translatable("ui.gunweaversarmament.insufficient_ammo", getDisplayName(player));
+        }
+        return null;
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void beforeCastingTick(LevelTickEvent.Pre event) {
         if (!(event.getLevel() instanceof ServerLevel level)) {
@@ -118,7 +167,7 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
                     ? remaining % MagicManager.CONTINUOUS_CAST_TICK_INTERVAL == 0 : remaining <= 0;
             Component failure = type != CastType.INSTANT && !isStillHeld(player, data)
                     ? Component.translatable("ui.gunweaversarmament.canceled_by_swap")
-                    : spell.checkGun(player, firingThisTick);
+                    : spell.checkGun(player, firingThisTick && spell.recheckShotConditionsDuringCast());
             if (failure != null) {
                 if (type != CastType.CONTINUOUS) {
                     notifyFailure(player, failure);
@@ -129,15 +178,27 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
     }
 
     private static boolean isStillHeld(ServerPlayer player, MagicData data) {
-        return data.getAdditionalCastData() instanceof HeldGun(ItemStack stack, int slot)
-                && player.getInventory().selected == slot && player.getMainHandItem() == stack;
+        return data.getAdditionalCastData() instanceof HeldGun heldGun
+                && heldGun.matches(player);
     }
 
     static void notifyFailure(ServerPlayer player, Component failure) {
         player.displayClientMessage(failure.copy().withStyle(ChatFormatting.RED), true);
     }
 
-    private record HeldGun(ItemStack stack, int slot) implements ICastData {
+    protected static class HeldGun implements ICastData {
+        private final ItemStack stack;
+        private final int slot;
+
+        protected HeldGun(ServerPlayer player) {
+            stack = player.getMainHandItem();
+            slot = player.getInventory().selected;
+        }
+
+        protected boolean matches(ServerPlayer player) {
+            return player.getInventory().selected == slot && player.getMainHandItem() == stack;
+        }
+
         @Override
         public void reset() {
         }

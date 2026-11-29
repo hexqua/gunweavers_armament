@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "jp.aquafactory.gunweaversarmament.mixin.compat",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "jp.aquafactory.gunweaversarmament.mixin.compat.AssortieReserveMixinPlugin"
+}

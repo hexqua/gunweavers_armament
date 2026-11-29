@@ -1,6 +1,7 @@
 package jp.aquafactory.gunweaversarmament;
 
 import jp.aquafactory.gunweaversarmament.datagen.DataGenerators;
+import jp.aquafactory.gunweaversarmament.network.GunBurstPayload;
 import jp.aquafactory.gunweaversarmament.network.GunShotPayload;
 import jp.aquafactory.gunweaversarmament.registry.AttributeRegistry;
 import jp.aquafactory.gunweaversarmament.registry.CreativeTabRegistry;
@@ -31,5 +32,6 @@ public class GunweaversArmament {
         modEventBus.addListener(AttributeRegistry::modifyEntityAttributes);
         modEventBus.addListener(DataGenerators::gatherData);
         modEventBus.addListener(GunShotPayload::register);
+        modEventBus.addListener(GunBurstPayload::register);
     }
 }

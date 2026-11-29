@@ -2,10 +2,15 @@ package jp.aquafactory.gunweaversarmament.registry;
 
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
+import jp.aquafactory.gunweaversarmament.spell.CondenseBulletSpell;
+import jp.aquafactory.gunweaversarmament.spell.LikeTurretSpell;
 import jp.aquafactory.gunweaversarmament.spell.ManaBulletSpell;
+import jp.aquafactory.gunweaversarmament.spell.PrecisionShotSpell;
 import jp.aquafactory.gunweaversarmament.spell.QuickBulletSpell;
 import jp.aquafactory.gunweaversarmament.spell.QuickReloadSpell;
 import jp.aquafactory.gunweaversarmament.spell.RecoilJumpSpell;
+import jp.aquafactory.gunweaversarmament.spell.RiggedSoulSpell;
+import jp.aquafactory.gunweaversarmament.spell.TripleBurstSpell;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -20,6 +25,16 @@ public final class SpellRegistry {
             SPELLS.register("quick_reload", QuickReloadSpell::new);
     public static final DeferredHolder<AbstractSpell, QuickBulletSpell> QUICK_BULLET =
             SPELLS.register("quick_bullet", QuickBulletSpell::new);
+    public static final DeferredHolder<AbstractSpell, PrecisionShotSpell> PRECISION_SHOT =
+            SPELLS.register("precision_shot", PrecisionShotSpell::new);
+    public static final DeferredHolder<AbstractSpell, TripleBurstSpell> TRIPLE_BURST =
+            SPELLS.register("triple_burst", TripleBurstSpell::new);
+    public static final DeferredHolder<AbstractSpell, LikeTurretSpell> LIKE_TURRET =
+            SPELLS.register("like_turret", LikeTurretSpell::new);
+    public static final DeferredHolder<AbstractSpell, RiggedSoulSpell> RIGGED_SOUL =
+            SPELLS.register("rigged_soul", RiggedSoulSpell::new);
+    public static final DeferredHolder<AbstractSpell, CondenseBulletSpell> CONDENSE_BULLET =
+            SPELLS.register("condense_bullet", CondenseBulletSpell::new);
 
     private SpellRegistry() {
     }
