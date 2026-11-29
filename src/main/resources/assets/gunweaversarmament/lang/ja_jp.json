@@ -20,6 +20,7 @@
   "spell.gunweaversarmament.triple_burst": "トリプルバースト",
   "spell.gunweaversarmament.rigged_soul": "リグドソウル",
   "spell.gunweaversarmament.like_turret": "ライクタレット",
+  "spell.gunweaversarmament.condense_bullet": "コンデンスバレット",
 
   "spell.gunweaversarmament.mana_bullet.guide": "利き手に持っている銃に魔力を込めて銃弾を消費せずに射撃する。あくまでも銃弾代わりにマナを込めるだけのため、攻撃性能は使用する銃のみに依存する。",
   "spell.gunweaversarmament.recoil_jump.guide": "利き手に持っている銃を視線に関係なく真下へ撃ち、後退反動で上へ跳ぶ。銃の発射間隔を無視して撃てるが、弾を一発消費する。",
@@ -29,6 +30,7 @@
   "spell.gunweaversarmament.triple_burst.guide": "利き手に持っている銃に魔力を込めて一発の銃弾で三連射する。通常の連射と比べてリコイルなどは抑えられるものの強制的に連射することから制御が困難で、一発辺りの威力も減少する。",
   "spell.gunweaversarmament.rigged_soul.guide": "ソウルファイアコインを錬成し前方に向かって弾き出す。このソウルファイアコインは跳弾させた際に跳弾先がモディファイアのものとは異なる。",
   "spell.gunweaversarmament.like_turret.guide": "利き手に持っている銃に魔力を流し込み続け、強制的にフルオート銃として連射する。魔力によって連射速度とリコイルが変化するものの、機構に介入するだけのため銃弾は通常通り消費する。",
+  "spell.gunweaversarmament.condense_bullet.guide": "利き手に持っている銃の銃弾に直接魔力を込めて威力を増幅させて射撃する。装填された銃弾を魔力で結合させるため、装填されている弾数に応じて威力が増幅するがマガジン内の弾を全て消費する。この消費は如何なる手段でも無効化することができない。銃弾に魔力が込められるためこの魔法の系統の魔法耐性の影響を受けるようになるが、既にモディファイアによって魔力が帯びている場合はその魔力と系統を利用する。",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "弾薬を消費しない",
   "ui.gunweaversarmament.tooltip.require_ammo": "弾薬を消費する",
@@ -40,6 +42,8 @@
   "ui.gunweaversarmament.tooltip.recoil_rate": "反動: %s%%",
   "ui.gunweaversarmament.tooltip.coin_count": "コイン数: %s",
   "ui.gunweaversarmament.tooltip.fire_rate_bonus": "連射速度: %s%%",
+  "ui.gunweaversarmament.tooltip.damage_per_ammo": "現在の残弾ダメージ補正: %s%%",
+  "ui.gunweaversarmament.tooltip.damage_per_ammo.no_gun": "残弾ダメージ基礎補正: %s%% (伸びは逓減する)",
 
   "ui.gunweaversarmament.require_firearm": "%sを詠唱するには利き手に銃を持つ必要がある！",
   "ui.gunweaversarmament.failed_by_firerate": "%sは手持ちの銃の連射速度を無視して詠唱できない！",

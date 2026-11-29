@@ -20,6 +20,7 @@
   "spell.gunweaversarmament.triple_burst": "Triple Burst",
   "spell.gunweaversarmament.rigged_soul": "Rigged Soul",
   "spell.gunweaversarmament.like_turret": "Like Turret",
+  "spell.gunweaversarmament.condense_bullet": "Condense Bullet",
 
   "spell.gunweaversarmament.mana_bullet.guide": "Infuse the gun in your main hand with mana and fire without spending ammunition. The shot uses the gun's normal stats.",
   "spell.gunweaversarmament.recoil_jump.guide": "Fire the gun in your main hand straight down and ride the blowback upward. This spends one round and can fire while the gun is cycling.",
@@ -29,6 +30,7 @@
   "spell.gunweaversarmament.triple_burst.guide": "Infuse your main-hand gun with mana to fire a three-shot burst using one round. Even with reduced recoil, the rapid burst is difficult to control, and each shot deals less damage.",
   "spell.gunweaversarmament.rigged_soul.guide": "Conjures Soulfire Coins and flicks them forward. When shot, these coins select a ricochet target differently from coins created by the modifier.",
   "spell.gunweaversarmament.like_turret.guide": "Channel mana into your main-hand gun to fire it in full auto. Spell power affects fire rate and recoil, and the gun consumes ammunition as usual.",
+  "spell.gunweaversarmament.condense_bullet.guide": "Infuse a shot from your main-hand gun with mana. Its damage scales with the round count, and it always consumes all loaded and usable reserve rounds. The shot uses Gunweaving magic unless a modifier has already imbued it, and spell resistance applies accordingly.",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "No Ammo Required",
   "ui.gunweaversarmament.tooltip.require_ammo": "Ammo Required",
@@ -40,6 +42,8 @@
   "ui.gunweaversarmament.tooltip.recoil_rate": "Recoil: %s%%",
   "ui.gunweaversarmament.tooltip.coin_count": "%s Coins",
   "ui.gunweaversarmament.tooltip.fire_rate_bonus": "Fire Rate: %s%%",
+  "ui.gunweaversarmament.tooltip.damage_per_ammo": "Current Ammo Damage Factor: %s%%",
+  "ui.gunweaversarmament.tooltip.damage_per_ammo.no_gun": "Base Ammo Bonus: %s%% (diminishing returns)",
 
   "ui.gunweaversarmament.require_firearm": "Hold a gun in the main hand to cast %s.",
   "ui.gunweaversarmament.failed_by_firerate": "Can't cast %s while the gun is cycling.",

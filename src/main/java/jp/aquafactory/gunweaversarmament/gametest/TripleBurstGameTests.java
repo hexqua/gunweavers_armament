@@ -119,7 +119,8 @@ public final class TripleBurstGameTests {
         }
     }
 
-    @GameTest(template = TEMPLATE)
+    // 他のテストが詠唱完了用に送る LevelTickEvent を自然経過の計測から外す。
+    @GameTest(template = TEMPLATE, batch = "triple_burst_natural")
     public static void oneRoundSupportsTheFullBurstAfterANaturalCast(GameTestHelper helper) {
         try (var probe = new BurstProbe(helper, new ItemStack(IronsArtificeItems.MUSKET.get()))) {
             probe.load(1);

@@ -45,6 +45,7 @@ public final class GunweavingShot {
     private final @Nullable Float precisionSpreadMultiplier;
     private final float recoilMultiplier;
     private final @Nullable Double fireRateMultiplier;
+    private final @Nullable CondenseBulletShot condensedShot;
     private boolean enteredTurretShot;
     private ShotProfile profile;
     private Vec2 permanentRecoil = Vec2.ZERO;
@@ -53,7 +54,7 @@ public final class GunweavingShot {
     private GunweavingShot(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
                            AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
                            float damageMultiplier, @Nullable Float precisionSpreadMultiplier, float recoilMultiplier,
-                           @Nullable Double fireRateMultiplier) {
+                           @Nullable Double fireRateMultiplier, @Nullable CondenseBulletShot condensedShot) {
         this.shooter = shooter;
         this.gun = shooter.getMainHandItem();
         this.slot = shooter.getInventory().selected;
@@ -64,19 +65,26 @@ public final class GunweavingShot {
         this.precisionSpreadMultiplier = precisionSpreadMultiplier;
         this.recoilMultiplier = recoilMultiplier;
         this.fireRateMultiplier = fireRateMultiplier;
+        this.condensedShot = condensedShot;
     }
 
     static boolean fire(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
                         AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
                         float damageMultiplier, @Nullable Float precisionSpreadMultiplier, float recoilMultiplier) {
         return fire(new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier, damageMultiplier,
-                precisionSpreadMultiplier, recoilMultiplier, null)).fired();
+                precisionSpreadMultiplier, recoilMultiplier, null, null)).fired();
     }
 
     static FireOutcome fireTurretShot(ServerPlayer shooter, AbstractGunweavingSpell.FireDelay fireDelay,
                                       double fireRateMultiplier, float recoilMultiplier) {
         return fire(new GunweavingShot(shooter, AbstractGunweavingSpell.Ammunition.NORMAL, fireDelay,
-                null, 1.0F, null, recoilMultiplier, fireRateMultiplier));
+                null, 1.0F, null, recoilMultiplier, fireRateMultiplier, null));
+    }
+
+    static boolean fireCondensedShot(ServerPlayer shooter, AbstractGunweavingSpell.FireDelay fireDelay,
+                                      float spellPower) {
+        return fire(new GunweavingShot(shooter, AbstractGunweavingSpell.Ammunition.NORMAL, fireDelay,
+                null, 1.0F, null, 1.0F, null, new CondenseBulletShot(spellPower))).fired();
     }
 
     private static FireOutcome fire(GunweavingShot shot) {
@@ -141,7 +149,7 @@ public final class GunweavingShot {
         if (shot != null && shot.profile == null && shot.shooter == event.getEntity()
                 && shot.gun == profile.itemStack()) {
             shot.profile = profile;
-            if (shot.ammunition == AbstractGunweavingSpell.Ammunition.FREE) {
+            if (shot.ammunition == AbstractGunweavingSpell.Ammunition.FREE || shot.condensedShot != null) {
                 // Assortie が予備弾を選ぶ LOWEST より先に必要弾数をゼロにする。
                 event.setAmmoToConsume(0);
             }
@@ -153,6 +161,32 @@ public final class GunweavingShot {
                 profile.modifyValue(ShotComponents.FIRE_RATE,
                         new ValueModifier(shot.fireRateMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
             }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void validateCondensedShot(GunAboutToShootEvent event) {
+        var shot = findShot(event.getEntity(), event.getShotProfile());
+        if (shot != null && shot.condensedShot != null
+                && !CondenseBulletShot.hasAmmo(shot.shooter, shot.gun)) {
+            event.setCanceled(true);
+            AbstractGunweavingSpell.notifyFailure(shot.shooter, CondenseBulletSpell.insufficientAmmo(shot.shooter));
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void prepareCondensedShot(GunShootEvent.Pre event) {
+        var shot = findShot(event.getEntity(), event.getShotProfile());
+        if (shot != null && shot.condensedShot != null) {
+            shot.condensedShot.prepare(shot.shooter, event.getShotProfile());
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void finishCondensedShot(GunShootEvent.Post event) {
+        var shot = findShot(event.getEntity(), event.getShotProfile());
+        if (shot != null && shot.condensedShot != null) {
+            shot.condensedShot.finish(shot.shooter, shot.gun);
         }
     }
 

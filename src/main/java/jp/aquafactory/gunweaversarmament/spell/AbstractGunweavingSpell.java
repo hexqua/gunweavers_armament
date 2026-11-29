@@ -92,6 +92,10 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
         return fireGun(player, magicData, Ammunition.NORMAL, null, 1.0F, spreadMultiplier);
     }
 
+    protected final boolean fireCondensedShot(ServerPlayer player, MagicData magicData, float spellPower) {
+        return isStillHeld(player, magicData) && GunweavingShot.fireCondensedShot(player, fireDelay(), spellPower);
+    }
+
     private boolean fireGun(ServerPlayer player, MagicData magicData, Ammunition ammunition,
                             @Nullable Float downwardBlowbackMultiplier, float damageMultiplier,
                             @Nullable Float precisionSpreadMultiplier) {

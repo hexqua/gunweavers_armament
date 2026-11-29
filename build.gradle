@@ -175,6 +175,7 @@ dependencies {
     devIronsRuntimeOnly "io.redspace:atlas_api:${atlas_api_version}"
 
     devCompatRuntimeOnly "curse.maven:apprentices-codex-1450885:${apprentices_codex_curseforge_file_id}"
+    compileOnly "curse.maven:artifices-assortie-1796239:${artifices_assortie_curseforge_file_id}"
     devCompatRuntimeOnly "curse.maven:artifices-assortie-1796239:${artifices_assortie_curseforge_file_id}"
     devCompatRuntimeOnly "curse.maven:arms-n-artifice-heavy-artillery-1777174:${heavy_artillery_curseforge_file_id}"
     devCompatRuntimeOnly "curse.maven:expansion-pack-for-irons-arms-n-artifice-1684245:${artifice_expansion_curseforge_file_id}"
