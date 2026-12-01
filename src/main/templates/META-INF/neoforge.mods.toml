@@ -22,9 +22,6 @@ Add Gun Handling Spell and Curios.
 [[mixins]]
 config="${mod_id}.mixins.json"
 
-[[mixins]]
-config="${mod_id}.assortie.mixins.json"
-
 #[[accessTransformers]]
 #file="META-INF/accesstransformer.cfg"
 
@@ -73,6 +70,6 @@ config="${mod_id}.assortie.mixins.json"
 [[dependencies."${mod_id}"]]
     modId="artificesassortie"
     type="optional"
-    versionRange="*"
+    versionRange="[${artifices_assortie_version},)"
     ordering="AFTER"
     side="BOTH"

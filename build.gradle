@@ -213,6 +213,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             irons_artifice_version : irons_artifice_version,
             geckolib_version       : geckolib_version,
             irons_jewelry_version  : irons_jewelry_version,
+            artifices_assortie_version: artifices_assortie_version,
             loader_version_range   : loader_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
