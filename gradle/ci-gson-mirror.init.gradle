@@ -1,0 +1,25 @@
+import org.gradle.api.artifacts.dsl.RepositoryHandler
+
+void useGsonMirror(RepositoryHandler repositories) {
+    repositories.exclusiveContent {
+        forRepository {
+            repositories.maven {
+                name = 'GsonGcsMirror'
+                url = uri('https://maven-central-eu.storage-download.googleapis.com/maven2/')
+            }
+        }
+        filter {
+            includeModule 'com.google.code.gson', 'gson'
+            includeModule 'com.google.code.gson', 'gson-parent'
+        }
+    }
+}
+
+// 設定プラグインの依存解決より先にミラーを登録する。
+gradle.beforeSettings { settings ->
+    useGsonMirror(settings.pluginManagement.repositories)
+}
+
+gradle.beforeProject { project ->
+    useGsonMirror(project.repositories)
+}
