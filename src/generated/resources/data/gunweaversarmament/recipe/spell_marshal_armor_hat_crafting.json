@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "irons_spellbooks:wizard_base_helmet"
+    },
+    {
+      "item": "gunweaversarmament:gunweaving_rune"
+    },
+    {
+      "item": "irons_artifice:cowboy_hat"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "gunweaversarmament:spell_marshal_armor_hat"
+  }
+}

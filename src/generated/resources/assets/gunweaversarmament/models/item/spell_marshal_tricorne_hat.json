@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gunweaversarmament:item/spell_marshal_tricorne_hat"
+  }
+}

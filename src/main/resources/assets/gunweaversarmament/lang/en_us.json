@@ -11,6 +11,15 @@
   "item.gunweaversarmament.arcane_round_type_reagent": "Arcane Round-Type Reagent",
   "item.gunweaversarmament.gunweaving_rune": "Gunweaving Rune",
   "item.gunweaversarmament.gunweaving_upgrade_orb": "Gunweaving Upgrade Orb",
+  "item.gunweaversarmament.spell_marshal_armor_hat": "Spell Marshal's Hat",
+  "item.gunweaversarmament.spell_marshal_armor_coat": "Spell Marshal's Coat",
+  "item.gunweaversarmament.spell_marshal_armor_leggings": "Spell Marshal's Leggings",
+  "item.gunweaversarmament.spell_marshal_armor_boots": "Spell Marshal's Boots",
+  "item.gunweaversarmament.spell_marshal_tricorne_hat": "Spell Marshal's Tricorne",
+
+  "item.gunweaversarmament.spell_marshal_armor_coat.desc": "Ignores Bullet Spread penalties for %ss after drawing a gun",
+  "item.gunweaversarmament.spell_marshal_armor_leggings.desc": "Ignores the movement penalty to Bullet Spread while sneaking on the ground",
+  "item.gunweaversarmament.spell_marshal_armor_boots.desc": "Greatly reduces Character Blowback while sneaking",
 
   "spell.gunweaversarmament.mana_bullet": "Mana Bullet",
   "spell.gunweaversarmament.recoil_jump": "Recoil Jump",
