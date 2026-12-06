@@ -16,6 +16,7 @@ import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
+import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SpellRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
@@ -27,6 +28,7 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
@@ -56,17 +58,22 @@ public final class RecoilJumpGameTests {
 
     @GameTest(template = "gametest/basic_floor")
     public static void recoilJumpFiresDownwardDuringFireDelay(GameTestHelper helper) {
-        assertJump(helper, 1, 1.0);
-        assertJump(helper, 6, 1.5);
+        assertJump(helper, 1, 1.0, false);
+        assertJump(helper, 6, 1.5, false);
+        assertJump(helper, 6, 1.5, true);
         helper.succeed();
     }
 
-    private static void assertJump(GameTestHelper helper, int spellLevel, double expectedMultiplier) {
+    private static void assertJump(GameTestHelper helper, int spellLevel, double expectedMultiplier, boolean withBoots) {
         withPlayer(helper, player -> {
             var gunItem = IronsArtificeItems.BLUNDERBUSS.get();
             var gun = new ItemStack(gunItem);
             setRounds(gun, 2);
             player.getInventory().setItem(0, gun);
+            if (withBoots) {
+                player.setShiftKeyDown(true);
+                player.setItemSlot(EquipmentSlot.FEET, new ItemStack(ItemRegistry.SPELL_MARSHAL_ARMOR_BOOTS.get()));
+            }
             var profile = GunplayManager.compose(player, gunItem.getGun(), gun);
             double strength = profile.value(ShotComponents.CHARACTER_BLOWBACK);
             FireDelayState.start(player, gun, 80, 1);
@@ -95,7 +102,7 @@ public final class RecoilJumpGameTests {
             helper.assertTrue(directions.equals(List.of(new Vec3(0, -1, 0))) && player.getXRot() == 0,
                     "The shot must aim straight down without changing the server-side view angle");
             var velocity = player.getDeltaMovement();
-            double expectedY = strength * expectedMultiplier * 0.5 + 0.05;
+            double expectedY = (strength * expectedMultiplier * 0.5 + 0.05) * (withBoots ? 0.25 : 1.0);
             helper.assertTrue(Math.abs(velocity.y - expectedY) < 1e-6 && velocity.x == 0 && velocity.z == 0,
                     "Unexpected Recoil Jump velocity at level " + spellLevel + ": " + velocity + ", expected Y=" + expectedY);
             helper.assertTrue(FireDelayState.get(player).duration() == profile.fireDelayTicks()

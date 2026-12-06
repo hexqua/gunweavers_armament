@@ -3,6 +3,8 @@ package jp.aquafactory.gunweaversarmament.registry;
 import io.redspace.ironsspellbooks.item.UpgradeOrbItem;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
+import jp.aquafactory.gunweaversarmament.item.SpellMarshalArmorItem;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -15,6 +17,21 @@ public final class ItemRegistry {
     public static final DeferredItem<UpgradeOrbItem> GUNWEAVING_UPGRADE_ORB = ITEMS.registerItem("gunweaving_upgrade_orb",
             properties -> new UpgradeOrbItem(properties.rarity(Rarity.UNCOMMON).fireResistant()
                     .component(ComponentRegistry.UPGRADE_ORB_TYPE, MagicRegistry.GUNWEAVING_POWER)));
+
+    public static final DeferredItem<SpellMarshalArmorItem> SPELL_MARSHAL_ARMOR_HAT =
+            registerMarshalArmor("spell_marshal_armor_hat", ArmorItem.Type.HELMET);
+    public static final DeferredItem<SpellMarshalArmorItem> SPELL_MARSHAL_TRICORNE_HAT =
+            registerMarshalArmor("spell_marshal_tricorne_hat", ArmorItem.Type.HELMET);
+    public static final DeferredItem<SpellMarshalArmorItem> SPELL_MARSHAL_ARMOR_COAT =
+            registerMarshalArmor("spell_marshal_armor_coat", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<SpellMarshalArmorItem> SPELL_MARSHAL_ARMOR_LEGGINGS =
+            registerMarshalArmor("spell_marshal_armor_leggings", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<SpellMarshalArmorItem> SPELL_MARSHAL_ARMOR_BOOTS =
+            registerMarshalArmor("spell_marshal_armor_boots", ArmorItem.Type.BOOTS);
+
+    private static DeferredItem<SpellMarshalArmorItem> registerMarshalArmor(String name, ArmorItem.Type type) {
+        return ITEMS.registerItem(name, properties -> new SpellMarshalArmorItem(type, properties));
+    }
 
     private ItemRegistry() {
     }

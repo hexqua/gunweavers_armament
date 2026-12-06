@@ -15,6 +15,11 @@ public final class GunweavingItemModels extends ItemModelProvider {
     protected void registerModels() {
         basicItem(ItemRegistry.ARCANE_ROUND_TYPE_REAGENT.get());
         basicItem(ItemRegistry.GUNWEAVING_RUNE.get());
+        basicItem(ItemRegistry.SPELL_MARSHAL_ARMOR_HAT.get());
+        basicItem(ItemRegistry.SPELL_MARSHAL_TRICORNE_HAT.get());
+        basicItem(ItemRegistry.SPELL_MARSHAL_ARMOR_COAT.get());
+        basicItem(ItemRegistry.SPELL_MARSHAL_ARMOR_LEGGINGS.get());
+        basicItem(ItemRegistry.SPELL_MARSHAL_ARMOR_BOOTS.get());
         withExistingParent(ItemRegistry.GUNWEAVING_UPGRADE_ORB.getId().getPath(), "item/generated")
                 .texture("layer0", "irons_spellbooks:item/upgrade_orb_base")
                 .texture("layer1", "irons_spellbooks:item/upgrade_orb_swirl")

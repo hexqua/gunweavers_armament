@@ -1,6 +1,7 @@
 package jp.aquafactory.gunweaversarmament.datagen;
 
 import io.redspace.irons_artifice.registry.IronsArtificeItems;
+import io.redspace.ironsspellbooks.util.ModTags;
 import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SchoolTags;
 import net.minecraft.core.HolderLookup;
@@ -9,6 +10,12 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.SmithingTransformRecipe;
+import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -50,5 +57,28 @@ public final class GunweavingRecipes extends RecipeProvider {
                 .define('O', UPGRADE_ORB.get())
                 .unlockedBy("has_upgrade_orb", has(UPGRADE_ORB.get()))
                 .save(output);
+
+        spellMarshalArmor(output, ItemRegistry.SPELL_MARSHAL_ARMOR_HAT, ModTags.BASE_WIZARD_HELMET,
+                IronsArtificeItems.COWBOY_HAT.get());
+        spellMarshalArmor(output, ItemRegistry.SPELL_MARSHAL_TRICORNE_HAT, ModTags.BASE_WIZARD_HELMET,
+                IronsArtificeItems.TRICORNE_HAT.get());
+        spellMarshalArmor(output, ItemRegistry.SPELL_MARSHAL_ARMOR_COAT, ModTags.BASE_WIZARD_CHESTPLATE, ARCANE_ESSENCE.get());
+        spellMarshalArmor(output, ItemRegistry.SPELL_MARSHAL_ARMOR_LEGGINGS, ModTags.BASE_WIZARD_LEGGINGS, ARCANE_ESSENCE.get());
+        spellMarshalArmor(output, ItemRegistry.SPELL_MARSHAL_ARMOR_BOOTS, ModTags.BASE_WIZARD_BOOTS, ARCANE_ESSENCE.get());
+    }
+
+    private void spellMarshalArmor(RecipeOutput output, DeferredItem<? extends Item> armor, TagKey<Item> wizardArmor,
+                                   Item addition) {
+        var result = armor.get().getDefaultInstance();
+        var rune = ItemRegistry.GUNWEAVING_RUNE.get();
+        var base = Ingredient.of(wizardArmor);
+        output.accept(armor.getId().withSuffix("_smithing"),
+                new SmithingTransformRecipe(Ingredient.of(rune), base, Ingredient.of(addition), result), null);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result)
+                .requires(base)
+                .requires(rune)
+                .requires(addition)
+                .unlockedBy("has_wizard_armor", has(wizardArmor))
+                .save(output, armor.getId().withSuffix("_crafting"));
     }
 }
