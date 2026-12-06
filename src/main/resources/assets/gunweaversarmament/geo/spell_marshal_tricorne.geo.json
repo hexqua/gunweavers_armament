@@ -1,0 +1,50 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.spell_marshal_tricorne",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "bipedHead",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "armorHead",
+					"parent": "bipedHead",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "hat",
+					"parent": "armorHead",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "tricone_type",
+					"parent": "hat",
+					"pivot": [0, 24, 0],
+					"cubes": [
+						{"origin": [-4.5, 30.25, -5], "size": [9, 4, 10], "inflate": 0.1, "pivot": [0, 32.25, 0], "rotation": [-5, 0, 0], "uv": [0, 38]},
+						{"origin": [-1.5, 32.25, -5.45], "size": [3, 3, 1], "inflate": 0.1, "pivot": [0, 33.75, -4.95], "rotation": [0, 0, 45], "uv": [38, 38]}
+					]
+				},
+				{
+					"name": "tuba",
+					"parent": "tricone_type",
+					"pivot": [0, 31.25, 0],
+					"rotation": [-10, 0, 0],
+					"cubes": [
+						{"origin": [-7, 28.75, -7], "size": [14, 5, 14], "pivot": [0, 31.25, 0], "rotation": [0, -45, 0], "uv": [0, 0]},
+						{"origin": [-7, 29.25, -7], "size": [14, 5, 14], "inflate": 0.05, "pivot": [0, 31.75, 0], "rotation": [0, -45, 0], "uv": [0, 19]}
+					]
+				}
+			]
+		}
+	]
+}

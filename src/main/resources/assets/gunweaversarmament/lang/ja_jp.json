@@ -11,6 +11,15 @@
   "item.gunweaversarmament.arcane_round_type_reagent": "秘術の実包型試薬",
   "item.gunweaversarmament.gunweaving_rune": "銃織りのルーン",
   "item.gunweaversarmament.gunweaving_upgrade_orb": "銃織りのアップグレードオーブ",
+  "item.gunweaversarmament.spell_marshal_armor_hat": "魔導保安官の帽子",
+  "item.gunweaversarmament.spell_marshal_armor_coat": "魔導保安官のジャケット",
+  "item.gunweaversarmament.spell_marshal_armor_leggings": "魔導保安官のズボン",
+  "item.gunweaversarmament.spell_marshal_armor_boots": "魔導保安官のブーツ",
+  "item.gunweaversarmament.spell_marshal_tricorne_hat": "魔導保安官の三角帽子",
+
+  "item.gunweaversarmament.spell_marshal_armor_coat.desc": "銃を持ち替えてから%s秒以内の射撃は集弾率/拡散のペナルティが無効化される",
+  "item.gunweaversarmament.spell_marshal_armor_leggings.desc": "スニーク中且つ地上にいる時、移動による集弾率/拡散のペナルティが無効化される",
+  "item.gunweaversarmament.spell_marshal_armor_boots.desc": "スニーク中のプレイヤー後退反動を大幅に軽減する",
 
   "spell.gunweaversarmament.mana_bullet": "マナバレット",
   "spell.gunweaversarmament.recoil_jump": "リコイルジャンプ",
