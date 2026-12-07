@@ -1,9 +1,9 @@
-package jp.aquafactory.gunweaversarmament.client;
+package jp.aquafactory.gunweaversarmament.client.armor;
 
 import io.redspace.irons_artifice.client.armor.GenericArmorModel;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
-import jp.aquafactory.gunweaversarmament.item.SpellMarshalArmorItem;
-import jp.aquafactory.gunweaversarmament.item.SpellMarshalGunEffects;
+import jp.aquafactory.gunweaversarmament.item.armor.SpellMarshalArmorItem;
+import jp.aquafactory.gunweaversarmament.item.armor.SpellMarshalGunEffects;
 import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

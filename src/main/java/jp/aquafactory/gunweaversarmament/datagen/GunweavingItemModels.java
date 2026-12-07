@@ -20,6 +20,7 @@ public final class GunweavingItemModels extends ItemModelProvider {
         basicItem(ItemRegistry.SPELL_MARSHAL_ARMOR_COAT.get());
         basicItem(ItemRegistry.SPELL_MARSHAL_ARMOR_LEGGINGS.get());
         basicItem(ItemRegistry.SPELL_MARSHAL_ARMOR_BOOTS.get());
+        registerSpellBookModels();
         withExistingParent(ItemRegistry.GUNWEAVING_UPGRADE_ORB.getId().getPath(), "item/generated")
                 .texture("layer0", "irons_spellbooks:item/upgrade_orb_base")
                 .texture("layer1", "irons_spellbooks:item/upgrade_orb_swirl")
@@ -28,5 +29,11 @@ public final class GunweavingItemModels extends ItemModelProvider {
                 .texture("layer0", modLoc("item/scroll_gunweaving"));
         withExistingParent("affinity_ring_gunweaving", "item/generated")
                 .texture("layer0", modLoc("item/affinity_ring_gunweaving"));
+    }
+
+    private void registerSpellBookModels() {
+        var shared = modLoc("item/gunweaving_spellbook_base");
+        withExistingParent(ItemRegistry.GUNWEAVERS_FIELD_MANUAL.getId().getPath(), shared);
+        withExistingParent(ItemRegistry.MARSHALS_SPELL_MANUAL.getId().getPath(), shared);
     }
 }

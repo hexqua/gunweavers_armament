@@ -10,7 +10,7 @@ import io.redspace.irons_artifice.data.Value;
 import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.FireOutcome;
 import io.redspace.irons_artifice.item.GunplayManager;
-import jp.aquafactory.gunweaversarmament.item.SpellMarshalGunEffects;
+import jp.aquafactory.gunweaversarmament.item.armor.SpellMarshalGunEffects;
 import jp.aquafactory.gunweaversarmament.spell.GunweavingShot;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
