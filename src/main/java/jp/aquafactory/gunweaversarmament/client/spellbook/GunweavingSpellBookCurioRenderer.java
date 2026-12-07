@@ -34,7 +34,7 @@ final class GunweavingSpellBookCurioRenderer implements ICurioRenderer {
             poseStack.translate(hipX * MODEL_PIXEL, 9 * MODEL_PIXEL, 0);
             poseStack.mulPose(Axis.ZP.rotationDegrees(185));
             poseStack.scale(0.625f, 0.625f, 0.625f);
-            poseStack.translate(0, -12 * MODEL_PIXEL, 0);
+            poseStack.translate(0, -10 * MODEL_PIXEL, 0);
 
             // ItemRenderer を経由しないので、カスタム描画の原点補正をここで行う。
             poseStack.translate(-0.5, -0.5, -0.5);
