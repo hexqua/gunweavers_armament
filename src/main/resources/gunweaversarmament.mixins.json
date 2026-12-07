@@ -2,7 +2,14 @@
   "required": true,
   "package": "jp.aquafactory.gunweaversarmament.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["CowboyHatItemMixin", "GunplayManagerMixin", "TricorneItemMixin"],
+  "mixins": [
+    "CowboyHatItemMixin",
+    "GunplayManagerMixin",
+    "ManualReloadEventsMixin",
+    "ManualReloadPacketMixin",
+    "ManualReloadStateMixin",
+    "TricorneItemMixin"
+  ],
   "client": ["client.RecoilManagerAccessor", "client.InputHandlerMixin"],
   "injectors": { "defaultRequire": 1 }
 }

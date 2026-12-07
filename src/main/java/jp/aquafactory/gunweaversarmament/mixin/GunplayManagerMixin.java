@@ -1,19 +1,24 @@
 package jp.aquafactory.gunweaversarmament.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import io.redspace.irons_artifice.data.ComponentType;
+import io.redspace.irons_artifice.data.ReloadResult;
 import io.redspace.irons_artifice.data.ShotComponents;
 import io.redspace.irons_artifice.data.Value;
 import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.FireOutcome;
 import io.redspace.irons_artifice.item.GunplayManager;
 import jp.aquafactory.gunweaversarmament.item.armor.SpellMarshalGunEffects;
+import jp.aquafactory.gunweaversarmament.item.spellbook.MarshalManualReload;
 import jp.aquafactory.gunweaversarmament.spell.GunweavingShot;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,6 +29,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = GunplayManager.class, remap = false)
 @SuppressWarnings("unused")
 abstract class GunplayManagerMixin {
+    @ModifyReturnValue(method = "countBullets", at = @At("RETURN"))
+    private static int gunweaversarmament$countManualAmmo(int count, Player player) {
+        return MarshalManualReload.addAvailable(player, count);
+    }
+
+    @WrapMethod(method = "consumeBullets")
+    private static void gunweaversarmament$consumeManualAmmo(Player player, int rounds, Operation<Void> original) {
+        MarshalManualReload.consume(player, rounds, amount -> original.call(player, amount));
+    }
+
+    @WrapMethod(method = "attemptFinishReload")
+    private static ReloadResult gunweaversarmament$isolateNestedReload(LivingEntity living, ItemStack gun, int rounds,
+                                                                     Operation<ReloadResult> original) {
+        return MarshalManualReload.withoutStartSource(() -> original.call(living, gun, rounds));
+    }
+
     @Inject(method = "tryFire", at = @At("HEAD"), cancellable = true)
     private static void gunweaversarmament$blockTurretInput(LivingEntity shooter, Vec3 direction,
                                                             CallbackInfoReturnable<FireOutcome> callback) {

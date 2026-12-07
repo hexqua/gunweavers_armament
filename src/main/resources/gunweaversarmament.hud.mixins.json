@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "jp.aquafactory.gunweaversarmament.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ManualAmmoHudMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
