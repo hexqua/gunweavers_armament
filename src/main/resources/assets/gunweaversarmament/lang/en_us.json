@@ -30,7 +30,7 @@
   "item.gunweaversarmament.marshals_spell_manual.current_compact": "Generated ammo: %1$s/%2$s · %3$s",
   "item.gunweaversarmament.marshals_spell_manual.mode_1": "Carried ammo first",
   "item.gunweaversarmament.marshals_spell_manual.mode_2": "Manual ammo first",
-  "item.gunweaversarmament.gunweavers_field_manual.desc": "(todo:翻訳,文のテイストをカウボーイハット合わせにする)銃で敵を倒すと刻まれた呪文のクールダウンが進行(クールダウン: %s秒)",
+  "item.gunweaversarmament.gunweavers_field_manual.desc": "Reduce inscribed spell cooldowns on bullet kills (%ss cooldown)",
 
   "spell.gunweaversarmament.mana_bullet": "Mana Bullet",
   "spell.gunweaversarmament.recoil_jump": "Recoil Jump",
@@ -84,5 +84,6 @@
   "subtitle.gunweaversarmament.sound.gunweave_cast": "Gunweaving",
   "subtitle.gunweaversarmament.sound.weaving_reload": "Guns magically reload",
   "subtitle.gunweaversarmament.sound.weaving_quick": "Instantly Gunweaving",
-  "subtitle.gunweaversarmament.sound.weaving_coin": "Coin shot"
+  "subtitle.gunweaversarmament.sound.weaving_coin": "Coin shot",
+  "subtitle.gunweaversarmament.sound.gunweavers_accel": "Field Manual gathers magic"
 }

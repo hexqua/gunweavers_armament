@@ -2,6 +2,8 @@ package jp.aquafactory.gunweaversarmament.datagen;
 
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
+import net.minecraft.sounds.SoundEvents;
+import net.neoforged.neoforge.common.data.SoundDefinition.SoundType;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
@@ -29,5 +31,8 @@ final class SoundDataProvider extends SoundDefinitionsProvider {
         add(coinSound.getId(), definition()
                 .subtitle("subtitle.gunweaversarmament.sound.weaving_coin")
                 .with(sound(coinSound.getId())));
+        add(SoundRegistry.GUNWEAVERS_ACCEL.getId(), definition()
+                .subtitle("subtitle.gunweaversarmament.sound.gunweavers_accel")
+                .with(sound(SoundEvents.ENCHANTMENT_TABLE_USE.getLocation(), SoundType.EVENT)));
     }
 }

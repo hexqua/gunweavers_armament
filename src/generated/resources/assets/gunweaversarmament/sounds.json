@@ -5,6 +5,15 @@
     ],
     "subtitle": "subtitle.gunweaversarmament.sound.gunweave_cast"
   },
+  "gunweavers_accel": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "block.enchantment_table.use"
+      }
+    ],
+    "subtitle": "subtitle.gunweaversarmament.sound.gunweavers_accel"
+  },
   "weaving_coin": {
     "sounds": [
       "gunweaversarmament:weaving_coin"

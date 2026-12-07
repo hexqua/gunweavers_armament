@@ -1,6 +1,7 @@
 package jp.aquafactory.gunweaversarmament;
 
 import jp.aquafactory.gunweaversarmament.datagen.DataGenerators;
+import jp.aquafactory.gunweaversarmament.item.spellbook.FieldManualEffects;
 import jp.aquafactory.gunweaversarmament.item.spellbook.MarshalManualAmmo;
 import jp.aquafactory.gunweaversarmament.item.spellbook.MarshalManualConfig;
 import jp.aquafactory.gunweaversarmament.network.GunBurstPayload;
@@ -28,6 +29,7 @@ public class GunweaversArmament {
     public GunweaversArmament(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.SERVER, MarshalManualConfig.SPEC);
         MarshalManualAmmo.COMPONENTS.register(modEventBus);
+        FieldManualEffects.ATTACHMENTS.register(modEventBus);
         ItemRegistry.ITEMS.register(modEventBus);
         AttributeRegistry.ATTRIBUTES.register(modEventBus);
         GunweavingSchoolRegistry.SCHOOLS.register(modEventBus);

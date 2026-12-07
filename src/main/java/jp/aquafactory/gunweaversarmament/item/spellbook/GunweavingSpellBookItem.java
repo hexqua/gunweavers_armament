@@ -5,6 +5,7 @@ import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
 import jp.aquafactory.gunweaversarmament.client.spellbook.GunweavingSpellBookRenderer;
 import jp.aquafactory.gunweaversarmament.registry.AttributeRegistry;
+import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -35,6 +36,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import top.theillusivec4.curios.api.SlotContext;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -54,6 +56,27 @@ public final class GunweavingSpellBookItem extends SpellBook implements GeoItem 
                 new AttributeContainer(MAX_MANA, 200, AttributeModifier.Operation.ADD_VALUE),
                 new AttributeContainer(AttributeRegistry.GUNWEAVING_SPELL_POWER, 0.1,
                         AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+    }
+
+    @Override
+    public List<Component> getAttributesTooltip(List<Component> tooltips, TooltipContext context, ItemStack stack) {
+        if (!stack.is(ItemRegistry.GUNWEAVERS_FIELD_MANUAL)) {
+            return super.getAttributesTooltip(tooltips, context, stack);
+        }
+
+        var lines = new ArrayList<>(tooltips);
+        int index = TooltipsUtils.indexOfComponent(lines, "curios.modifiers.spellbook");
+        if (index < 0) {
+            index = lines.size();
+        } else {
+            do {
+                index++;
+            } while (index < lines.size() && !lines.get(index).equals(Component.empty()));
+        }
+        lines.add(index, Component.literal(" ").append(Component.translatable(stack.getDescriptionId() + ".desc",
+                MarshalManualConfig.value(MarshalManualConfig.FIELD_MANUAL_COOLDOWN_SECONDS)))
+                .withStyle(ChatFormatting.GOLD));
+        return lines;
     }
 
     @Override

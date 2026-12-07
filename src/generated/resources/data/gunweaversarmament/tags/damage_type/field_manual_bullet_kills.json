@@ -1,0 +1,9 @@
+{
+  "values": [
+    "irons_artifice:bullet",
+    {
+      "id": "artificesassortie:oil_bullet",
+      "required": false
+    }
+  ]
+}

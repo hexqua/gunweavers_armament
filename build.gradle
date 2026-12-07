@@ -130,6 +130,7 @@ neoForge {
             sourceSet = sourceSets.devIrons
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
             programArguments.addAll '--existing-mod', 'irons_spellbooks'
+            programArguments.addAll '--existing-mod', 'irons_artifice'
         }
 
         configureEach {
