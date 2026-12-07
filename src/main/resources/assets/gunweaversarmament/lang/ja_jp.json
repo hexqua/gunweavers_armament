@@ -16,10 +16,18 @@
   "item.gunweaversarmament.spell_marshal_armor_leggings": "魔導保安官のズボン",
   "item.gunweaversarmament.spell_marshal_armor_boots": "魔導保安官のブーツ",
   "item.gunweaversarmament.spell_marshal_tricorne_hat": "魔導保安官の三角帽子",
+  "item.gunweaversarmament.marshals_spell_manual": "保安官の魔導教本",
+  "item.gunweaversarmament.gunweavers_field_manual": "銃織術師の実践教本",
 
   "item.gunweaversarmament.spell_marshal_armor_coat.desc": "銃を持ち替えてから%s秒以内の射撃は集弾率/拡散のペナルティが無効化される",
   "item.gunweaversarmament.spell_marshal_armor_leggings.desc": "スニーク中且つ地上にいる時、移動による集弾率/拡散のペナルティが無効化される",
   "item.gunweaversarmament.spell_marshal_armor_boots.desc": "スニーク中のプレイヤー後退反動を大幅に軽減する",
+  "item.gunweaversarmament.marshals_spell_manual.desc_1": "%1$s秒につきマナを%2$s消費して1発分の銃弾を生成する",
+  "item.gunweaversarmament.marshals_spell_manual.desc_2.mode1": "リロード時に手持ちに銃弾が無い時に代わりに使用できる",
+  "item.gunweaversarmament.marshals_spell_manual.desc_2.mode2": "リロード時に手持ちの銃弾より優先的に使用する",
+  "item.gunweaversarmament.marshals_spell_manual.desc_3": "手に持ってスニークしながら使用することでリロード時の挙動を変更できる",
+  "item.gunweaversarmament.marshals_spell_manual.cuurent": "銃弾: %1$s/%2$s",
+  "item.gunweaversarmament.gunweavers_field_manual.desc": "銃で敵を倒すと刻まれた呪文のクールダウンが進行(クールダウン: %s秒)",
 
   "spell.gunweaversarmament.mana_bullet": "マナバレット",
   "spell.gunweaversarmament.recoil_jump": "リコイルジャンプ",

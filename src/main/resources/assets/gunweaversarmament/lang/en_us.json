@@ -16,10 +16,18 @@
   "item.gunweaversarmament.spell_marshal_armor_leggings": "Spell Marshal's Leggings",
   "item.gunweaversarmament.spell_marshal_armor_boots": "Spell Marshal's Boots",
   "item.gunweaversarmament.spell_marshal_tricorne_hat": "Spell Marshal's Tricorne",
+  "item.gunweaversarmament.marshals_spell_manual": "Marshal's Spell Manual",
+  "item.gunweaversarmament.gunweavers_field_manual": "Gunweaver's Field Manual",
 
   "item.gunweaversarmament.spell_marshal_armor_coat.desc": "Ignores Bullet Spread penalties for %ss after drawing a gun",
   "item.gunweaversarmament.spell_marshal_armor_leggings.desc": "Ignores the movement penalty to Bullet Spread while sneaking on the ground",
   "item.gunweaversarmament.spell_marshal_armor_boots.desc": "Greatly reduces Character Blowback while sneaking",
+  "item.gunweaversarmament.marshals_spell_manual.desc_1": "(todo:翻訳)%1$s秒につきマナを%2$s消費して1発分の銃弾を生成する",
+  "item.gunweaversarmament.marshals_spell_manual.desc_2.mode1": "(todo:翻訳)リロード時に手持ちに銃弾が無い時に代わりに使用できる",
+  "item.gunweaversarmament.marshals_spell_manual.desc_2.mode2": "(todo:翻訳)リロード時に手持ちの銃弾より優先的に使用する",
+  "item.gunweaversarmament.marshals_spell_manual.desc_3": "(todo:翻訳)手に持ってスニークしながら使用することでリロード時の挙動を変更できる",
+  "item.gunweaversarmament.marshals_spell_manual.cuurent": "(todo:翻訳)銃弾: %1$s/%2$s",
+  "item.gunweaversarmament.gunweavers_field_manual.desc": "(todo:翻訳,文のテイストをカウボーイハット合わせにする)銃で敵を倒すと刻まれた呪文のクールダウンが進行(クールダウン: %s秒)",
 
   "spell.gunweaversarmament.mana_bullet": "Mana Bullet",
   "spell.gunweaversarmament.recoil_jump": "Recoil Jump",
