@@ -1,7 +1,9 @@
 package jp.aquafactory.gunweaversarmament.item.spellbook;
 
+import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.item.SpellBook;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
 import jp.aquafactory.gunweaversarmament.client.spellbook.GunweavingSpellBookRenderer;
 import jp.aquafactory.gunweaversarmament.registry.AttributeRegistry;
@@ -43,6 +45,7 @@ import java.util.function.Consumer;
 import static io.redspace.ironsspellbooks.api.registry.AttributeRegistry.MAX_MANA;
 
 public final class GunweavingSpellBookItem extends SpellBook implements GeoItem {
+    private static final int SPELL_SLOTS = 10;
     private static final String MANUAL_TOOLTIP = "item.gunweaversarmament.marshals_spell_manual.";
     private static final int STORED_AMMO_COLOR = 0xA2E5E5;
     private static final RawAnimation EQUIP = RawAnimation.begin().thenLoop("equip");
@@ -51,7 +54,9 @@ public final class GunweavingSpellBookItem extends SpellBook implements GeoItem 
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
 
     public GunweavingSpellBookItem(Properties properties) {
-        super(10, properties.stacksTo(1).rarity(Rarity.UNCOMMON));
+        super(SPELL_SLOTS, properties.stacksTo(1).rarity(Rarity.UNCOMMON)
+                .component(ComponentRegistry.SPELL_CONTAINER,
+                        ISpellContainer.create(SPELL_SLOTS, true, true).mutableCopy().toImmutable()));
         withSpellbookAttributes(
                 new AttributeContainer(MAX_MANA, 200, AttributeModifier.Operation.ADD_VALUE),
                 new AttributeContainer(AttributeRegistry.GUNWEAVING_SPELL_POWER, 0.1,

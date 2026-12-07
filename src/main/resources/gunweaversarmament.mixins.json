@@ -8,6 +8,7 @@
     "ManualReloadEventsMixin",
     "ManualReloadPacketMixin",
     "ManualReloadStateMixin",
+    "SmithingTransformRecipeMixin",
     "TricorneItemMixin"
   ],
   "client": ["client.RecoilManagerAccessor", "client.InputHandlerMixin"],

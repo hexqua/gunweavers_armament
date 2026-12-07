@@ -1,5 +1,7 @@
 package jp.aquafactory.gunweaversarmament.gametest;
 
+import io.redspace.irons_artifice.registry.IronsArtificeItems;
+import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.compat.Curios;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
@@ -11,7 +13,10 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import top.theillusivec4.curios.api.CuriosApi;
@@ -20,6 +25,7 @@ import top.theillusivec4.curios.api.SlotContext;
 import java.util.List;
 
 import static io.redspace.ironsspellbooks.api.registry.AttributeRegistry.MAX_MANA;
+import static io.redspace.ironsspellbooks.registries.ItemRegistry.DIAMOND_SPELL_BOOK;
 
 @GameTestHolder(GunweaversArmament.MODID)
 @PrefixGameTestTemplate(false)
@@ -50,5 +56,32 @@ public final class GunweavingSpellBookGameTests {
                     book.getId() + " must multiply base Gunweaving spell power by an additional 0.1, got " + power);
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "gametest/basic_floor")
+    public static void smithingManualsPreservesInscribedSpellsAndExtraSlots(GameTestHelper helper) {
+        assertSmithingCarryover(helper, IronsArtificeItems.BULLET_BOX.get(), ItemRegistry.MARSHALS_SPELL_MANUAL.get());
+        assertSmithingCarryover(helper, IronsArtificeItems.COWBOY_HAT.get(), ItemRegistry.GUNWEAVERS_FIELD_MANUAL.get());
+        helper.succeed();
+    }
+
+    private static void assertSmithingCarryover(GameTestHelper helper, Item addition, Item expected) {
+        var level = helper.getLevel();
+        var base = new ItemStack(DIAMOND_SPELL_BOOK.get());
+        var spells = ISpellContainer.create(11, true, true).mutableCopy();
+        spells.addSpellAtIndex(SpellRegistry.FIREBALL_SPELL.get(), 2, 10, false);
+        ISpellContainer.set(base, spells.toImmutable());
+
+        var input = new SmithingRecipeInput(ItemRegistry.GUNWEAVING_RUNE.toStack(), base, new ItemStack(addition));
+        var recipe = level.getRecipeManager().getRecipeFor(RecipeType.SMITHING, input, level)
+                .orElseThrow(() -> new IllegalStateException("Missing smithing recipe for " + expected));
+        var result = recipe.value().assemble(input, level.registryAccess());
+        helper.assertTrue(result.is(expected), "Expected smithing result " + expected + ", got " + result);
+        var resultSpells = ISpellContainer.getOrCreate(result);
+        helper.assertTrue(resultSpells.getMaxSpellCount() == 11,
+                expected + " must preserve 11 slots, got " + resultSpells.getMaxSpellCount());
+        var activeSpells = resultSpells.getActiveSpells();
+        helper.assertTrue(activeSpells.size() == 1 && activeSpells.equals(spells.getActiveSpells()),
+                expected + " must preserve level 2 Fireball in the extra slot, got " + activeSpells);
     }
 }
