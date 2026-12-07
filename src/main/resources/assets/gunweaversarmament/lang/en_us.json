@@ -16,10 +16,21 @@
   "item.gunweaversarmament.spell_marshal_armor_leggings": "Spell Marshal's Leggings",
   "item.gunweaversarmament.spell_marshal_armor_boots": "Spell Marshal's Boots",
   "item.gunweaversarmament.spell_marshal_tricorne_hat": "Spell Marshal's Tricorne",
+  "item.gunweaversarmament.marshals_spell_manual": "Marshal's Spell Manual",
+  "item.gunweaversarmament.gunweavers_field_manual": "Gunweaver's Field Manual",
 
   "item.gunweaversarmament.spell_marshal_armor_coat.desc": "Ignores Bullet Spread penalties for %ss after drawing a gun",
   "item.gunweaversarmament.spell_marshal_armor_leggings.desc": "Ignores the movement penalty to Bullet Spread while sneaking on the ground",
   "item.gunweaversarmament.spell_marshal_armor_boots.desc": "Greatly reduces Character Blowback while sneaking",
+  "item.gunweaversarmament.marshals_spell_manual.desc_1": "Generates one round every %1$s seconds for %2$s mana while equipped",
+  "item.gunweaversarmament.marshals_spell_manual.desc_2.mode1": "Manual reloads use carried ammo first, then rounds from this manual",
+  "item.gunweaversarmament.marshals_spell_manual.desc_2.mode2": "Manual reloads use rounds from this manual first, then carried ammo",
+  "item.gunweaversarmament.marshals_spell_manual.desc_3": "Sneak and use while holding to switch reload priority",
+  "item.gunweaversarmament.marshals_spell_manual.current": "Generated ammo: %1$s/%2$s · %3$s [Ctrl for details]",
+  "item.gunweaversarmament.marshals_spell_manual.current_compact": "Generated ammo: %1$s/%2$s · %3$s",
+  "item.gunweaversarmament.marshals_spell_manual.mode_1": "Carried ammo first",
+  "item.gunweaversarmament.marshals_spell_manual.mode_2": "Manual ammo first",
+  "item.gunweaversarmament.gunweavers_field_manual.desc": "Reduce inscribed spell cooldowns on bullet kills (%ss cooldown)",
 
   "spell.gunweaversarmament.mana_bullet": "Mana Bullet",
   "spell.gunweaversarmament.recoil_jump": "Recoil Jump",
@@ -64,6 +75,8 @@
   "ui.gunweaversarmament.no_blowback": "%s has no character blowback.",
   "ui.gunweaversarmament.no_reloadable_firearm": "No guns need reloading.",
   "ui.gunweaversarmament.denied_by_spell": "Another spell is already firing your gun!",
+  "ui.gunweaversarmament.marshals_spell_manual.change_mode1": "Carried ammo prioritized",
+  "ui.gunweaversarmament.marshals_spell_manual.change_mode2": "Manual ammo prioritized",
 
   "death.attack.gunweaving_spell": "%1$s was shot through",
   "death.attack.gunweaving_spell.player": "%1$s was shot through by %2$s",
@@ -71,5 +84,6 @@
   "subtitle.gunweaversarmament.sound.gunweave_cast": "Gunweaving",
   "subtitle.gunweaversarmament.sound.weaving_reload": "Guns magically reload",
   "subtitle.gunweaversarmament.sound.weaving_quick": "Instantly Gunweaving",
-  "subtitle.gunweaversarmament.sound.weaving_coin": "Coin shot"
+  "subtitle.gunweaversarmament.sound.weaving_coin": "Coin shot",
+  "subtitle.gunweaversarmament.sound.gunweavers_accel": "Field Manual gathers magic"
 }

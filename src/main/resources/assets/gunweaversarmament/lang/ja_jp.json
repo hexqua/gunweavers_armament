@@ -16,10 +16,21 @@
   "item.gunweaversarmament.spell_marshal_armor_leggings": "魔導保安官のズボン",
   "item.gunweaversarmament.spell_marshal_armor_boots": "魔導保安官のブーツ",
   "item.gunweaversarmament.spell_marshal_tricorne_hat": "魔導保安官の三角帽子",
+  "item.gunweaversarmament.marshals_spell_manual": "保安官の魔導教本",
+  "item.gunweaversarmament.gunweavers_field_manual": "銃織術師の実践教本",
 
   "item.gunweaversarmament.spell_marshal_armor_coat.desc": "銃を持ち替えてから%s秒以内の射撃は集弾率/拡散のペナルティが無効化される",
   "item.gunweaversarmament.spell_marshal_armor_leggings.desc": "スニーク中且つ地上にいる時、移動による集弾率/拡散のペナルティが無効化される",
   "item.gunweaversarmament.spell_marshal_armor_boots.desc": "スニーク中のプレイヤー後退反動を大幅に軽減する",
+  "item.gunweaversarmament.marshals_spell_manual.desc_1": "%1$s秒につきマナを%2$s消費して1発分の銃弾を生成する",
+  "item.gunweaversarmament.marshals_spell_manual.desc_2.mode1": "リロード時に手持ちの銃弾を先に使い、不足分をこの魔法書の銃弾で補う",
+  "item.gunweaversarmament.marshals_spell_manual.desc_2.mode2": "リロード時に手持ちの銃弾より先に使い、不足分を手持ちの銃弾で補う",
+  "item.gunweaversarmament.marshals_spell_manual.desc_3": "手に持ってスニークしながら使用することでリロード時の挙動を変更できる",
+  "item.gunweaversarmament.marshals_spell_manual.current": "生成弾: %1$s/%2$s ･ %3$s [Ctrlで詳細]",
+  "item.gunweaversarmament.marshals_spell_manual.current_compact": "生成弾: %1$s/%2$s ･ %3$s",
+  "item.gunweaversarmament.marshals_spell_manual.mode_1": "手持ち優先",
+  "item.gunweaversarmament.marshals_spell_manual.mode_2": "魔法書優先",
+  "item.gunweaversarmament.gunweavers_field_manual.desc": "銃で敵を倒すと刻まれた呪文のクールダウンが進行(クールダウン: %s秒)",
 
   "spell.gunweaversarmament.mana_bullet": "マナバレット",
   "spell.gunweaversarmament.recoil_jump": "リコイルジャンプ",
@@ -64,6 +75,8 @@
   "ui.gunweaversarmament.no_blowback": "%sにはプレイヤー後退反動が無い！",
   "ui.gunweaversarmament.no_reloadable_firearm": "リロードできる銃がインベントリに無い！",
   "ui.gunweaversarmament.denied_by_spell": "別の魔法による射撃で詠唱が阻害されている！",
+  "ui.gunweaversarmament.marshals_spell_manual.change_mode1": "手持ちの銃弾優先に設定",
+  "ui.gunweaversarmament.marshals_spell_manual.change_mode2": "魔法書の銃弾優先に設定",
 
   "death.attack.gunweaving_spell": "%1$sは撃ち抜かれた",
   "death.attack.gunweaving_spell.player": "%1$sは%2$sによって撃ち抜かれた",
@@ -71,5 +84,6 @@
   "subtitle.gunweaversarmament.sound.gunweave_cast": "銃を紡ぐ",
   "subtitle.gunweaversarmament.sound.weaving_reload": "魔法でリロードされる",
   "subtitle.gunweaversarmament.sound.weaving_quick": "瞬時に紡ぐ",
-  "subtitle.gunweaversarmament.sound.weaving_coin": "コインを弾く"
+  "subtitle.gunweaversarmament.sound.weaving_coin": "コインを弾く",
+  "subtitle.gunweaversarmament.sound.gunweavers_accel": "教本が魔力を帯びる"
 }

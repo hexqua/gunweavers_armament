@@ -130,6 +130,7 @@ neoForge {
             sourceSet = sourceSets.devIrons
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
             programArguments.addAll '--existing-mod', 'irons_spellbooks'
+            programArguments.addAll '--existing-mod', 'irons_artifice'
         }
 
         configureEach {
@@ -159,10 +160,10 @@ dependencies {
         exclude group: 'dev.ryanhcode.sable-companion'
     }
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 
     // 配布先では依存 MOD が要求する前提。開発環境ではここで揃える。
     runtimeOnly "io.redspace:irons_lib:${irons_lib_version}"
-    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     runtimeOnly "maven.modrinth:playeranimator:${playeranimator_modrinth_version_id}"
 
     localRuntime "maven.modrinth:jei:${jei_modrinth_version_id}"

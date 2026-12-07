@@ -1,0 +1,55 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"equip": {
+			"loop": true,
+			"bones": {
+				"left": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"right": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"left_page": {
+					"position": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"right_page": {
+					"position": {
+						"vector": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"open": {
+			"loop": true,
+			"bones": {
+				"left": {
+					"rotation": {
+						"vector": [0, 80, 0]
+					}
+				},
+				"right": {
+					"rotation": {
+						"vector": [0, -80, 0]
+					}
+				},
+				"left_page": {
+					"position": {
+						"vector": [0, 0, 0.5]
+					}
+				},
+				"right_page": {
+					"position": {
+						"vector": [0, 0, 0.5]
+					}
+				}
+			}
+		}
+	}
+}

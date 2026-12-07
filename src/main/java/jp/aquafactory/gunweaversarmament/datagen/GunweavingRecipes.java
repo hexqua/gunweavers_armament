@@ -13,6 +13,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -22,6 +23,7 @@ import java.util.concurrent.CompletableFuture;
 
 import static io.redspace.ironsspellbooks.registries.ItemRegistry.ARCANE_ESSENCE;
 import static io.redspace.ironsspellbooks.registries.ItemRegistry.BLANK_RUNE;
+import static io.redspace.ironsspellbooks.registries.ItemRegistry.DIAMOND_SPELL_BOOK;
 import static io.redspace.ironsspellbooks.registries.ItemRegistry.UPGRADE_ORB;
 
 public final class GunweavingRecipes extends RecipeProvider {
@@ -58,6 +60,9 @@ public final class GunweavingRecipes extends RecipeProvider {
                 .unlockedBy("has_upgrade_orb", has(UPGRADE_ORB.get()))
                 .save(output);
 
+        gunweavingManual(output, ItemRegistry.MARSHALS_SPELL_MANUAL, IronsArtificeItems.BULLET_BOX.get());
+        gunweavingManual(output, ItemRegistry.GUNWEAVERS_FIELD_MANUAL, IronsArtificeItems.COWBOY_HAT.get());
+
         spellMarshalArmor(output, ItemRegistry.SPELL_MARSHAL_ARMOR_HAT, ModTags.BASE_WIZARD_HELMET,
                 IronsArtificeItems.COWBOY_HAT.get());
         spellMarshalArmor(output, ItemRegistry.SPELL_MARSHAL_TRICORNE_HAT, ModTags.BASE_WIZARD_HELMET,
@@ -65,6 +70,13 @@ public final class GunweavingRecipes extends RecipeProvider {
         spellMarshalArmor(output, ItemRegistry.SPELL_MARSHAL_ARMOR_COAT, ModTags.BASE_WIZARD_CHESTPLATE, ARCANE_ESSENCE.get());
         spellMarshalArmor(output, ItemRegistry.SPELL_MARSHAL_ARMOR_LEGGINGS, ModTags.BASE_WIZARD_LEGGINGS, ARCANE_ESSENCE.get());
         spellMarshalArmor(output, ItemRegistry.SPELL_MARSHAL_ARMOR_BOOTS, ModTags.BASE_WIZARD_BOOTS, ARCANE_ESSENCE.get());
+    }
+
+    private void gunweavingManual(RecipeOutput output, DeferredItem<? extends Item> manual, Item addition) {
+        var rune = Ingredient.of(ItemRegistry.GUNWEAVING_RUNE.get());
+        var base = Ingredient.of(DIAMOND_SPELL_BOOK.get());
+        output.accept(manual.getId(),
+                new SmithingTransformRecipe(rune, base, Ingredient.of(addition), new ItemStack(manual.get())), null);
     }
 
     private void spellMarshalArmor(RecipeOutput output, DeferredItem<? extends Item> armor, TagKey<Item> wizardArmor,

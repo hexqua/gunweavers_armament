@@ -1,4 +1,4 @@
-package jp.aquafactory.gunweaversarmament.item;
+package jp.aquafactory.gunweaversarmament.item.armor;
 
 import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.GunItem;

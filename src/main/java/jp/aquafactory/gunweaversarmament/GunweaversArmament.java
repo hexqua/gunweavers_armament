@@ -1,6 +1,9 @@
 package jp.aquafactory.gunweaversarmament;
 
 import jp.aquafactory.gunweaversarmament.datagen.DataGenerators;
+import jp.aquafactory.gunweaversarmament.item.spellbook.FieldManualEffects;
+import jp.aquafactory.gunweaversarmament.item.spellbook.MarshalManualAmmo;
+import jp.aquafactory.gunweaversarmament.item.spellbook.MarshalManualConfig;
 import jp.aquafactory.gunweaversarmament.network.GunBurstPayload;
 import jp.aquafactory.gunweaversarmament.network.GunShotPayload;
 import jp.aquafactory.gunweaversarmament.registry.AttributeRegistry;
@@ -16,6 +19,7 @@ import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
 
 @Mod(GunweaversArmament.MODID)
 public class GunweaversArmament {
@@ -23,6 +27,9 @@ public class GunweaversArmament {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public GunweaversArmament(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.SERVER, MarshalManualConfig.SPEC);
+        MarshalManualAmmo.COMPONENTS.register(modEventBus);
+        FieldManualEffects.ATTACHMENTS.register(modEventBus);
         ItemRegistry.ITEMS.register(modEventBus);
         AttributeRegistry.ATTRIBUTES.register(modEventBus);
         GunweavingSchoolRegistry.SCHOOLS.register(modEventBus);

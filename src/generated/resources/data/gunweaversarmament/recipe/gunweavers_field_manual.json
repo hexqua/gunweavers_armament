@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "irons_artifice:cowboy_hat"
+  },
+  "base": {
+    "item": "irons_spellbooks:diamond_spell_book"
+  },
+  "result": {
+    "count": 1,
+    "id": "gunweaversarmament:gunweavers_field_manual"
+  },
+  "template": {
+    "item": "gunweaversarmament:gunweaving_rune"
+  }
+}

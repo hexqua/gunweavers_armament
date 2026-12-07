@@ -1,8 +1,8 @@
-package jp.aquafactory.gunweaversarmament.item;
+package jp.aquafactory.gunweaversarmament.item.armor;
 
 import io.redspace.ironsspellbooks.item.armor.ImbuableChestplateArmorItem;
 import io.redspace.ironsspellbooks.registries.ArmorMaterialRegistry;
-import jp.aquafactory.gunweaversarmament.client.SpellMarshalArmorRendering;
+import jp.aquafactory.gunweaversarmament.client.armor.SpellMarshalArmorRendering;
 import jp.aquafactory.gunweaversarmament.registry.AttributeRegistry;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
