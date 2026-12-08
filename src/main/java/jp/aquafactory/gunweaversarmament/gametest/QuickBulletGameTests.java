@@ -49,25 +49,30 @@ public final class QuickBulletGameTests {
             helper.assertTrue(ordinaryDamage > 0, "The ordinary musket round must deal damage");
 
             var data = MagicData.getPlayerMagicData(player);
-            var spell = SpellRegistry.QUICK_BULLET.get();
             var spellPower = Objects.requireNonNull(player.getAttribute(AttributeRegistry.SPELL_POWER));
-            for (int modifier = 1; modifier <= 3; modifier++) {
+            record DamageCase(int level, double powerMultiplier, int manaCost, float damageMultiplier) {}
+            var cases = List.of(
+                    new DamageCase(1, 6, 20, 0.30F),
+                    new DamageCase(2, 1, 22, 0.35F),
+                    new DamageCase(8, 1, 34, 0.65F),
+                    new DamageCase(5, 2.75, 28, 0.85F),
+                    new DamageCase(5, 3, 28, 0.86F),
+                    new DamageCase(5, 6, 28, 0.95F));
+            for (var testCase : cases) {
                 resetShot(player);
-                spellPower.setBaseValue(modifier);
-                float power = spell.getSpellPower(5, player);
-                helper.assertTrue(Math.abs(power - modifier * 50) < 0.001F,
-                        "Unexpected spell power for modifier " + modifier + ": " + power);
+                spellPower.setBaseValue(testCase.powerMultiplier());
                 helper.assertTrue(GunItem.getMagazine(gun).isEmpty(), "The spell must start with an empty magazine");
-                assertCastFires(helper, player, 5, 28);
+                assertCastFires(helper, player, testCase.level(), testCase.manaCost());
 
-                float expected = ordinaryDamage * Math.min(modifier * 0.5F, 1.0F);
+                float expected = ordinaryDamage * testCase.damageMultiplier();
                 float actual = singleBulletDamage(helper, player);
                 helper.assertTrue(Math.abs(actual - expected) < 0.001F,
-                        "Quick Bullet damage at spell power " + power + ": expected " + expected + ", got " + actual);
+                        "Quick Bullet damage for " + testCase + ": expected " + expected + ", got " + actual);
                 helper.assertTrue(GunItem.getMagazine(gun).isEmpty(), "Quick Bullet must leave the magazine empty");
 
                 FireDelayState.clear(player);
-                helper.assertTrue(!start(player, 5) && data.getMana() == MANA - 28 && bullets(player).size() == 1,
+                helper.assertTrue(!start(player, testCase.level()) && data.getMana() == MANA - testCase.manaCost()
+                                && bullets(player).size() == 1,
                         "The spell cooldown must reject a second cast even after the gun's delay is cleared");
 
                 bullets(player).forEach(Bullet::discard);

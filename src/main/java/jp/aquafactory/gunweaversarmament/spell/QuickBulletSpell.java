@@ -32,7 +32,7 @@ public final class QuickBulletSpell extends AbstractGunweavingSpell {
             .build();
 
     public QuickBulletSpell() {
-        baseSpellPower = 30;
+        baseSpellPower = 0;
         spellPowerPerLevel = 5;
         baseManaCost = 20;
         manaCostPerLevel = 2;
@@ -97,6 +97,9 @@ public final class QuickBulletSpell extends AbstractGunweavingSpell {
     }
 
     private float damagePercent(int spellLevel, @Nullable LivingEntity caster) {
-        return Math.clamp(getSpellPower(spellLevel, caster), 0.0F, 100.0F);
+        float scaledPower = getSpellPower(spellLevel, caster);
+        float levelBonus = Math.clamp(scaledPower, 0.0F, 55.0F);
+        float overflowBonus = Math.clamp((scaledPower - 55.0F) / 5.0F, 0.0F, 10.0F);
+        return 30.0F + levelBonus + overflowBonus;
     }
 }
