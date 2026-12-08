@@ -52,7 +52,7 @@
   "spell.gunweaversarmament.rigged_soul.guide": "ソウルファイアコインを錬成し前方に向かって弾き出す。このソウルファイアコインは跳弾させた際に跳弾先がモディファイアのものとは異なる。",
   "spell.gunweaversarmament.like_turret.guide": "利き手に持っている銃に魔力を流し込み続け、強制的にフルオート銃として連射する。魔力によって連射速度とリコイルが変化するものの、機構に介入するだけのため銃弾は通常通り消費する。",
   "spell.gunweaversarmament.condense_bullet.guide": "利き手に持っている銃の銃弾に直接魔力を込めて威力を増幅させて射撃する。装填された銃弾を魔力で結合させるため、装填されている弾数に応じて威力が増幅するがマガジン内の弾を全て消費する。この消費は如何なる手段でも無効化することができない。銃弾に魔力が込められるためこの魔法の系統の魔法耐性の影響を受けるようになるが、既にモディファイアによって魔力が帯びている場合はその魔力と系統を利用する。",
-  "spell.gunweaversarmament.joint_magazine.guide": "利き手に持っている銃と手荷物を魔力で接続し続け、インベントリの銃弾を直接消費して連射し続ける。銃側がフルオート射撃に対応していないと使用できず、最大連射数も装弾数に影響される。既に装填された銃弾は使用できないため、インベントリに銃弾が無いと使用できなくなる。弾の消費は如何なる手段でも無効化することができない。インベントリから銃弾を消費する時にもマナを消費する。",
+  "spell.gunweaversarmament.joint_magazine.guide": "利き手に持っている銃と手荷物を魔力で接続し続け、インベントリの銃弾を直接消費して連射し続ける。銃側がフルオート射撃に対応していないと使用できず、最大連射数も基礎装弾数に影響される。既に装填された銃弾は使用できないため、インベントリに銃弾が無いと使用できなくなる。弾の消費は如何なる手段でも無効化することができない。インベントリから銃弾を消費する時にもマナを消費する。",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "弾薬を消費しない",
   "ui.gunweaversarmament.tooltip.require_ammo": "弾薬を消費する",
@@ -68,7 +68,7 @@
   "ui.gunweaversarmament.tooltip.damage_per_ammo.no_gun": "残弾ダメージ基礎補正: %s%% (伸びは逓減する)",
   "ui.gunweaversarmament.tooltip.mana_cost_per_ammo": "射撃時の追加マナ消費: %s",
   "ui.gunweaversarmament.tooltip.fire_count_limit": "最大発射数: %s",
-  "ui.gunweaversarmament.tooltip.fire_count_limit.no_gun": "最大発射数: 装弾数 × %s",
+  "ui.gunweaversarmament.tooltip.fire_count_limit.no_gun": "最大発射数: 基礎装弾数 × %s",
 
   "ui.gunweaversarmament.require_firearm": "%sを詠唱するには利き手に銃を持つ必要がある！",
   "ui.gunweaversarmament.failed_by_firerate": "%sは手持ちの銃の連射速度を無視して詠唱できない！",
