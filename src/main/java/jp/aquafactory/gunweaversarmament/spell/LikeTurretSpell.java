@@ -60,6 +60,11 @@ public final class LikeTurretSpell extends AbstractGunweavingSpell {
     }
 
     @Override
+    public boolean controlsContinuousFire() {
+        return true;
+    }
+
+    @Override
     public int getEffectiveCastTime(int spellLevel, @Nullable LivingEntity caster) {
         return getCastTime(spellLevel);
     }

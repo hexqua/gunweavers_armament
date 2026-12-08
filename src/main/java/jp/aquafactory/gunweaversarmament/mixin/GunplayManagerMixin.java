@@ -46,10 +46,21 @@ abstract class GunplayManagerMixin {
     }
 
     @Inject(method = "tryFire", at = @At("HEAD"), cancellable = true)
-    private static void gunweaversarmament$blockTurretInput(LivingEntity shooter, Vec3 direction,
+    private static void gunweaversarmament$blockContinuousFireInput(LivingEntity shooter, Vec3 direction,
                                                             CallbackInfoReturnable<FireOutcome> callback) {
         SpellMarshalGunEffects.trackHeldGun(shooter);
-        if (GunweavingShot.blocksTurretInput(shooter)) {
+        if (GunweavingShot.blocksContinuousFireInput(shooter)) {
+            callback.setReturnValue(FireOutcome.EVENT_CANCELLED);
+        }
+    }
+
+    @Inject(method = "tryFire", at = @At(value = "INVOKE",
+            target = "Lio/redspace/irons_artifice/item/GunplayManager;beginFireDelay(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;IF)V"),
+            cancellable = true)
+    private static void gunweaversarmament$payForJointMagazineShot(LivingEntity shooter, Vec3 direction,
+                                                                  CallbackInfoReturnable<FireOutcome> callback,
+                                                                  @Local ShotProfile profile) {
+        if (!GunweavingShot.payForJointMagazineShot(shooter, profile)) {
             callback.setReturnValue(FireOutcome.EVENT_CANCELLED);
         }
     }

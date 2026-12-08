@@ -1,6 +1,7 @@
 package jp.aquafactory.gunweaversarmament.registry;
 
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import jp.aquafactory.gunweaversarmament.spell.JointMagazineSpell;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.spell.CondenseBulletSpell;
 import jp.aquafactory.gunweaversarmament.spell.LikeTurretSpell;
@@ -35,6 +36,8 @@ public final class SpellRegistry {
             SPELLS.register("rigged_soul", RiggedSoulSpell::new);
     public static final DeferredHolder<AbstractSpell, CondenseBulletSpell> CONDENSE_BULLET =
             SPELLS.register("condense_bullet", CondenseBulletSpell::new);
+    public static final DeferredHolder<AbstractSpell, JointMagazineSpell> JOINT_MAGAZINE =
+            SPELLS.register("joint_magazine", JointMagazineSpell::new);
 
     private SpellRegistry() {
     }

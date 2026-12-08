@@ -11,7 +11,6 @@ import jp.aquafactory.gunweaversarmament.network.GunBurstPayload;
 import jp.aquafactory.gunweaversarmament.network.GunShotPayload;
 import jp.aquafactory.gunweaversarmament.spell.AbstractGunweavingSpell;
 import jp.aquafactory.gunweaversarmament.spell.GunweavingShot;
-import jp.aquafactory.gunweaversarmament.spell.LikeTurretSpell;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -56,9 +55,10 @@ public final class GunShotClient {
         }
     }
 
-    public static boolean blocksTurretInput() {
+    public static boolean blocksContinuousFireInput() {
         return ClientMagicData.isCasting()
-                && SpellRegistry.getSpell(ClientMagicData.getCastingSpellId()) instanceof LikeTurretSpell;
+                && SpellRegistry.getSpell(ClientMagicData.getCastingSpellId()) instanceof AbstractGunweavingSpell spell
+                && spell.controlsContinuousFire();
     }
 
     @SubscribeEvent

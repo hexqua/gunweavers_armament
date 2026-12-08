@@ -14,6 +14,6 @@ abstract class InputHandlerMixin {
     @WrapWithCondition(method = "handleFireInput", at = @At(value = "INVOKE",
             target = "Lio/redspace/irons_artifice/client/InputHandler;tryFire(Lio/redspace/irons_artifice/gun/ShotProfile;Lnet/minecraft/client/player/LocalPlayer;)V"))
     private static boolean gunweaversarmament$allowFireInput(ShotProfile profile, LocalPlayer player) {
-        return !GunShotClient.blocksTurretInput();
+        return !GunShotClient.blocksContinuousFireInput();
     }
 }
