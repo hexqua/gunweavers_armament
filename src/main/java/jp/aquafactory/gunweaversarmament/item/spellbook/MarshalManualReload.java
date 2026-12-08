@@ -2,6 +2,7 @@ package jp.aquafactory.gunweaversarmament.item.spellbook;
 
 import io.redspace.irons_artifice.data.ReloadResult;
 import io.redspace.irons_artifice.item.GunplayManager;
+import jp.aquafactory.gunweaversarmament.mixin.GunplayAmmoInvoker;
 import io.redspace.irons_artifice.item.ReloadState;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -42,6 +43,21 @@ public final class MarshalManualReload {
         return source != null && source.phase == Phase.START ? withSource(null, original) : original.get();
     }
 
+    public static boolean hasReserveRound(ServerPlayer player) {
+        return withSource(new AmmoSource(player, Phase.JOINT_MAGAZINE),
+                () -> GunplayManager.countBullets(player) > 0);
+    }
+
+    public static boolean consumeReserveRound(ServerPlayer player) {
+        return withSource(new AmmoSource(player, Phase.JOINT_MAGAZINE), () -> {
+            if (GunplayManager.countBullets(player) <= 0) {
+                return false;
+            }
+            GunplayAmmoInvoker.gunweaversarmament$consumeBullets(player, 1);
+            return true;
+        });
+    }
+
     public static HudAmmo countForHud(Player player, IntSupplier original) {
         var source = new AmmoSource(player, Phase.HUD);
         int displayedRounds = withSource(source, original::getAsInt);
@@ -60,7 +76,8 @@ public final class MarshalManualReload {
 
     public static void consume(Player player, int requested, IntConsumer original) {
         var source = sourceFor(player);
-        if (source == null || source.phase != Phase.FINISH || requested <= 0 || source.book.isEmpty()) {
+        if (source == null || (source.phase != Phase.FINISH && source.phase != Phase.JOINT_MAGAZINE)
+                || requested <= 0 || source.book.isEmpty()) {
             original.accept(requested);
             return;
         }
@@ -128,7 +145,7 @@ public final class MarshalManualReload {
     }
 
     private enum Phase {
-        START, FINISH, HUD
+        START, FINISH, HUD, JOINT_MAGAZINE
     }
 
     private static final class AmmoSource {

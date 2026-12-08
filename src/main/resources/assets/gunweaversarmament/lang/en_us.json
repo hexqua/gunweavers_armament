@@ -41,6 +41,7 @@
   "spell.gunweaversarmament.rigged_soul": "Rigged Soul",
   "spell.gunweaversarmament.like_turret": "Like Turret",
   "spell.gunweaversarmament.condense_bullet": "Condense Bullet",
+  "spell.gunweaversarmament.joint_magazine": "Joint Magazine",
 
   "spell.gunweaversarmament.mana_bullet.guide": "Infuse the gun in your main hand with mana and fire without spending ammunition. The shot uses the gun's normal stats.",
   "spell.gunweaversarmament.recoil_jump.guide": "Fire the gun in your main hand straight down and ride the blowback upward. This spends one round and can fire while the gun is cycling.",
@@ -51,6 +52,7 @@
   "spell.gunweaversarmament.rigged_soul.guide": "Conjures Soulfire Coins and flicks them forward. When shot, these coins select a ricochet target differently from coins created by the modifier.",
   "spell.gunweaversarmament.like_turret.guide": "Channel mana into your main-hand gun to fire it in full auto. Spell power affects fire rate and recoil, and the gun consumes ammunition as usual.",
   "spell.gunweaversarmament.condense_bullet.guide": "Infuse a shot from your main-hand gun with mana. Its damage scales with the round count, and it always consumes all loaded and usable reserve rounds. The shot uses Gunweaving magic unless a modifier has already imbued it, and spell resistance applies accordingly.",
+  "spell.gunweaversarmament.joint_magazine.guide": "Channels magic to feed ammunition from your inventory directly into your main-hand gun. The gun must support full-auto fire, and its magazine capacity determines the maximum number of shots. Each shot consumes mana and a reserve round, even if an effect would normally save ammunition. Rounds already loaded in the gun cannot be used.",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "No Ammo Required",
   "ui.gunweaversarmament.tooltip.require_ammo": "Ammo Required",
@@ -64,6 +66,9 @@
   "ui.gunweaversarmament.tooltip.fire_rate_bonus": "Fire Rate: %s%%",
   "ui.gunweaversarmament.tooltip.damage_per_ammo": "Current Ammo Damage Factor: %s%%",
   "ui.gunweaversarmament.tooltip.damage_per_ammo.no_gun": "Base Ammo Bonus: %s%% (diminishing returns)",
+  "ui.gunweaversarmament.tooltip.mana_cost_per_ammo": "Additional mana per shot: %s",
+  "ui.gunweaversarmament.tooltip.fire_count_limit": "Maximum shots: %s",
+  "ui.gunweaversarmament.tooltip.fire_count_limit.no_gun": "Maximum shots: Magazine capacity × %s",
 
   "ui.gunweaversarmament.require_firearm": "Hold a gun in the main hand to cast %s.",
   "ui.gunweaversarmament.failed_by_firerate": "Can't cast %s while the gun is cycling.",
@@ -74,6 +79,10 @@
   "ui.gunweaversarmament.insufficient_ammo": "Not enough ammo to cast %s.",
   "ui.gunweaversarmament.no_blowback": "%s has no character blowback.",
   "ui.gunweaversarmament.no_reloadable_firearm": "No guns need reloading.",
+  "ui.gunweaversarmament.no_fullauto": "%s does not support full-auto fire!",
+  "ui.gunweaversarmament.insufficient_ammo_inventory": "You need reserve ammunition to cast %s.",
+  "ui.gunweaversarmament.canceled_by insufficient_ammo": "You ran out of reserve ammunition!",
+  "ui.gunweaversarmament.canceled_by magazine_size": "%s reached its shot limit!",
   "ui.gunweaversarmament.denied_by_spell": "Another spell is already firing your gun!",
   "ui.gunweaversarmament.marshals_spell_manual.change_mode1": "Carried ammo prioritized",
   "ui.gunweaversarmament.marshals_spell_manual.change_mode2": "Manual ammo prioritized",

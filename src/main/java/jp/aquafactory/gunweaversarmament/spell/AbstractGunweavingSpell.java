@@ -54,6 +54,10 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
         return ordinaryFireDuringCast() == OrdinaryFireDuringCast.BLOCK;
     }
 
+    public boolean controlsContinuousFire() {
+        return false;
+    }
+
     @Override
     public final boolean checkPreCastConditions(Level level, int spellLevel, LivingEntity caster, MagicData magicData) {
         if (!(caster instanceof ServerPlayer player)) {
