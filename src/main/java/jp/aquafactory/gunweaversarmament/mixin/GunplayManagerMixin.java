@@ -6,10 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import io.redspace.irons_artifice.data.ComponentType;
 import io.redspace.irons_artifice.data.ReloadResult;
-import io.redspace.irons_artifice.data.ShotComponents;
-import io.redspace.irons_artifice.data.Value;
 import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.FireOutcome;
 import io.redspace.irons_artifice.item.GunplayManager;
@@ -48,7 +45,6 @@ abstract class GunplayManagerMixin {
     @Inject(method = "tryFire", at = @At("HEAD"), cancellable = true)
     private static void gunweaversarmament$blockContinuousFireInput(LivingEntity shooter, Vec3 direction,
                                                             CallbackInfoReturnable<FireOutcome> callback) {
-        SpellMarshalGunEffects.trackHeldGun(shooter);
         if (GunweavingShot.blocksContinuousFireInput(shooter)) {
             callback.setReturnValue(FireOutcome.EVENT_CANCELLED);
         }
@@ -72,31 +68,23 @@ abstract class GunplayManagerMixin {
         return spread != null ? spread : original.call(profile, shooter);
     }
 
-    @Inject(method = "getSpreadForEntity", at = @At("HEAD"))
-    private static void gunweaversarmament$trackHeldGun(ShotProfile profile, Entity shooter,
-                                                       CallbackInfoReturnable<Float> callback) {
-        SpellMarshalGunEffects.trackHeldGun(shooter);
+    @ModifyExpressionValue(method = "getSpreadForEntity", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/Entity;isCrouching()Z"))
+    private static boolean gunweaversarmament$applyMountedCrouchingBonus(boolean crouching, ShotProfile profile, Entity shooter) {
+        return crouching || SpellMarshalGunEffects.shootingMount(shooter) != null;
     }
 
     @ModifyExpressionValue(method = "getSpreadForEntity", at = @At(value = "INVOKE",
-            target = "Lio/redspace/irons_artifice/item/GunItem;isChargingBayonet(Lnet/minecraft/world/entity/Entity;)Z"))
-    private static boolean gunweaversarmament$applyDrawToBayonetPenalty(boolean charging, ShotProfile profile, Entity shooter) {
-        return charging && !SpellMarshalGunEffects.suppressDrawPenalties(shooter, profile);
-    }
-
-    @WrapOperation(method = "getSpreadForEntity", at = @At(value = "INVOKE",
-            target = "Lio/redspace/irons_artifice/gun/ShotProfile;value(Lio/redspace/irons_artifice/data/ComponentType;)D"))
-    private static double gunweaversarmament$applyDrawToAirPenalty(ShotProfile profile, ComponentType<Value> type,
-                                                                  Operation<Double> original, @Local(argsOnly = true) Entity shooter) {
-        double value = original.call(profile, type);
-        return type == ShotComponents.IN_AIR_PENALTY && SpellMarshalGunEffects.suppressDrawPenalties(shooter, profile)
-                ? Math.min(1.0, value) : value;
+            target = "Lnet/minecraft/world/entity/Entity;onGround()Z"))
+    private static boolean gunweaversarmament$useMountGroundState(boolean onGround, ShotProfile profile, Entity shooter) {
+        var mount = SpellMarshalGunEffects.shootingMount(shooter);
+        return mount == null ? onGround : mount.onGround();
     }
 
     @ModifyExpressionValue(method = "getSpreadForEntity", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/util/Mth;clamp(FFF)F"))
     private static float gunweaversarmament$applyArmorToMovementPenalty(float penalty, ShotProfile profile, Entity shooter) {
-        return SpellMarshalGunEffects.suppressDrawPenalties(shooter, profile)
+        return SpellMarshalGunEffects.shootingMount(shooter) != null
                 || SpellMarshalGunEffects.suppressMovementPenalty(shooter) ? 0.0F : penalty;
     }
 

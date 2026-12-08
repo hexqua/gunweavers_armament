@@ -3,8 +3,8 @@ package jp.aquafactory.gunweaversarmament.gametest;
 import io.redspace.irons_artifice.damage.DamageSources;
 import io.redspace.irons_artifice.data.ReloadResult;
 import io.redspace.irons_artifice.data.ShotComponents;
-import io.redspace.irons_artifice.data.ValueModifier;
 import io.redspace.irons_artifice.entity.Bullet;
+import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.FireDelayState;
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.GunplayManager;
@@ -12,6 +12,7 @@ import io.redspace.irons_artifice.menu.GunContainer;
 import io.redspace.irons_artifice.registry.IronsArtificeEntities;
 import io.redspace.irons_artifice.registry.IronsArtificeItems;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
+import io.redspace.ironsspellbooks.registries.EntityRegistry;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
 import net.minecraft.core.BlockPos;
@@ -23,6 +24,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -32,8 +34,6 @@ import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -167,49 +167,91 @@ public final class SpellMarshalArmorGameTests {
     }
 
     @GameTest(template = "gametest/basic_floor")
-    public static void spellMarshalCoatTracksDrawWindow(GameTestHelper helper) {
+    public static void spellMarshalCoatUsesMountGroundState(GameTestHelper helper) {
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
-        var gun = new ItemStack(IronsArtificeItems.CLOCKWORK_RIFLE.get());
+        var rifle = IronsArtificeItems.CLOCKWORK_RIFLE.get();
+        var profile = GunplayManager.compose(player, rifle.getGun(), new ItemStack(rifle));
+        player.setPose(Pose.CROUCHING);
+        setRiderMotion(player, true, 0);
+        float crouchingSpread = GunplayManager.getSpreadForEntity(profile, player);
+        float airMultiplier = (float) profile.value(ShotComponents.IN_AIR_PENALTY);
+        helper.assertTrue(crouchingSpread > 0 && airMultiplier > 1,
+                "The rifle must have nonzero crouching spread and an airborne penalty");
+        player.setPose(Pose.STANDING);
         player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ItemRegistry.SPELL_MARSHAL_ARMOR_COAT.get()));
-        player.getInventory().setItem(0, gun);
-        setRounds(gun, 5);
-        assertDrawSpread(helper, player, gun, true);
-        fireAndDiscardBullets(helper, player, player.getLookAngle());
-        helper.runAfterDelay(1, () -> {
-            FireDelayState.clear(player);
-            assertDrawSpread(helper, player, gun, true);
-            fireAndDiscardBullets(helper, player, player.getLookAngle());
-        });
-        helper.runAfterDelay(19, () -> {
-            player.getInventory().setItem(8, new ItemStack(IronsArtificeItems.BULLET.get(), 64));
-            helper.assertTrue(GunplayManager.attemptFinishReload(player, gun, 0) == ReloadResult.FINISHED_RELOAD,
-                    "The held rifle must reload before the draw window expires");
-            player.getInventory().setItem(1, gun.copy());
-            assertDrawSpread(helper, player, gun, true);
-        });
-        helper.runAfterDelay(20, () -> {
-            assertDrawSpread(helper, player, gun, false);
-            player.getInventory().selected = 1;
-            assertDrawSpread(helper, player, player.getMainHandItem(), true);
-            player.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-            NeoForge.EVENT_BUS.post(new PlayerTickEvent.Pre(player));
-            player.setItemSlot(EquipmentSlot.MAINHAND, gun);
-            assertDrawSpread(helper, player, gun, true);
-            helper.succeed();
-        });
+        for (var type : List.of(EntityType.HORSE, EntityType.DONKEY, EntityType.LLAMA, EntityRegistry.SPECTRAL_STEED.get())) {
+            var mount = helper.spawn(type, new BlockPos(2, 2, 2));
+            try {
+                helper.assertTrue(player.startRiding(mount, true), "Expected to mount " + type);
+                mount.setOnGround(true);
+                setRiderMotion(player, false, 1);
+                assertSpread(helper, player, profile, crouchingSpread, "Grounded mount must override airborne rider: " + type);
+
+                mount.setOnGround(false);
+                setRiderMotion(player, true, 1);
+                assertSpread(helper, player, profile, crouchingSpread * airMultiplier,
+                        "Airborne mount must retain only the airborne penalty: " + type);
+            } finally {
+                player.stopRiding();
+                mount.discard();
+            }
+        }
+        helper.succeed();
     }
 
-    private static void assertDrawSpread(GameTestHelper helper, Player player, ItemStack gun, boolean active) {
-        player.setOnGround(false);
-        player.xOld = player.getX() - 1;
-        var profile = GunplayManager.compose(player, ((GunItem) gun.getItem()).getGun(), gun);
-        profile.remove(ShotComponents.SPREAD);
-        profile.modifyValue(ShotComponents.SPREAD, new ValueModifier(2, ValueModifier.Operation.ADD));
-        profile.remove(ShotComponents.IN_AIR_PENALTY);
-        profile.modifyValue(ShotComponents.IN_AIR_PENALTY, new ValueModifier(1, ValueModifier.Operation.MULTIPLY_TOTAL));
+    @GameTest(template = "gametest/basic_floor")
+    public static void spellMarshalCoatRequiresEligibleMount(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var rifle = IronsArtificeItems.CLOCKWORK_RIFLE.get();
+        var gun = new ItemStack(rifle);
+        var secondGun = gun.copy();
+        player.getInventory().setItem(0, gun);
+        player.getInventory().setItem(1, secondGun);
+        var profile = GunplayManager.compose(player, rifle.getGun(), gun);
+        setRiderMotion(player, false, 1);
+        float ordinarySpread = GunplayManager.getSpreadForEntity(profile, player);
+
+        var horse = helper.spawn(EntityType.HORSE, new BlockPos(2, 2, 2));
+        var mule = helper.spawn(EntityType.MULE, new BlockPos(3, 2, 2));
+        try {
+            helper.assertTrue(player.startRiding(horse, true), "Expected to mount the horse");
+            horse.setOnGround(true);
+            setRiderMotion(player, false, 1);
+            assertSpread(helper, player, profile, ordinarySpread, "An eligible mount requires the coat");
+
+            player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ItemRegistry.SPELL_MARSHAL_ARMOR_COAT.get()));
+            helper.assertTrue(GunplayManager.getSpreadForEntity(profile, player) < ordinarySpread,
+                    "The coat must improve spread immediately when equipped on an eligible mount");
+            player.stopRiding();
+            setRiderMotion(player, false, 1);
+            assertSpread(helper, player, profile, ordinarySpread, "Dismounting must immediately end the coat effect");
+
+            player.getInventory().selected = 1;
+            var switchedProfile = GunplayManager.compose(player, rifle.getGun(), secondGun);
+            assertSpread(helper, player, switchedProfile, ordinarySpread, "Switching guns on foot must not improve spread");
+
+            helper.assertTrue(player.startRiding(mule, true), "Expected to mount the mule");
+            mule.setOnGround(true);
+            setRiderMotion(player, false, 1);
+            assertSpread(helper, player, switchedProfile, ordinarySpread, "Mules are outside the default tag");
+        } finally {
+            player.stopRiding();
+            horse.discard();
+            mule.discard();
+        }
+        helper.succeed();
+    }
+
+    private static void setRiderMotion(Player player, boolean onGround, double distance) {
+        player.setOnGround(onGround);
+        player.xOld = player.getX() - distance;
+        player.yOld = player.getY();
+        player.zOld = player.getZ();
+    }
+
+    private static void assertSpread(GameTestHelper helper, Player player, ShotProfile profile, float expected, String scenario) {
         float spread = GunplayManager.getSpreadForEntity(profile, player);
-        helper.assertTrue(active ? Math.abs(spread - 2) < EPSILON : spread > 2,
-                "Unexpected spread for draw window state " + active + ": " + spread);
+        helper.assertTrue(Math.abs(spread - expected) < EPSILON, scenario + ": expected " + expected + ", got " + spread);
     }
 
     @GameTest(template = "gametest/basic_floor")

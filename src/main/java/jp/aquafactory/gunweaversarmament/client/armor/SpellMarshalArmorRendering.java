@@ -6,6 +6,8 @@ import jp.aquafactory.gunweaversarmament.item.armor.SpellMarshalArmorItem;
 import jp.aquafactory.gunweaversarmament.item.armor.SpellMarshalGunEffects;
 import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
@@ -30,14 +32,29 @@ public final class SpellMarshalArmorRendering {
     @SubscribeEvent
     public static void addTooltip(AddAttributeTooltipsEvent event) {
         var stack = event.getStack();
-        Component effect;
         if (stack.is(ItemRegistry.SPELL_MARSHAL_ARMOR_COAT)) {
-            effect = Component.translatable(stack.getDescriptionId() + ".desc", SpellMarshalGunEffects.DRAW_WINDOW_TICKS / 20);
-        } else if (stack.is(ItemRegistry.SPELL_MARSHAL_ARMOR_LEGGINGS) || stack.is(ItemRegistry.SPELL_MARSHAL_ARMOR_BOOTS)) {
-            effect = Component.translatable(stack.getDescriptionId() + ".desc");
-        } else {
+            addCoatTooltip(event, stack.getDescriptionId());
+        } else if (stack.is(ItemRegistry.SPELL_MARSHAL_ARMOR_LEGGINGS)
+                || stack.is(ItemRegistry.SPELL_MARSHAL_ARMOR_BOOTS)) {
+            event.addTooltipLines(tooltipLine(stack.getDescriptionId() + ".desc", ChatFormatting.GOLD));
+        }
+    }
+
+    private static void addCoatTooltip(AddAttributeTooltipsEvent event, String descriptionId) {
+        if (!Screen.hasShiftDown()) {
+            event.addTooltipLines(tooltipLine(descriptionId + ".desc", ChatFormatting.GOLD),
+                    tooltipLine(descriptionId + ".help", ChatFormatting.GRAY));
             return;
         }
-        event.addTooltipLines(Component.literal(" ").append(effect).withStyle(ChatFormatting.GOLD));
+
+        event.addTooltipLines(tooltipLine(descriptionId + ".detail.label", ChatFormatting.GOLD));
+        for (var mount : BuiltInRegistries.ENTITY_TYPE.getTagOrEmpty(SpellMarshalGunEffects.MOUNTED_SHOOTING)) {
+            event.addTooltipLines(Component.literal(" * ").withStyle(ChatFormatting.DARK_GRAY)
+                    .append(mount.value().getDescription().copy().withStyle(ChatFormatting.GRAY)));
+        }
+    }
+
+    private static Component tooltipLine(String key, ChatFormatting color) {
+        return Component.literal(" ").append(Component.translatable(key)).withStyle(color);
     }
 }

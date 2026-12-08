@@ -19,7 +19,9 @@
   "item.gunweaversarmament.marshals_spell_manual": "保安官の魔導教本",
   "item.gunweaversarmament.gunweavers_field_manual": "銃織術師の実践教本",
 
-  "item.gunweaversarmament.spell_marshal_armor_coat.desc": "銃を持ち替えてから%s秒以内の射撃は集弾率/拡散のペナルティが無効化される",
+  "item.gunweaversarmament.spell_marshal_armor_coat.desc": "ウマなどに乗っている間、集弾率/拡散の移動速度ペナルティを無効化し、スニーク時と同じボーナスを得る",
+  "item.gunweaversarmament.spell_marshal_armor_coat.help": "[Shiftで対象]",
+  "item.gunweaversarmament.spell_marshal_armor_coat.detail.label": "対象モブ:",
   "item.gunweaversarmament.spell_marshal_armor_leggings.desc": "スニーク中且つ地上にいる時、移動による集弾率/拡散のペナルティが無効化される",
   "item.gunweaversarmament.spell_marshal_armor_boots.desc": "スニーク中のプレイヤー後退反動を大幅に軽減する",
   "item.gunweaversarmament.marshals_spell_manual.desc_1": "%1$s秒につきマナを%2$s消費して1発分の銃弾を生成する",

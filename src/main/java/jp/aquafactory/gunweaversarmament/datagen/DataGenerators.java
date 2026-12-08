@@ -27,6 +27,7 @@ public final class DataGenerators {
         generator.addProvider(event.includeServer(), magicData);
         generator.addProvider(event.includeServer(), new GunweavingItemTags(output, lookup, existingFiles));
         generator.addProvider(event.includeServer(), new GunweavingDamageTypeTags(output, magicData.getRegistryProvider(), existingFiles));
+        generator.addProvider(event.includeServer(), new GunweavingEntityTypeTags(output, lookup, existingFiles));
         generator.addProvider(event.includeServer(), new GunweavingRecipes(output, lookup));
         generator.addProvider(event.includeClient(), new GunweavingItemModels(output, existingFiles));
         generator.addProvider(event.includeClient(), new SoundDataProvider(output, existingFiles));
