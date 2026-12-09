@@ -3,6 +3,7 @@ package jp.aquafactory.gunweaversarmament.registry;
 import io.redspace.ironsspellbooks.item.UpgradeOrbItem;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
+import jp.aquafactory.gunweaversarmament.item.GunweaversBatonItem;
 import jp.aquafactory.gunweaversarmament.item.armor.SpellMarshalArmorItem;
 import jp.aquafactory.gunweaversarmament.item.spellbook.GunweavingSpellBookItem;
 import net.minecraft.world.item.ArmorItem;
@@ -34,6 +35,8 @@ public final class ItemRegistry {
             ITEMS.registerItem("gunweavers_field_manual", GunweavingSpellBookItem::new);
     public static final DeferredItem<GunweavingSpellBookItem> MARSHALS_SPELL_MANUAL =
             ITEMS.registerItem("marshals_spell_manual", GunweavingSpellBookItem::new);
+    public static final DeferredItem<GunweaversBatonItem> GUNWEAVERS_BATON =
+            ITEMS.registerItem("gunweavers_baton", GunweaversBatonItem::new);
 
     private static DeferredItem<SpellMarshalArmorItem> registerMarshalArmor(String name, ArmorItem.Type type) {
         return ITEMS.registerItem(name, properties -> new SpellMarshalArmorItem(type, properties));

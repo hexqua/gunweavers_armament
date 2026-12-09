@@ -3,6 +3,9 @@
   "package": "jp.aquafactory.gunweaversarmament.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BatonArtificeUseMixin",
+    "BatonSpellbooksUseMixin",
+    "BatonUpgradeSlotMixin",
     "CowboyHatItemMixin",
     "GunplayAmmoInvoker",
     "GunplayManagerMixin",
@@ -12,6 +15,6 @@
     "SmithingTransformRecipeMixin",
     "TricorneItemMixin"
   ],
-  "client": ["client.RecoilManagerAccessor", "client.InputHandlerMixin"],
+  "client": ["client.BatonInHandLayerMixin", "client.RecoilManagerAccessor", "client.InputHandlerMixin"],
   "injectors": { "defaultRequire": 1 }
 }
