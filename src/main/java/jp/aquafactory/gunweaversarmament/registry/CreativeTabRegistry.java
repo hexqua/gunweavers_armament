@@ -25,6 +25,7 @@ public final class CreativeTabRegistry {
 
     private static void displayItems(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
         addMaterials(output);
+        addMagicItem(output);
         addArmor(output);
         addCurios(output);
         addSpellScrolls(output);
@@ -34,6 +35,10 @@ public final class CreativeTabRegistry {
         output.accept(ItemRegistry.ARCANE_ROUND_TYPE_REAGENT.get());
         output.accept(ItemRegistry.GUNWEAVING_RUNE.get());
         output.accept(ItemRegistry.GUNWEAVING_UPGRADE_ORB.get());
+    }
+
+    private static void addMagicItem(CreativeModeTab.Output output) {
+        output.accept(ItemRegistry.GUNWEAVERS_BATON.get());
     }
 
     private static void addArmor(CreativeModeTab.Output output) {

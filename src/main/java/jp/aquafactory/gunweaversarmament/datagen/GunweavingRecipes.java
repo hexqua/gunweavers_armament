@@ -11,9 +11,11 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -58,6 +60,18 @@ public final class GunweavingRecipes extends RecipeProvider {
                 .define('R', ItemRegistry.GUNWEAVING_RUNE.get())
                 .define('O', UPGRADE_ORB.get())
                 .unlockedBy("has_upgrade_orb", has(UPGRADE_ORB.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ItemRegistry.GUNWEAVERS_BATON.get())
+                .pattern(" GA")
+                .pattern(" PF")
+                .pattern("R  ")
+                .define('A', Items.AMETHYST_SHARD)
+                .define('F', ItemRegistry.ARCANE_ROUND_TYPE_REAGENT.get())
+                .define('R', ItemRegistry.GUNWEAVING_RUNE.get())
+                .define('G', Items.GOLD_INGOT)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_gunweaving_rune", has(ItemRegistry.GUNWEAVING_RUNE.get()))
                 .save(output);
 
         gunweavingManual(output, ItemRegistry.MARSHALS_SPELL_MANUAL, IronsArtificeItems.BULLET_BOX.get());

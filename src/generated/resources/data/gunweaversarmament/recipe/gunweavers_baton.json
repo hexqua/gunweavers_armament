@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "F": {
+      "item": "gunweaversarmament:arcane_round_type_reagent"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "R": {
+      "item": "gunweaversarmament:gunweaving_rune"
+    }
+  },
+  "pattern": [
+    " GA",
+    " PF",
+    "R  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "gunweaversarmament:gunweavers_baton"
+  }
+}

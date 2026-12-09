@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gunweaving_rune": {
+      "conditions": {
+        "items": [
+          {
+            "items": "gunweaversarmament:gunweaving_rune"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "gunweaversarmament:gunweavers_baton"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gunweaving_rune"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "gunweaversarmament:gunweavers_baton"
+    ]
+  }
+}
