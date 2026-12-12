@@ -6,6 +6,7 @@ import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
 import jp.aquafactory.gunweaversarmament.client.spellbook.GunweavingSpellBookRenderer;
+import jp.aquafactory.gunweaversarmament.config.ServerConfig;
 import jp.aquafactory.gunweaversarmament.registry.AttributeRegistry;
 import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
 import net.minecraft.ChatFormatting;
@@ -79,7 +80,7 @@ public final class GunweavingSpellBookItem extends SpellBook implements GeoItem 
             } while (index < lines.size() && !lines.get(index).equals(Component.empty()));
         }
         lines.add(index, Component.literal(" ").append(Component.translatable(stack.getDescriptionId() + ".desc",
-                MarshalManualConfig.value(MarshalManualConfig.FIELD_MANUAL_COOLDOWN_SECONDS)))
+                ServerConfig.value(ServerConfig.SPELLBOOKS.fieldManualCooldownSeconds)))
                 .withStyle(ChatFormatting.GOLD));
         return lines;
     }
@@ -129,8 +130,8 @@ public final class GunweavingSpellBookItem extends SpellBook implements GeoItem 
             lines.add(summary);
             lines.add(Component.empty());
             lines.add(Component.translatable(MANUAL_TOOLTIP + "desc_1",
-                    MarshalManualConfig.value(MarshalManualConfig.INTERVAL_SECONDS),
-                    MarshalManualConfig.value(MarshalManualConfig.MANA_COST)).withStyle(ChatFormatting.GRAY));
+                    ServerConfig.value(ServerConfig.SPELLBOOKS.intervalSeconds),
+                    ServerConfig.value(ServerConfig.SPELLBOOKS.manaCost)).withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(MANUAL_TOOLTIP + (prioritizeManual ? "desc_2.mode2" : "desc_2.mode1"))
                     .withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(MANUAL_TOOLTIP + "desc_3").withStyle(ChatFormatting.GRAY));

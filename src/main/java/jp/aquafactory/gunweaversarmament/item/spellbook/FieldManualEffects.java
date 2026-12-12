@@ -6,6 +6,7 @@ import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.capabilities.magic.PlayerCooldowns;
 import io.redspace.ironsspellbooks.compat.Curios;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
+import jp.aquafactory.gunweaversarmament.config.ServerConfig;
 import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
 import net.minecraft.core.registries.Registries;
@@ -48,7 +49,7 @@ public final class FieldManualEffects {
         }
 
         long now = player.server.getWorldData().overworldData().getGameTime();
-        long interval = 20L * MarshalManualConfig.value(MarshalManualConfig.FIELD_MANUAL_COOLDOWN_SECONDS);
+        long interval = 20L * ServerConfig.value(ServerConfig.SPELLBOOKS.fieldManualCooldownSeconds);
         if (interval > 0 && player.hasData(LAST_TRIGGER_TICK) && now - player.getData(LAST_TRIGGER_TICK) < interval) {
             return;
         }
@@ -84,8 +85,8 @@ public final class FieldManualEffects {
     }
 
     private static boolean advanceCooldowns(PlayerCooldowns cooldowns, Set<String> spellIds) {
-        long fixed = 20L * MarshalManualConfig.value(MarshalManualConfig.FIELD_MANUAL_FLAT_REDUCTION_SECONDS);
-        int percent = MarshalManualConfig.value(MarshalManualConfig.FIELD_MANUAL_REMAINING_REDUCTION_PERCENT);
+        long fixed = 20L * ServerConfig.value(ServerConfig.SPELLBOOKS.fieldManualFlatReductionSeconds);
+        int percent = ServerConfig.value(ServerConfig.SPELLBOOKS.fieldManualRemainingReductionPercent);
         boolean changed = false;
         for (String spellId : spellIds) {
             var cooldown = cooldowns.getSpellCooldowns().get(spellId);

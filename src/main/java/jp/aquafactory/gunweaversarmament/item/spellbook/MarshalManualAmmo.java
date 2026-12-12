@@ -6,6 +6,7 @@ import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.network.SyncManaPacket;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
+import jp.aquafactory.gunweaversarmament.config.ServerConfig;
 import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -55,7 +56,7 @@ public final class MarshalManualAmmo {
     }
 
     public static int capacity() {
-        return MarshalManualConfig.value(MarshalManualConfig.CAPACITY);
+        return ServerConfig.value(ServerConfig.SPELLBOOKS.capacity);
     }
 
     public static Ammo stored(ItemStack stack) {
@@ -101,7 +102,7 @@ public final class MarshalManualAmmo {
             GENERATION.put(player, new Generation(book, player.serverLevel(), now));
             return;
         }
-        if (now - previous.since() < 20L * MarshalManualConfig.value(MarshalManualConfig.INTERVAL_SECONDS)) {
+        if (now - previous.since() < 20L * ServerConfig.value(ServerConfig.SPELLBOOKS.intervalSeconds)) {
             return;
         }
         GENERATION.put(player, new Generation(book, player.serverLevel(), now));
@@ -109,7 +110,7 @@ public final class MarshalManualAmmo {
             return;
         }
 
-        int cost = MarshalManualConfig.value(MarshalManualConfig.MANA_COST);
+        int cost = ServerConfig.value(ServerConfig.SPELLBOOKS.manaCost);
         var magic = MagicData.getPlayerMagicData(player);
         float mana = magic.getMana();
         if (mana < cost) {

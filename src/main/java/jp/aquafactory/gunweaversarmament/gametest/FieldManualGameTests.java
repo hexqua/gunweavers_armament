@@ -10,7 +10,7 @@ import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.capabilities.magic.PlayerCooldowns;
 import io.redspace.ironsspellbooks.compat.Curios;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
-import jp.aquafactory.gunweaversarmament.item.spellbook.MarshalManualConfig;
+import jp.aquafactory.gunweaversarmament.config.ServerConfig;
 import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
 import net.minecraft.core.BlockPos;
@@ -121,8 +121,8 @@ public final class FieldManualGameTests {
 
     @GameTest(template = "gametest/basic_floor")
     public static void fixedReductionAndZeroInterval(GameTestHelper helper) {
-        var interval = MarshalManualConfig.FIELD_MANUAL_COOLDOWN_SECONDS;
-        var fixed = MarshalManualConfig.FIELD_MANUAL_FLAT_REDUCTION_SECONDS;
+        var interval = ServerConfig.SPELLBOOKS.fieldManualCooldownSeconds;
+        var fixed = ServerConfig.SPELLBOOKS.fieldManualFlatReductionSeconds;
         int oldInterval = interval.get();
         int oldFixed = fixed.get();
         try (var probe = new KillProbe(helper)) {
