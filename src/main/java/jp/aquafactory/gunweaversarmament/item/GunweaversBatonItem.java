@@ -7,10 +7,13 @@ import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.client.baton.GunweaversBatonRenderer;
 import jp.aquafactory.gunweaversarmament.registry.AttributeRegistry;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -23,6 +26,7 @@ import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 import static io.redspace.ironsspellbooks.api.registry.AttributeRegistry.MANA_REGEN;
@@ -49,6 +53,13 @@ public final class GunweaversBatonItem extends CastingItem implements GeoItem {
     private static AttributeModifier modifier(String name, double amount, AttributeModifier.Operation operation) {
         return new AttributeModifier(ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID,
                 "gunweavers_baton/" + name), amount, operation);
+    }
+
+    @Override
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> lines,
+                                @NotNull TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
+        lines.add(Component.translatable(getDescriptionId(stack) + ".desc").withStyle(ChatFormatting.GRAY));
     }
 
     @Override

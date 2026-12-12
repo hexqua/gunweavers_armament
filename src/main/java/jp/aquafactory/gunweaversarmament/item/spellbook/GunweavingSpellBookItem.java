@@ -135,6 +135,7 @@ public final class GunweavingSpellBookItem extends SpellBook implements GeoItem 
             lines.add(Component.translatable(MANUAL_TOOLTIP + (prioritizeManual ? "desc_2.mode2" : "desc_2.mode1"))
                     .withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(MANUAL_TOOLTIP + "desc_3").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable(MANUAL_TOOLTIP + "desc_4").withStyle(ChatFormatting.GRAY));
             return;
         }
 

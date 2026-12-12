@@ -20,6 +20,7 @@
   "item.gunweaversarmament.marshals_spell_manual": "保安官の魔導教本",
   "item.gunweaversarmament.gunweavers_field_manual": "銃織術師の実践教本",
 
+  "item.gunweaversarmament.gunweavers_baton.desc" : "銃で両手が塞がっていても使用できる",
   "item.gunweaversarmament.spell_marshal_armor_coat.desc": "ウマなどに乗っている間、集弾率/拡散の移動速度ペナルティを無効化し、スニーク時と同じボーナスを得る",
   "item.gunweaversarmament.spell_marshal_armor_coat.help": "[Shiftで対象]",
   "item.gunweaversarmament.spell_marshal_armor_coat.detail.label": "対象モブ:",
@@ -29,6 +30,7 @@
   "item.gunweaversarmament.marshals_spell_manual.desc_2.mode1": "リロード時に手持ちの銃弾を先に使い、不足分をこの魔法書の銃弾で補う",
   "item.gunweaversarmament.marshals_spell_manual.desc_2.mode2": "リロード時に手持ちの銃弾より先に使い、不足分を手持ちの銃弾で補う",
   "item.gunweaversarmament.marshals_spell_manual.desc_3": "手に持ってスニークしながら使用することでリロード時の挙動を変更できる",
+  "item.gunweaversarmament.marshals_spell_manual.desc_4" : "生成弾は装備時のみ生成及び使用することが可能",
   "item.gunweaversarmament.marshals_spell_manual.current": "生成弾: %1$s/%2$s ･ %3$s [Ctrlで詳細]",
   "item.gunweaversarmament.marshals_spell_manual.current_compact": "生成弾: %1$s/%2$s ･ %3$s",
   "item.gunweaversarmament.marshals_spell_manual.mode_1": "手持ち優先",
