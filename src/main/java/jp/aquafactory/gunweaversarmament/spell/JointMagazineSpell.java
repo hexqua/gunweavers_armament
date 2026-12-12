@@ -15,7 +15,7 @@ import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.network.SyncManaPacket;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
-import jp.aquafactory.gunweaversarmament.item.spellbook.MarshalManualConfig;
+import jp.aquafactory.gunweaversarmament.config.ServerConfig;
 import jp.aquafactory.gunweaversarmament.item.spellbook.MarshalManualReload;
 import jp.aquafactory.gunweaversarmament.registry.GunweavingSchoolRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
@@ -107,7 +107,7 @@ public final class JointMagazineSpell extends AbstractGunweavingSpell {
     public List<MutableComponent> getUniqueInfo(int spellLevel, @Nullable LivingEntity caster) {
         return List.of(Component.translatable("ui.gunweaversarmament.tooltip.require_ammo"),
                 Component.translatable("ui.gunweaversarmament.tooltip.mana_cost_per_ammo",
-                        MarshalManualConfig.jointMagazineManaCostPerShot()),
+                        ServerConfig.JOINT_MAGAZINE.manaCostPerShot()),
                 fireCountInfo(caster));
     }
 
@@ -115,13 +115,13 @@ public final class JointMagazineSpell extends AbstractGunweavingSpell {
         if (caster instanceof Player player && player.getMainHandItem().getItem() instanceof GunItem gun) {
             return Component.translatable("ui.gunweaversarmament.tooltip.fire_count_limit", fireCountLimit(gun));
         }
-        String multiplier = MarshalManualConfig.jointMagazineFireCountMultiplier()
+        String multiplier = ServerConfig.JOINT_MAGAZINE.fireCountMultiplier()
                 .stripTrailingZeros().toPlainString();
         return Component.translatable("ui.gunweaversarmament.tooltip.fire_count_limit.no_gun", multiplier);
     }
 
     private static long fireCountLimit(GunItem gun) {
-        return MarshalManualConfig.jointMagazineFireCountMultiplier()
+        return ServerConfig.JOINT_MAGAZINE.fireCountMultiplier()
                 .multiply(BigDecimal.valueOf(gun.magazineCapacity()))
                 .setScale(0, RoundingMode.HALF_UP).longValueExact();
     }
@@ -200,7 +200,7 @@ public final class JointMagazineSpell extends AbstractGunweavingSpell {
             return false;
         }
         int cost = player.gameMode.getGameModeForPlayer() == GameType.SURVIVAL
-                ? MarshalManualConfig.jointMagazineManaCostPerShot() : 0;
+                ? ServerConfig.JOINT_MAGAZINE.manaCostPerShot() : 0;
         float mana = magicData.getMana();
         if (mana < cost) {
             return false;

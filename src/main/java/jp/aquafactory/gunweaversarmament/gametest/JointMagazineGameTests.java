@@ -18,8 +18,8 @@ import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
+import jp.aquafactory.gunweaversarmament.config.ServerConfig;
 import jp.aquafactory.gunweaversarmament.item.spellbook.MarshalManualAmmo;
-import jp.aquafactory.gunweaversarmament.item.spellbook.MarshalManualConfig;
 import jp.aquafactory.gunweaversarmament.registry.ItemRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SpellRegistry;
 import net.minecraft.ChatFormatting;
@@ -37,6 +37,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -132,7 +133,7 @@ public final class JointMagazineGameTests {
         try (var probe = new Probe(helper)) {
             var gun = IronsArtificeItems.BLUNDERBUSS.toStack();
             new GunContainer(gun).setItem(0, IronsArtificeItems.MECHANICAL_REPEATER.toStack());
-            var setting = MarshalManualConfig.JOINT_MAGAZINE_FIRE_COUNT_MULTIPLIER;
+            var setting = ServerConfig.JOINT_MAGAZINE.fireCountMultiplierSetting;
             var spell = SpellRegistry.JOINT_MAGAZINE.get();
             var defaultInfo = (TranslatableContents) spell.getUniqueInfo(1, null).getLast().getContents();
             helper.assertValueEqual(defaultInfo.getArgs()[0], "2", "Default multiplier without a gun");
@@ -265,7 +266,7 @@ public final class JointMagazineGameTests {
             var level = helper.getLevel();
             player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "joint-magazine-test")) {
                 @Override
-                public void displayClientMessage(Component message, boolean overlay) {
+                public void displayClientMessage(@NotNull Component message, boolean overlay) {
                     if (overlay) {
                         actionBar.add(message);
                     }

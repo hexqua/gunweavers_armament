@@ -20,6 +20,7 @@
   "item.gunweaversarmament.marshals_spell_manual": "Marshal's Spell Manual",
   "item.gunweaversarmament.gunweavers_field_manual": "Gunweaver's Field Manual",
 
+  "item.gunweaversarmament.gunweavers_baton.desc": "Can cast from the offhand while wielding a two-handed gun",
   "item.gunweaversarmament.spell_marshal_armor_coat.desc": "While riding an eligible mount, gain the sneaking bonus to Bullet Spread and ignore its movement penalty.",
   "item.gunweaversarmament.spell_marshal_armor_coat.help": "[Shift for eligible mounts]",
   "item.gunweaversarmament.spell_marshal_armor_coat.detail.label": "Eligible mounts:",
@@ -29,6 +30,7 @@
   "item.gunweaversarmament.marshals_spell_manual.desc_2.mode1": "Manual reloads use carried ammo first, then rounds from this manual",
   "item.gunweaversarmament.marshals_spell_manual.desc_2.mode2": "Manual reloads use rounds from this manual first, then carried ammo",
   "item.gunweaversarmament.marshals_spell_manual.desc_3": "Sneak and use while holding to switch reload priority",
+  "item.gunweaversarmament.marshals_spell_manual.desc_4": "Generates and supplies ammo only while equipped",
   "item.gunweaversarmament.marshals_spell_manual.current": "Generated ammo: %1$s/%2$s · %3$s [Ctrl for details]",
   "item.gunweaversarmament.marshals_spell_manual.current_compact": "Generated ammo: %1$s/%2$s · %3$s",
   "item.gunweaversarmament.marshals_spell_manual.mode_1": "Carried ammo first",

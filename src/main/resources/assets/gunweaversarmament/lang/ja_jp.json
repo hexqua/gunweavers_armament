@@ -20,6 +20,7 @@
   "item.gunweaversarmament.marshals_spell_manual": "保安官の魔導教本",
   "item.gunweaversarmament.gunweavers_field_manual": "銃織術師の実践教本",
 
+  "item.gunweaversarmament.gunweavers_baton.desc" : "銃で両手が塞がっていても使用できる",
   "item.gunweaversarmament.spell_marshal_armor_coat.desc": "ウマなどに乗っている間、集弾率/拡散の移動速度ペナルティを無効化し、スニーク時と同じボーナスを得る",
   "item.gunweaversarmament.spell_marshal_armor_coat.help": "[Shiftで対象]",
   "item.gunweaversarmament.spell_marshal_armor_coat.detail.label": "対象モブ:",
@@ -29,6 +30,7 @@
   "item.gunweaversarmament.marshals_spell_manual.desc_2.mode1": "リロード時に手持ちの銃弾を先に使い、不足分をこの魔法書の銃弾で補う",
   "item.gunweaversarmament.marshals_spell_manual.desc_2.mode2": "リロード時に手持ちの銃弾より先に使い、不足分を手持ちの銃弾で補う",
   "item.gunweaversarmament.marshals_spell_manual.desc_3": "手に持ってスニークしながら使用することでリロード時の挙動を変更できる",
+  "item.gunweaversarmament.marshals_spell_manual.desc_4" : "生成弾は装備時のみ生成及び使用することが可能",
   "item.gunweaversarmament.marshals_spell_manual.current": "生成弾: %1$s/%2$s ･ %3$s [Ctrlで詳細]",
   "item.gunweaversarmament.marshals_spell_manual.current_compact": "生成弾: %1$s/%2$s ･ %3$s",
   "item.gunweaversarmament.marshals_spell_manual.mode_1": "手持ち優先",
@@ -54,7 +56,7 @@
   "spell.gunweaversarmament.triple_burst.guide": "利き手に持っている銃に魔力を込めて一発の銃弾で三連射する。通常の連射と比べてリコイルなどは抑えられるものの強制的に連射することから制御が困難で、一発辺りの威力も減少する。",
   "spell.gunweaversarmament.rigged_soul.guide": "ソウルファイアコインを錬成し前方に向かって弾き出す。このソウルファイアコインは跳弾させた際に跳弾先がモディファイアのものとは異なる。",
   "spell.gunweaversarmament.like_turret.guide": "利き手に持っている銃に魔力を流し込み続け、強制的にフルオート銃として連射する。魔力によって連射速度とリコイルが変化するものの、機構に介入するだけのため銃弾は通常通り消費する。",
-  "spell.gunweaversarmament.condense_bullet.guide": "利き手に持っている銃の銃弾に直接魔力を込めて威力を増幅させて射撃する。装填された銃弾を魔力で結合させるため、装填されている弾数に応じて威力が増幅するがマガジン内の弾を全て消費する。この消費は如何なる手段でも無効化することができない。銃弾に魔力が込められるためこの魔法の系統の魔法耐性の影響を受けるようになるが、既にモディファイアによって魔力が帯びている場合はその魔力と系統を利用する。",
+  "spell.gunweaversarmament.condense_bullet.guide": "利き手に持っている銃の銃弾に直接魔力を込めて威力を増幅させて射撃する。装填された銃弾を魔力で結合させるため、装填されている弾数に応じて威力が増幅するが予備弾含めたマガジン内の弾を全て消費する。この消費は如何なる手段でも無効化することができない。銃弾に魔力が込められるためこの魔法の系統の魔法耐性の影響を受けるようになるが、既にモディファイアによって魔力が帯びている場合はその魔力と系統を利用する。",
   "spell.gunweaversarmament.joint_magazine.guide": "利き手に持っている銃と手荷物を魔力で接続し続け、インベントリの銃弾を直接消費して連射し続ける。銃側がフルオート射撃に対応していないと使用できず、最大連射数も基礎装弾数に影響される。既に装填された銃弾は使用できないため、インベントリに銃弾が無いと使用できなくなる。弾の消費は如何なる手段でも無効化することができない。インベントリから銃弾を消費する時にもマナを消費する。",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "弾薬を消費しない",
