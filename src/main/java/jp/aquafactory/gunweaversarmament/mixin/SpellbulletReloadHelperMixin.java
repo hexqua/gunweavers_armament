@@ -19,7 +19,8 @@ import java.util.Collections;
 @Pseudo
 @Mixin(targets = "com.ironsspellbullet.event.ReloadHelper", remap = false)
 abstract class SpellbulletReloadHelperMixin {
-    @ModifyReturnValue(method = "countSpecificBullets", at = @At("RETURN"))
+    // Heavy Artillery が装填可能な枠数に換算する前に、生成弾を足す。
+    @ModifyReturnValue(method = "countSpecificBullets", at = @At("RETURN"), order = 900)
     private static int gunweaversarmament$countNormalReloadAmmo(int count, Player player, String activeBulletId) {
         if (ActiveSpellBulletManager.NORMAL_BULLET.equals(activeBulletId) && gunweaversarmament$isNormalSelected(player)) {
             return MarshalManualReload.addSpellbulletReloadAmmo(player, count);
@@ -27,17 +28,25 @@ abstract class SpellbulletReloadHelperMixin {
         return count;
     }
 
-    @WrapMethod(method = "smartConsumeAndRecord")
+    // Heavy Artillery の支払いラッパーの外で、消費する予備弾を振り分ける。
+    @WrapMethod(method = "smartConsumeAndRecord", order = 1100)
     private static void gunweaversarmament$consumeNormalReloadAmmo(Player player, ItemStack gunStack, int amount,
                                                                    Operation<Void> original) {
-        if (!gunweaversarmament$isNormalSelected(player)) {
+        if (gunStack == null || !gunweaversarmament$isNormalSelected(player)) {
             original.call(player, gunStack, amount);
             return;
         }
+        var component = ModDataComponents.LOADED_SPELLS.get();
+        var before = gunStack.getOrDefault(component, SpellChamberData.EMPTY);
+        if (MarshalManualReload.paySpellbulletReloadCost(player, gunStack, amount,
+                physical -> original.call(player, gunStack, physical))) {
+            gunStack.set(component, before.withAdded(Collections.nCopies(amount, SpellChamberData.SpellSlotEntry.EMPTY)));
+            return;
+        }
+
         int fromBook = MarshalManualReload.consumeSpellbulletReloadAmmo(player, gunStack, amount,
                 physical -> original.call(player, gunStack, physical));
         if (fromBook > 0) {
-            var component = ModDataComponents.LOADED_SPELLS.get();
             var chamber = gunStack.getOrDefault(component, SpellChamberData.EMPTY);
             gunStack.set(component, chamber.withAdded(Collections.nCopies(fromBook, SpellChamberData.SpellSlotEntry.EMPTY)));
         }

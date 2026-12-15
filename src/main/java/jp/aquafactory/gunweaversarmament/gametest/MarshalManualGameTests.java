@@ -1,11 +1,13 @@
 package jp.aquafactory.gunweaversarmament.gametest;
 
+import com.heavyartillery.weapon.trait.ReserveAmmo;
 import com.ironsspellbullet.component.ModDataComponents;
 import com.ironsspellbullet.component.SpellChamberData;
 import com.ironsspellbullet.event.ActiveSpellBulletManager;
 import com.ironsspellbullet.event.ReloadHelper;
 import com.mojang.authlib.GameProfile;
 import io.redspace.irons_artifice.events.ServerEvents;
+import io.redspace.irons_artifice.item.BulletContainerItem;
 import io.redspace.irons_artifice.item.BulletContainerItem;
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.GunplayManager;
@@ -234,6 +236,18 @@ public final class MarshalManualGameTests {
         return MarshalManualReload.countForHud(player, () -> GunplayManager.countBullets(player));
     }
 
+    private static final class HeavyArtilleryTests {
+        private static void verifyCongreveHud(GameTestHelper helper, FakePlayer player, ItemStack gun, int physical,
+                                              int expected) {
+            // Heavy Artillery の HUD は countBullets の戻り値を装填可能数に換算する。
+            var hud = MarshalManualReload.countForHud(player,
+                    () -> ReserveAmmo.effectiveAvailable(GunplayManager.countBullets(player), ReserveAmmo.cost(player, gun)));
+            helper.assertTrue(hud.displayedRounds() == expected && hud.physicalRounds() == physical && hud.bookRounds() == 6,
+                    "Expected " + expected + " Congreve HUD rounds with six book rounds and " + physical
+                            + " physical rounds, got " + hud);
+        }
+    }
+
     @GameTest(template = "gametest/basic_floor")
     public static void marshalManualLoadsAndReturnsNormalSpellbulletRounds(GameTestHelper helper) {
         if (ModList.get().isLoaded("irons_spell_bullet")) {
@@ -251,6 +265,39 @@ public final class MarshalManualGameTests {
     }
 
     private static final class SpellbulletTests {
+        private static void verifyHeavyChamber(GameTestHelper helper, ItemStack gun) {
+            var chamber = gun.getOrDefault(ModDataComponents.LOADED_SPELLS.get(), SpellChamberData.EMPTY);
+            helper.assertTrue(chamber.count() == 1 && chamber.peekNext().equals(SpellChamberData.SpellSlotEntry.EMPTY),
+                    "The Congreve chamber must record one normal slot regardless of the reserve cost");
+        }
+
+        private static void payHeavyCostFromBulletBox(GameTestHelper helper, FakePlayer player) {
+            var gun = emptyGun(addonItem(HEAVY, "gunsteel_congreve"));
+            var manual = equip(player, 6, false);
+            var box = IronsArtificeItems.BULLET_BOX.toStack();
+            var special = ReloadHelper.createSpellBullet(SpellRegistry.FIREBALL_SPELL.get(), 1, 1);
+            player.getInventory().setItem(9, box);
+            int specialStored = BulletContainerItem.storeInPouches(player.getInventory(), special.copy());
+            int normalStored = BulletContainerItem.storeInPouches(player.getInventory(), IronsArtificeItems.BULLET.toStack(7));
+            helper.assertTrue(specialStored == 1 && normalStored == 7,
+                    "The bullet box must contain one Fireball round and seven normal rounds before reloading");
+            player.setItemInHand(InteractionHand.MAIN_HAND, gun);
+
+            var playerId = player.getUUID();
+            ActiveSpellBulletManager.setSelectedSpell(playerId, ActiveSpellBulletManager.NORMAL_BULLET);
+            try {
+                start(player);
+                finish(helper, player, gun);
+                var remaining = BulletContainerItem.contents(box).stacks();
+                helper.assertTrue(GunItem.getMagazine(gun).count() == 1 && MarshalManualAmmo.available(manual) == 5
+                                && remaining.size() == 1 && ItemStack.matches(remaining.getFirst(), special),
+                        "The Congreve must spend seven normal rounds from the box, then one book round, and preserve Fireball");
+                verifyHeavyChamber(helper, gun);
+            } finally {
+                ActiveSpellBulletManager.clear(playerId);
+            }
+        }
+
         private static void verifySpecialHud(GameTestHelper helper, FakePlayer player) {
             var spell = SpellRegistry.FIREBALL_SPELL.get();
             player.getInventory().setItem(10, ReloadHelper.createSpellBullet(spell, 1, 1));
@@ -334,16 +381,55 @@ public final class MarshalManualGameTests {
                 var gun = emptyGun(addonItem(HEAVY, "gunsteel_congreve"));
                 var manual = equip(player, 6, true);
                 player.setItemInHand(InteractionHand.MAIN_HAND, gun);
+                HeavyArtilleryTests.verifyCongreveHud(helper, player, gun, 0, 0);
                 player.getInventory().setItem(9, IronsArtificeItems.BULLET.toStack(1));
+                HeavyArtilleryTests.verifyCongreveHud(helper, player, gun, 1, 0);
                 start(player);
-                helper.assertTrue(!GunItem.isReloading(gun), "Seven rounds must not be enough for the default Congreve reload");
+                helper.assertTrue(!GunItem.isReloading(gun) && MarshalManualAmmo.available(manual) == 6
+                                && player.getInventory().getItem(9).getCount() == 1,
+                        "Seven rounds must not start the default Congreve reload or spend ammunition");
                 player.getInventory().setItem(9, IronsArtificeItems.BULLET.toStack(2));
+                HeavyArtilleryTests.verifyCongreveHud(helper, player, gun, 2, 1);
                 start(player);
                 finish(helper, player, gun);
                 helper.assertTrue(GunItem.getMagazine(gun).count() == 1 && MarshalManualAmmo.available(manual) == 0
                                 && GunplayManager.countBullets(player) == 0,
                         "One Congreve rocket must cost six book rounds and two physical rounds");
+                if (ModList.get().isLoaded("irons_spell_bullet")) {
+                    SpellbulletTests.verifyHeavyChamber(helper, gun);
+                }
             });
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest/basic_floor")
+    public static void marshalManualChecksHeavyCostAgainAtFinish(GameTestHelper helper) {
+        if (ModList.get().isLoaded(HEAVY)) {
+            withPlayer(helper, player -> {
+                var gun = emptyGun(addonItem(HEAVY, "gunsteel_congreve"));
+                var manual = equip(player, 6, true);
+                player.setItemInHand(InteractionHand.MAIN_HAND, gun);
+                player.getInventory().setItem(9, IronsArtificeItems.BULLET.toStack(2));
+                start(player);
+                player.getInventory().getItem(9).shrink(1);
+                finish(helper, player, gun);
+                helper.assertTrue(GunItem.getMagazine(gun).count() == 0 && MarshalManualAmmo.available(manual) == 6
+                                && player.getInventory().getItem(9).getCount() == 1,
+                        "Dropping below eight rounds during reload must preserve the remaining ammunition");
+                if (ModList.get().isLoaded("irons_spell_bullet")) {
+                    helper.assertTrue(!gun.has(ModDataComponents.LOADED_SPELLS.get()),
+                            "An unpaid Congreve reload must leave the spell chamber empty");
+                }
+            });
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest/basic_floor")
+    public static void marshalManualPaysHeavyCostFromBulletBox(GameTestHelper helper) {
+        if (ModList.get().isLoaded(HEAVY) && ModList.get().isLoaded("irons_spell_bullet")) {
+            withPlayer(helper, player -> SpellbulletTests.payHeavyCostFromBulletBox(helper, player));
         }
         helper.succeed();
     }

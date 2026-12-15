@@ -13,8 +13,7 @@ public final class SpellbulletHudAmmo {
         var gun = player.getMainHandItem();
         return ModList.get().isLoaded("irons_spell_bullet")
                 && gun.getItem() instanceof GunItem && player.isAlive() && !player.isSpectator()
-                && !player.hasInfiniteMaterials() && Loaded.isNormalSelected(player)
-                && HeavyArtilleryReloadCost.usesOneRoundPerSlot(player, gun);
+                && !player.hasInfiniteMaterials() && Loaded.isNormalSelected(player);
     }
 
     private static final class Loaded {

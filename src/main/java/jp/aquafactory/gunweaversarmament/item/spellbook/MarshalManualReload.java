@@ -64,15 +64,18 @@ public final class MarshalManualReload {
     public static HudAmmo countForHud(Player player, IntSupplier original) {
         var source = new AmmoSource(player, Phase.HUD);
         int displayedRounds = withSource(source, original::getAsInt);
-        int bookRounds = MarshalManualAmmo.available(source.book);
-        int physicalRounds = source.physicalRounds;
-        // Spellbullet の早期リターンで addAvailable を通らなかった場合だけ加算する。
-        if (physicalRounds < 0 && bookRounds > 0 && SpellbulletHudAmmo.canIncludeManual(player)) {
-            physicalRounds = displayedRounds;
-            displayedRounds = (int) Math.min(Integer.MAX_VALUE, (long) physicalRounds + bookRounds);
-        }
-        return new HudAmmo(displayedRounds, physicalRounds, bookRounds,
+        return new HudAmmo(displayedRounds, source.physicalRounds, MarshalManualAmmo.available(source.book),
                 MarshalManualAmmo.stored(source.book).prioritizeManual());
+    }
+
+    public static int includeSpellbulletHudAmmo(Player player, int physicalRounds) {
+        var source = sourceFor(player);
+        // Spellbullet の早期リターンを補い、合計を Heavy Artillery の HUD 用換算に渡す。
+        if (source != null && source.phase == Phase.HUD && source.physicalRounds < 0
+                && MarshalManualAmmo.available(source.book) > 0 && SpellbulletHudAmmo.canIncludeManual(player)) {
+            return addAvailable(player, physicalRounds);
+        }
+        return physicalRounds;
     }
 
     public static int addAvailable(Player player, int physicalRounds) {
@@ -117,14 +120,28 @@ public final class MarshalManualReload {
         return (int) Math.min(Integer.MAX_VALUE, (long) physicalRounds + MarshalManualAmmo.available(source.book));
     }
 
+    public static boolean paySpellbulletReloadCost(Player player, ItemStack gun, int slots, IntConsumer takePhysical) {
+        var source = spellbulletFinishSource(player, gun);
+        if (source == null || slots <= 0 || MarshalManualAmmo.available(source.book) == 0) {
+            return false;
+        }
+
+        return HeavyArtilleryReloadCost.paySpellbulletReload(player, gun, slots, paid -> {
+            long available = (long) source.spellbulletPhysicalRounds + MarshalManualAmmo.available(source.book);
+            consumeSpellbulletAmmo(source, (int) Math.min(paid, available), takePhysical);
+        });
+    }
+
     public static int consumeSpellbulletReloadAmmo(Player player, ItemStack gun, int requested, IntConsumer takePhysical) {
-        var source = spellbulletSourceFor(player);
-        if (source == null || source.phase != Phase.FINISH || source.gun != gun
-                || source.spellbulletPhysicalRounds < 0 || requested <= 0) {
+        var source = spellbulletFinishSource(player, gun);
+        if (source == null || requested <= 0) {
             takePhysical.accept(requested);
             return 0;
         }
+        return consumeSpellbulletAmmo(source, requested, takePhysical);
+    }
 
+    private static int consumeSpellbulletAmmo(AmmoSource source, int requested, IntConsumer takePhysical) {
         int bookRequest = MarshalManualAmmo.stored(source.book).prioritizeManual()
                 ? requested : Math.max(0, requested - source.spellbulletPhysicalRounds);
         int fromBook = Math.min(bookRequest, MarshalManualAmmo.available(source.book));
@@ -177,9 +194,16 @@ public final class MarshalManualReload {
 
     private static AmmoSource spellbulletSourceFor(Player player) {
         var source = sourceFor(player);
-        return player instanceof ServerPlayer serverPlayer && source != null && source.spellbulletOneRoundPerSlot
+        return player instanceof ServerPlayer serverPlayer && source != null
+                && (source.phase == Phase.START || source.phase == Phase.FINISH)
                 && canUse(serverPlayer, source.gun) && !source.book.isEmpty()
                 && MarshalManualAmmo.equipped(player) == source.book ? source : null;
+    }
+
+    private static AmmoSource spellbulletFinishSource(Player player, ItemStack gun) {
+        var source = spellbulletSourceFor(player);
+        return source != null && source.phase == Phase.FINISH && source.gun == gun
+                && source.spellbulletPhysicalRounds >= 0 ? source : null;
     }
 
     private static <T> T withSource(AmmoSource source, Supplier<T> action) {
@@ -214,7 +238,6 @@ public final class MarshalManualReload {
         private final Phase phase;
         private final ItemStack book;
         private final ItemStack gun;
-        private final boolean spellbulletOneRoundPerSlot;
         private int physicalRounds = -1;
         private int spellbulletPhysicalRounds = -1;
 
@@ -227,9 +250,6 @@ public final class MarshalManualReload {
             this.phase = phase;
             this.gun = gun;
             this.book = MarshalManualAmmo.equipped(player);
-            // Spellbullet の装填数を消費弾数へ換算する銃は、個別の支払い処理に任せる。
-            this.spellbulletOneRoundPerSlot = gun != null && !book.isEmpty()
-                    && HeavyArtilleryReloadCost.usesOneRoundPerSlot(player, gun);
         }
     }
 }
