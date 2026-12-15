@@ -79,6 +79,7 @@
   "ui.gunweaversarmament.require_firearm": "%sを詠唱するには利き手に銃を持つ必要がある！",
   "ui.gunweaversarmament.failed_by_firerate": "%sは手持ちの銃の連射速度を無視して詠唱できない！",
   "ui.gunweaversarmament.failed_by_reloading": "%sはリロード中には詠唱できない！",
+  "ui.gunweaversarmament.failed_by_spellbullet": "%sは通常弾以外の銃弾では詠唱できない！",
   "ui.gunweaversarmament.canceled_by_swap": "銃を持ち替えたことで集中が途切れてしまった！",
   "ui.gunweaversarmament.canceled_by_fire": "%sの詠唱が射撃で中断された！",
   "ui.gunweaversarmament.fire_blocked_by_casting": "%sの詠唱中は射撃できない！",

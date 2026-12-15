@@ -79,6 +79,7 @@
   "ui.gunweaversarmament.require_firearm": "Hold a gun in the main hand to cast %s.",
   "ui.gunweaversarmament.failed_by_firerate": "Can't cast %s while the gun is cycling.",
   "ui.gunweaversarmament.failed_by_reloading": "Can't cast %s while reloading.",
+  "ui.gunweaversarmament.failed_by_spellbullet": "Can't cast %s while the gun is loaded with special ammo.",
   "ui.gunweaversarmament.canceled_by_swap": "Cast interrupted by switching guns.",
   "ui.gunweaversarmament.canceled_by_fire": "Firing interrupted %s.",
   "ui.gunweaversarmament.fire_blocked_by_casting": "Can't fire while casting %s.",
