@@ -11,6 +11,7 @@ import io.redspace.ironsspellbooks.api.spells.ICastData;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
+import jp.aquafactory.gunweaversarmament.compat.SpellbulletChamber;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -61,6 +62,9 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
     @Override
     public final boolean checkPreCastConditions(Level level, int spellLevel, LivingEntity caster, MagicData magicData) {
         if (!(caster instanceof ServerPlayer player)) {
+            return false;
+        }
+        if (rejectSpecialAmmo(player)) {
             return false;
         }
         Component failure = checkCastStart(player);
@@ -154,6 +158,15 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
         return null;
     }
 
+    private boolean rejectSpecialAmmo(ServerPlayer player) {
+        if (!SpellbulletChamber.hasSpecialAmmo(player.getMainHandItem())) {
+            return false;
+        }
+        notifyFailure(player, Component.translatable("ui.gunweaversarmament.failed_by_spellbullet",
+                getDisplayName(player)));
+        return true;
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void beforeCastingTick(LevelTickEvent.Pre event) {
         if (!(event.getLevel() instanceof ServerLevel level)) {
@@ -169,6 +182,11 @@ public abstract class AbstractGunweavingSpell extends AbstractSpell {
             int remaining = data.getCastDurationRemaining();
             boolean firingThisTick = type == CastType.CONTINUOUS
                     ? remaining % MagicManager.CONTINUOUS_CAST_TICK_INTERVAL == 0 : remaining <= 0;
+            // 継続詠唱は Spellbooks の発動間隔の途中でも射撃する。
+            if ((firingThisTick || type == CastType.CONTINUOUS) && spell.rejectSpecialAmmo(player)) {
+                Utils.serverSideCancelCast(player);
+                continue;
+            }
             Component failure = type != CastType.INSTANT && !isStillHeld(player, data)
                     ? Component.translatable("ui.gunweaversarmament.canceled_by_swap")
                     : spell.checkGun(player, firingThisTick && spell.recheckShotConditionsDuringCast());

@@ -56,6 +56,7 @@ bin/
 run/
 run-irons/
 run-compat/
+run-spellbullet/
 !**/src/**/run/
 **/src/generated/**/.cache/
 repo/

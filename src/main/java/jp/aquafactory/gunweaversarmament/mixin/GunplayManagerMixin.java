@@ -31,6 +31,11 @@ abstract class GunplayManagerMixin {
         return MarshalManualReload.addAvailable(player, count);
     }
 
+    @WrapMethod(method = "countBullets")
+    private static int gunweaversarmament$countManualHudAmmo(Player player, Operation<Integer> original) {
+        return MarshalManualReload.includeSpellbulletHudAmmo(player, original.call(player));
+    }
+
     @WrapMethod(method = "consumeBullets")
     private static void gunweaversarmament$consumeManualAmmo(Player player, int rounds, Operation<Void> original) {
         MarshalManualReload.consume(player, rounds, amount -> original.call(player, amount));
@@ -55,7 +60,7 @@ abstract class GunplayManagerMixin {
             cancellable = true)
     private static void gunweaversarmament$payForJointMagazineShot(LivingEntity shooter, Vec3 direction,
                                                                   CallbackInfoReturnable<FireOutcome> callback,
-                                                                  @Local ShotProfile profile) {
+                                                                  @Local(name = "profile") ShotProfile profile) {
         if (!GunweavingShot.payForJointMagazineShot(shooter, profile)) {
             callback.setReturnValue(FireOutcome.EVENT_CANCELLED);
         }

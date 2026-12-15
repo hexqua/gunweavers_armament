@@ -12,6 +12,7 @@ import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
+import jp.aquafactory.gunweaversarmament.compat.SpellbulletChamber;
 import jp.aquafactory.gunweaversarmament.registry.GunweavingSchoolRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
 import net.minecraft.ChatFormatting;
@@ -89,10 +90,14 @@ public final class QuickReloadSpell extends AbstractSpell {
     }
 
     private static boolean checkReloadTarget(ServerPlayer player) {
-        if (countOrReload(player, false) > 0) {
+        var attempt = new ReloadAttempt(false);
+        if (countOrReload(player, attempt) > 0) {
             return true;
         }
-        AbstractGunweavingSpell.notifyFailure(player, Component.translatable("ui.gunweaversarmament.no_reloadable_firearm"));
+        String failureKey = attempt.blockedBySpecialAmmo
+                ? "ui.gunweaversarmament.no_reloadable_only_spellbullet"
+                : "ui.gunweaversarmament.no_reloadable_firearm";
+        AbstractGunweavingSpell.notifyFailure(player, Component.translatable(failureKey));
         return false;
     }
 
@@ -116,7 +121,7 @@ public final class QuickReloadSpell extends AbstractSpell {
         if (!(caster instanceof ServerPlayer player)) {
             return;
         }
-        int loaded = countOrReload(player, true);
+        int loaded = countOrReload(player, new ReloadAttempt(true));
         if (loaded == 0) {
             return;
         }
@@ -127,32 +132,39 @@ public final class QuickReloadSpell extends AbstractSpell {
                 .withStyle(ChatFormatting.LIGHT_PURPLE), true);
     }
 
-    private static int countOrReload(ServerPlayer player, boolean reload) {
+    private static int countOrReload(ServerPlayer player, ReloadAttempt attempt) {
         var inventory = player.getInventory();
         var enderChest = player.getEnderChestInventory();
-        int inventoryRounds = countOrReload(inventory.items, player, reload)
-                + countOrReload(player.getOffhandItem(), player, reload);
+        int inventoryRounds = countOrReload(inventory.items, player, attempt)
+                + countOrReload(player.getOffhandItem(), player, attempt);
         int enderRounds = 0;
         for (int slot = 0; slot < enderChest.getContainerSize(); slot++) {
-            enderRounds += countOrReload(enderChest.getItem(slot), player, reload);
+            enderRounds += countOrReload(enderChest.getItem(slot), player, attempt);
         }
-        if (reload && inventoryRounds > 0) {
+        if (attempt.reload && inventoryRounds > 0) {
             inventory.setChanged();
         }
-        if (reload && enderRounds > 0) {
+        if (attempt.reload && enderRounds > 0) {
             enderChest.setChanged();
         }
         return inventoryRounds + enderRounds;
     }
 
-    private static int countOrReload(ItemStack stack, @Nullable ServerPlayer player, boolean reload) {
+    private static int countOrReload(ItemStack stack, @Nullable ServerPlayer player, ReloadAttempt attempt) {
         if (stack.isEmpty()) {
             return 0;
         }
         if (stack.getItem() instanceof GunItem gun) {
             var magazine = GunItem.getMagazine(stack);
             int missing = magazine.missing(gun.magazineCapacity());
-            if (reload && missing > 0) {
+            if (missing <= 0) {
+                return 0;
+            }
+            if (SpellbulletChamber.hasSpecialAmmo(stack)) {
+                attempt.blockedBySpecialAmmo = true;
+                return 0;
+            }
+            if (attempt.reload) {
                 GunItem.setMagazine(stack, magazine.with(gun.magazineCapacity()));
                 if (GunItem.isReloading(stack)) {
                     ReloadState.remove(stack);
@@ -170,8 +182,8 @@ public final class QuickReloadSpell extends AbstractSpell {
             for (int slot = 0; slot < contents.getSlots(); slot++) {
                 items.add(contents.getStackInSlot(slot));
             }
-            int rounds = countOrReload(items, null, reload);
-            if (reload && rounds > 0) {
+            int rounds = countOrReload(items, null, attempt);
+            if (attempt.reload && rounds > 0) {
                 stack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(items));
             }
             return rounds;
@@ -179,8 +191,8 @@ public final class QuickReloadSpell extends AbstractSpell {
         if (stack.getItem() instanceof BundleItem) {
             var contents = stack.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
             var items = contents.itemCopyStream().toList();
-            int rounds = countOrReload(items, null, reload);
-            if (reload && rounds > 0) {
+            int rounds = countOrReload(items, null, attempt);
+            if (attempt.reload && rounds > 0) {
                 stack.set(DataComponents.BUNDLE_CONTENTS, new BundleContents(items));
             }
             return rounds;
@@ -188,11 +200,20 @@ public final class QuickReloadSpell extends AbstractSpell {
         return 0;
     }
 
-    private static int countOrReload(List<ItemStack> items, @Nullable ServerPlayer player, boolean reload) {
+    private static int countOrReload(List<ItemStack> items, @Nullable ServerPlayer player, ReloadAttempt attempt) {
         int rounds = 0;
         for (var item : items) {
-            rounds += countOrReload(item, player, reload);
+            rounds += countOrReload(item, player, attempt);
         }
         return rounds;
+    }
+
+    private static final class ReloadAttempt {
+        private final boolean reload;
+        private boolean blockedBySpecialAmmo;
+
+        private ReloadAttempt(boolean reload) {
+            this.reload = reload;
+        }
     }
 }

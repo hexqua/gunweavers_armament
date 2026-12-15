@@ -1,5 +1,8 @@
 package jp.aquafactory.gunweaversarmament.gametest;
 
+import com.ironsspellbullet.component.ModDataComponents;
+import com.ironsspellbullet.component.SpellChamberData;
+import com.ironsspellbullet.event.ActiveSpellBulletManager;
 import com.mojang.authlib.GameProfile;
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.ReloadState;
@@ -160,6 +163,22 @@ public final class QuickReloadGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "gametest/basic_floor")
+    public static void quickReloadSkipsGunsLoadedWithSpecialAmmo(GameTestHelper helper) {
+        if (ModList.get().isLoaded("irons_spell_bullet")) {
+            withPlayer(helper, player -> SpellbulletTests.verifyMixedGuns(helper, player));
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest/basic_floor")
+    public static void quickReloadReportsWhenOnlySpecialAmmoGunsNeedAmmo(GameTestHelper helper) {
+        if (ModList.get().isLoaded("irons_spell_bullet")) {
+            withPlayer(helper, player -> SpellbulletTests.verifyBlockedCast(helper, player));
+        }
+        helper.succeed();
+    }
+
     private static ItemStack gunMissing(int missing) {
         var gunItem = IronsArtificeItems.BLUNDERBUSS.get();
         var gun = new ItemStack(gunItem);
@@ -249,6 +268,75 @@ public final class QuickReloadGameTests {
     @SuppressWarnings("unchecked")
     private static DataComponentType<Integer> reserveComponent() {
         return (DataComponentType<Integer>) BuiltInRegistries.DATA_COMPONENT_TYPE.get(assortie("enchanted_magazine_ammo"));
+    }
+
+    private static final class SpellbulletTests {
+        private static final String BLOCKED_MESSAGE = "ui.gunweaversarmament.no_reloadable_only_spellbullet";
+
+        private static void verifyMixedGuns(GameTestHelper helper, TestPlayer player) {
+            var specialGun = gunMissing(1);
+            loadSpecialAmmo(specialGun);
+            ReloadState.start(specialGun, 40, 1, 1, null);
+            var before = specialGun.copy();
+            player.setItemInHand(InteractionHand.OFF_HAND, specialGun);
+
+            var normalGun = gunMissing(1);
+            normalGun.set(ModDataComponents.LOADED_SPELLS.get(),
+                    new SpellChamberData(List.of(SpellChamberData.SpellSlotEntry.EMPTY)));
+            var enderChest = player.getEnderChestInventory();
+            enderChest.setItem(0, shulker(bundle(normalGun)));
+            ActiveSpellBulletManager.setSelectedSpell(player.getUUID(), specialSpellId());
+            try {
+                helper.assertTrue(start(player), "Quick Reload must accept a normal gun while special ammo is selected");
+                tickMagic(player);
+            } finally {
+                ActiveSpellBulletManager.clear(player.getUUID());
+            }
+
+            var nestedBundle = shulkerContents(enderChest.getItem(0)).getStackInSlot(2);
+            assertFull(helper, bundleContents(nestedBundle).getItemUnsafe(0), "normal gun in nested Ender Chest storage");
+            helper.assertTrue(ItemStack.matches(before, player.getOffhandItem()),
+                    "Quick Reload must preserve the special gun's magazine, chamber and active reload");
+            assertMessage(helper, player, "item.irons_artifice.cowboy_hat.ability.gain_ammo", ChatFormatting.LIGHT_PURPLE);
+            var translation = (TranslatableContents) player.actionBar.getContents();
+            helper.assertTrue(player.actionBarMessages == 1 && Integer.valueOf(1).equals(translation.getArgs()[0]),
+                    "Quick Reload must report only the round added to the normal gun");
+        }
+
+        private static void verifyBlockedCast(GameTestHelper helper, TestPlayer player) {
+            var gun = gunMissing(1);
+            loadSpecialAmmo(gun);
+            var storedGun = shulker(bundle(gun));
+            var enderChest = player.getEnderChestInventory();
+            enderChest.setItem(0, storedGun);
+            var before = storedGun.copy();
+
+            helper.assertTrue(!start(player), "Quick Reload must reject a cast when only a special gun needs ammo");
+            assertMessage(helper, player, BLOCKED_MESSAGE, ChatFormatting.RED);
+            assertNoCastCost(helper, player);
+
+            var target = gunMissing(1);
+            player.getInventory().setItem(9, target);
+            helper.assertTrue(start(player), "Quick Reload must accept a cast while a normal gun needs ammo");
+            loadSpecialAmmo(target);
+            var targetBefore = target.copy();
+            player.actionBar = null;
+            tickMagic(player);
+
+            assertMessage(helper, player, BLOCKED_MESSAGE, ChatFormatting.RED);
+            assertNoCastCost(helper, player);
+            helper.assertTrue(ItemStack.matches(before, enderChest.getItem(0)) && ItemStack.matches(targetBefore, target),
+                    "The rejected and canceled casts must preserve both special guns");
+        }
+
+        private static void loadSpecialAmmo(ItemStack gun) {
+            gun.set(ModDataComponents.LOADED_SPELLS.get(),
+                    new SpellChamberData(List.of(new SpellChamberData.SpellSlotEntry(specialSpellId(), 1))));
+        }
+
+        private static String specialSpellId() {
+            return io.redspace.ironsspellbooks.api.registry.SpellRegistry.FIREBALL_SPELL.get().getSpellResource().toString();
+        }
     }
 
     private static final class TestPlayer extends FakePlayer {

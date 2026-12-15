@@ -3,6 +3,7 @@
   "package": "jp.aquafactory.gunweaversarmament.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AssortieSpellbulletReloadMixin",
     "BatonArtificeUseMixin",
     "BatonSpellbooksUseMixin",
     "BatonUpgradeSlotMixin",
@@ -13,6 +14,7 @@
     "ManualReloadPacketMixin",
     "ManualReloadStateMixin",
     "SmithingTransformRecipeMixin",
+    "SpellbulletReloadHelperMixin",
     "TricorneItemMixin"
   ],
   "client": ["client.BatonInHandLayerMixin", "client.RecoilManagerAccessor", "client.InputHandlerMixin"],
