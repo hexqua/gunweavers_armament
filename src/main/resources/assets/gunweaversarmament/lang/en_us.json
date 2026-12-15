@@ -31,6 +31,7 @@
   "item.gunweaversarmament.marshals_spell_manual.desc_2.mode2": "Manual reloads use rounds from this manual first, then carried ammo",
   "item.gunweaversarmament.marshals_spell_manual.desc_3": "Sneak and use while holding to switch reload priority",
   "item.gunweaversarmament.marshals_spell_manual.desc_4": "Generates and supplies ammo only while equipped",
+  "item.gunweaversarmament.marshals_spell_manual.desc_5_spellbullet": "Generated rounds can only be used as normal ammo",
   "item.gunweaversarmament.marshals_spell_manual.current": "Generated ammo: %1$s/%2$s · %3$s [Ctrl for details]",
   "item.gunweaversarmament.marshals_spell_manual.current_compact": "Generated ammo: %1$s/%2$s · %3$s",
   "item.gunweaversarmament.marshals_spell_manual.mode_1": "Carried ammo first",

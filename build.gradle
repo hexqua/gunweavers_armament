@@ -201,6 +201,7 @@ dependencies {
     devCompatRuntimeOnly "curse.maven:apprentices-codex-1450885:${apprentices_codex_curseforge_file_id}"
     compileOnly "curse.maven:artifices-assortie-1796239:${artifices_assortie_curseforge_file_id}"
     devCompatRuntimeOnly "curse.maven:artifices-assortie-1796239:${artifices_assortie_curseforge_file_id}"
+    compileOnly "curse.maven:arms-n-artifice-heavy-artillery-1777174:${heavy_artillery_curseforge_file_id}"
     devCompatRuntimeOnly "curse.maven:arms-n-artifice-heavy-artillery-1777174:${heavy_artillery_curseforge_file_id}"
     devCompatRuntimeOnly "curse.maven:expansion-pack-for-irons-arms-n-artifice-1684245:${artifice_expansion_curseforge_file_id}"
     devCompatRuntimeOnly "curse.maven:hazens-archaic-hexerei-armaments-1693767:${hexerei_armaments_curseforge_file_id}"
@@ -208,6 +209,7 @@ dependencies {
     devCompatRuntimeOnly "curse.maven:hazentouvelib-1528722:${hazentouvelib_curseforge_file_id}"
     devCompatRuntimeOnly "maven.modrinth:caelus:${caelus_modrinth_version_id}"
 
+    compileOnly "curse.maven:irons-arms-n-artifice-spellbullet-1782099:${spellbullet_curseforge_file_id}"
     devSpellbulletRuntimeOnly "curse.maven:irons-arms-n-artifice-spellbullet-1782099:${spellbullet_curseforge_file_id}"
 }
 

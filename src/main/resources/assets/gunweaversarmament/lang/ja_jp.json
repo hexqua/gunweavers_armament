@@ -31,6 +31,7 @@
   "item.gunweaversarmament.marshals_spell_manual.desc_2.mode2": "リロード時に手持ちの銃弾より先に使い、不足分を手持ちの銃弾で補う",
   "item.gunweaversarmament.marshals_spell_manual.desc_3": "手に持ってスニークしながら使用することでリロード時の挙動を変更できる",
   "item.gunweaversarmament.marshals_spell_manual.desc_4" : "生成弾は装備時のみ生成及び使用することが可能",
+  "item.gunweaversarmament.marshals_spell_manual.desc_5_spellbullet" : "生成弾は通常弾としてのみ使用できる",
   "item.gunweaversarmament.marshals_spell_manual.current": "生成弾: %1$s/%2$s ･ %3$s [Ctrlで詳細]",
   "item.gunweaversarmament.marshals_spell_manual.current_compact": "生成弾: %1$s/%2$s ･ %3$s",
   "item.gunweaversarmament.marshals_spell_manual.mode_1": "手持ち優先",

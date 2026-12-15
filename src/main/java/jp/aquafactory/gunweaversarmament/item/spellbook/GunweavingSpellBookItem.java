@@ -27,6 +27,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLEnvironment;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
@@ -136,6 +137,9 @@ public final class GunweavingSpellBookItem extends SpellBook implements GeoItem 
                     .withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(MANUAL_TOOLTIP + "desc_3").withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(MANUAL_TOOLTIP + "desc_4").withStyle(ChatFormatting.GRAY));
+            if (ModList.get().isLoaded("irons_spell_bullet")) {
+                lines.add(Component.translatable(MANUAL_TOOLTIP + "desc_5_spellbullet").withStyle(ChatFormatting.GRAY));
+            }
             return;
         }
 
