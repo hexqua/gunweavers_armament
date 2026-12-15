@@ -111,12 +111,16 @@ public final class MarshalManualReload {
         }
     }
 
-    public static int addSpellbulletReloadAmmo(Player player, int physicalRounds) {
+    public static int addSpellbulletNormalAmmo(Player player, int physicalRounds) {
         var source = spellbulletSourceFor(player);
         if (source == null) {
             return physicalRounds;
         }
-        source.spellbulletPhysicalRounds = physicalRounds;
+        if (source.phase == Phase.JOINT_MAGAZINE) {
+            source.physicalRounds = physicalRounds;
+        } else {
+            source.spellbulletPhysicalRounds = physicalRounds;
+        }
         return (int) Math.min(Integer.MAX_VALUE, (long) physicalRounds + MarshalManualAmmo.available(source.book));
     }
 
@@ -195,8 +199,9 @@ public final class MarshalManualReload {
     private static AmmoSource spellbulletSourceFor(Player player) {
         var source = sourceFor(player);
         return player instanceof ServerPlayer serverPlayer && source != null
-                && (source.phase == Phase.START || source.phase == Phase.FINISH)
-                && canUse(serverPlayer, source.gun) && !source.book.isEmpty()
+                && (source.phase == Phase.JOINT_MAGAZINE
+                    || ((source.phase == Phase.START || source.phase == Phase.FINISH) && canUse(serverPlayer, source.gun)))
+                && !source.book.isEmpty()
                 && MarshalManualAmmo.equipped(player) == source.book ? source : null;
     }
 

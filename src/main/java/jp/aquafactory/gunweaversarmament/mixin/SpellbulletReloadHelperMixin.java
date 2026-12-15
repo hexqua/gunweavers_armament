@@ -21,9 +21,9 @@ import java.util.Collections;
 abstract class SpellbulletReloadHelperMixin {
     // Heavy Artillery が装填可能な枠数に換算する前に、生成弾を足す。
     @ModifyReturnValue(method = "countSpecificBullets", at = @At("RETURN"), order = 900)
-    private static int gunweaversarmament$countNormalReloadAmmo(int count, Player player, String activeBulletId) {
+    private static int gunweaversarmament$countNormalAmmo(int count, Player player, String activeBulletId) {
         if (ActiveSpellBulletManager.NORMAL_BULLET.equals(activeBulletId) && gunweaversarmament$isNormalSelected(player)) {
-            return MarshalManualReload.addSpellbulletReloadAmmo(player, count);
+            return MarshalManualReload.addSpellbulletNormalAmmo(player, count);
         }
         return count;
     }
