@@ -21,13 +21,18 @@ sourceSets.main.resources {
 }
 
 sourceSets {
-    // IDEA と Gradle の両方で Jewelry 付きの実行構成を分離する。
+    // IDEA と Gradle の両方で追加 MOD を含む実行構成を分離する。
     devIrons {
         java.setSrcDirs([])
         resources.setSrcDirs([])
         runtimeClasspath += sourceSets.main.output
     }
     devCompat {
+        java.setSrcDirs([])
+        resources.setSrcDirs([])
+        runtimeClasspath += sourceSets.main.output
+    }
+    devSpellbullet {
         java.setSrcDirs([])
         resources.setSrcDirs([])
         runtimeClasspath += sourceSets.main.output
@@ -66,6 +71,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 def gameTestDirectory = layout.buildDirectory.dir('gametest/base')
 def gameTestIronsDirectory = layout.buildDirectory.dir('gametest/irons')
 def gameTestCompatDirectory = layout.buildDirectory.dir('gametest/compat')
+def gameTestSpellbulletDirectory = layout.buildDirectory.dir('gametest/spellbullet')
 
 neoForge {
     version = project.neo_version
@@ -93,6 +99,14 @@ neoForge {
             client()
             sourceSet = sourceSets.devCompat
             gameDirectory = file('run-compat')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'gunweaversarmament.gametest.expectJewelry', 'true'
+        }
+
+        clientSpellbullet {
+            client()
+            sourceSet = sourceSets.devSpellbullet
+            gameDirectory = file('run-spellbullet')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             systemProperty 'gunweaversarmament.gametest.expectJewelry', 'true'
         }
@@ -125,6 +139,14 @@ neoForge {
             systemProperty 'gunweaversarmament.gametest.expectJewelry', 'true'
         }
 
+        gameTestServerSpellbullet {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.devSpellbullet
+            gameDirectory = gameTestSpellbulletDirectory.get().asFile
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'gunweaversarmament.gametest.expectJewelry', 'true'
+        }
+
         data {
             data()
             sourceSet = sourceSets.devIrons
@@ -151,6 +173,7 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
     devIronsRuntimeClasspath.extendsFrom runtimeClasspath
     devCompatRuntimeClasspath.extendsFrom devIronsRuntimeClasspath
+    devSpellbulletRuntimeClasspath.extendsFrom devCompatRuntimeClasspath
 }
 
 dependencies {
@@ -184,6 +207,8 @@ dependencies {
     devCompatRuntimeOnly "curse.maven:qs-arms-addon-1785778:${qs_arms_addon_curseforge_file_id}"
     devCompatRuntimeOnly "curse.maven:hazentouvelib-1528722:${hazentouvelib_curseforge_file_id}"
     devCompatRuntimeOnly "maven.modrinth:caelus:${caelus_modrinth_version_id}"
+
+    devSpellbulletRuntimeOnly "curse.maven:irons-arms-n-artifice-spellbullet-1782099:${spellbullet_curseforge_file_id}"
 }
 
 def cleanGameTestWorld = tasks.register('cleanGameTestWorld', Delete) {
@@ -195,9 +220,13 @@ def cleanGameTestIronsWorld = tasks.register('cleanGameTestIronsWorld', Delete) 
 def cleanGameTestCompatWorld = tasks.register('cleanGameTestCompatWorld', Delete) {
     delete gameTestCompatDirectory.map { it.dir('world') }
 }
+def cleanGameTestSpellbulletWorld = tasks.register('cleanGameTestSpellbulletWorld', Delete) {
+    delete gameTestSpellbulletDirectory.map { it.dir('world') }
+}
 tasks.named('runGameTestServer') { dependsOn cleanGameTestWorld }
 tasks.named('runGameTestServerIrons') { dependsOn cleanGameTestIronsWorld }
 tasks.named('runGameTestServerCompat') { dependsOn cleanGameTestCompatWorld }
+tasks.named('runGameTestServerSpellbullet') { dependsOn cleanGameTestSpellbulletWorld }
 
 tasks.named('jar', Jar) {
     from('LICENSE', 'ASSETS_LICENSE.md', 'TEMPLATE_LICENSE.txt', 'THIRD_PARTY_NOTICES.md')

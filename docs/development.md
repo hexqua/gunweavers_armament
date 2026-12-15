@@ -14,8 +14,8 @@ macOS / Linux では `./gradlew` を使用します。ビルドした JAR は `b
 - [gradle.properties](../gradle.properties) でバージョンと配布ファイル ID を固定します。[build.gradle](../build.gradle) は開発時の依存と実行構成を、[neoforge.mods.toml](../src/main/templates/META-INF/neoforge.mods.toml) は配布時の必須・任意依存を定義します。
 - 必須の Spellbooks、Artifice、GeckoLib はコンパイルと実行の両方で参照できます。IDEA の Gradle ソース取得を有効にしているため、依存元が公開しているソース JAR から実装を確認できます。Iron's Lib、Curios、playerAnimator は必須 MOD の前提として開発環境に追加しています。
 - 全開発構成に JEI、Jade、MmmMmmMmmMmm と、その前提の Moonlight Lib が入ります。JEI が使う Mezz Config は固定した JEI の JAR に同梱されています。
-- Jewelry はコンパイル時に参照でき、Irons と Compat の実行時に Atlas API と一緒に追加されます。
-- 依存を更新したら、標準・Irons・Compat の直接依存、推移依存、同梱 MOD の NeoForge 要件を確認し、最も高い下限を `neo_version` に設定します。現在の下限 `21.1.265` は Artifices Assortie の要求です。
+- Jewelry はコンパイル時に参照でき、Irons・Compat・Spellbullet の実行時に Atlas API と一緒に追加されます。
+- 依存を更新したら、標準・Irons・Compat・Spellbullet の直接依存、推移依存、同梱 MOD の NeoForge 要件を確認し、最も高い下限を `neo_version` に設定します。現在の下限 `21.1.265` は Artifices Assortie の要求です。
 
 ### Compat
 
@@ -30,6 +30,10 @@ Compat は Irons をベースに、外部 MOD との同時使用時のバラン�
 | Hazen's Archaic Hexerei Armaments | [1.0.3](https://www.curseforge.com/minecraft/mc-mods/hazens-archaic-hexerei-armaments/files/8982223) |
 | Q's artifices and additions | [1.3.2](https://www.curseforge.com/minecraft/mc-mods/qs-arms-addon/files/9831881) |
 
+### Spellbullet
+
+Spellbullet は Compat の実行時依存を引き継ぎ、[Iron's Arms 'n Artifice : Spellbullet 1.0.9](https://www.curseforge.com/minecraft/mc-mods/irons-arms-n-artifice-spellbullet/files/10269764) を追加します。同じ外部 MOD の組み合わせで、Spellbullet 導入前後の挙動を比較できます。
+
 ## Gradle タスク
 
 | タスク | 用途 |
@@ -37,8 +41,10 @@ Compat は Irons をベースに、外部 MOD との同時使用時のバラン�
 | `build` | ビルド、文字コード検査、配布 JAR の生成 |
 | `runClient` / `runClientIrons` | 標準／Jewelry 付きクライアントの手動確認。作業ディレクトリは `run/`、`run-irons/` |
 | `runClientCompat` | 外部 MOD と同時使用するクライアントの手動確認。作業ディレクトリは `run-compat/` |
+| `runClientSpellbullet` | Compat に Spellbullet を追加したクライアントの手動確認。作業ディレクトリは `run-spellbullet/` |
 | `runGameTestServer` / `runGameTestServerIrons` | 標準／Jewelry 付きのサーバー検証。作業ディレクトリは `build/gametest/base/`、`build/gametest/irons/` |
 | `runGameTestServerCompat` | 外部 MOD を含む構成のサーバー検証。作業ディレクトリは `build/gametest/compat/` |
+| `runGameTestServerSpellbullet` | Compat に Spellbullet を追加した構成のサーバー検証。作業ディレクトリは `build/gametest/spellbullet/` |
 | `runServer` | 標準構成の専用サーバー起動 |
 | `runData` | Jewelry と Atlas API を含む Irons 構成でデータ生成。銃織りのルーンの素材定義には Jewelry の Codec を使う |
 | `neoForgeIdeSync` | IDE 実行構成の生成。Gradle 設定を変えたら IDEA でプロジェクトを再読み込みする |
