@@ -47,7 +47,8 @@ config="${mod_id}.hud.mixins.json"
 [[dependencies."${mod_id}"]]
     modId="irons_spellbooks"
     type="required"
-    versionRange="[${irons_spells_version},)"
+    # Iron's 4.0 introduces breaking API changes. Remove this upper bound after migration and startup verification.
+    versionRange="[${irons_spells_version},1.21.1-4.0.0)"
     ordering="AFTER"
     side="BOTH"
 
