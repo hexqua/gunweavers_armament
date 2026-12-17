@@ -17,6 +17,12 @@ macOS / Linux では `./gradlew` を使用します。ビルドした JAR は `b
 - Jewelry はコンパイル時に参照でき、Irons・Compat・Spellbullet の実行時に Atlas API と一緒に追加されます。
 - 依存を更新したら、標準・Irons・Compat・Spellbullet の直接依存、推移依存、同梱 MOD の NeoForge 要件を確認し、最も高い下限を `neo_version` に設定します。現在の下限 `21.1.265` は Artifices Assortie の要求です。
 
+### Spellbooks 4.0 への移行
+
+Spellbooks 4.0 では詠唱 API に破壊的変更が入るため、配布用の `neoforge.mods.toml` で `1.21.1-4.0.0` を除外上限に設定しています。NeoForge はクライアントと専用サーバーの両方で、この上限以上のバージョンを起動時に拒否します。Maven のバージョン比較では `1.21.1-4.0.0-beta` のように正式版より前と判定されるプレリリースが範囲に含まれますが、4.0 のプレリリースもサポート対象外です。
+
+4.x 対応では、`gradle.properties` の `irons_spells_version` を更新し、詠唱 API への移行と TOML の上限解除を同じ変更に含めます。その差分で `build` と影響する各構成の GameTest を実行し、クライアントでの起動と詠唱も確認します。
+
 ### Compat
 
 Compat は Irons をベースに、外部 MOD との同時使用時のバランスを確認する開発用構成です。以下の MOD と、Armaments の動作に必要な [HazentouveLib 1.0.11](https://www.curseforge.com/minecraft/mc-mods/hazentouvelib/files/8977077) および [Caelus API 7.0.1](https://modrinth.com/mod/caelus/version/KsfI4QsR) を実行時に読み込みます。HazentouveLib は Armaments 1.0.3 との互換性のために固定しています。
