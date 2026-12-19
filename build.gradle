@@ -22,6 +22,11 @@ sourceSets.main.resources {
 
 sourceSets {
     // IDEA と Gradle の両方で追加 MOD を含む実行構成を分離する。
+    devBase {
+        java.setSrcDirs([])
+        resources.setSrcDirs([])
+        runtimeClasspath += sourceSets.main.output
+    }
     devIrons {
         java.setSrcDirs([])
         resources.setSrcDirs([])
@@ -84,6 +89,7 @@ neoForge {
     runs {
         client {
             client()
+            sourceSet = sourceSets.devBase
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
@@ -113,12 +119,14 @@ neoForge {
 
         server {
             server()
+            sourceSet = sourceSets.devBase
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         gameTestServer {
             type = 'gameTestServer'
+            sourceSet = sourceSets.devBase
             gameDirectory = gameTestDirectory.get().asFile
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
@@ -171,7 +179,8 @@ neoForge {
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
-    devIronsRuntimeClasspath.extendsFrom runtimeClasspath
+    devBaseRuntimeClasspath.extendsFrom runtimeClasspath
+    devIronsRuntimeClasspath.extendsFrom devBaseRuntimeClasspath
     devCompatRuntimeClasspath.extendsFrom devIronsRuntimeClasspath
     devSpellbulletRuntimeClasspath.extendsFrom devCompatRuntimeClasspath
 }
@@ -191,8 +200,10 @@ dependencies {
 
     localRuntime "maven.modrinth:jei:${jei_modrinth_version_id}"
     localRuntime "maven.modrinth:jade:${jade_modrinth_version_id}"
-    localRuntime "maven.modrinth:moonlight:${moonlight_modrinth_version_id}"
-    localRuntime "maven.modrinth:Adega8YN:${target_dummy_modrinth_version_id}"
+
+    // ダミー MOD の Architectury 検出を開発用の実行モジュールに限定する。
+    devBaseRuntimeOnly "maven.modrinth:moonlight:${moonlight_modrinth_version_id}"
+    devBaseRuntimeOnly "maven.modrinth:Adega8YN:${target_dummy_modrinth_version_id}"
 
     compileOnly "io.redspace:irons_jewelry:${irons_jewelry_version}"
     devIronsRuntimeOnly "io.redspace:irons_jewelry:${irons_jewelry_version}"
