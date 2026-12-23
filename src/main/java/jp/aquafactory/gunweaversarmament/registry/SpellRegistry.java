@@ -11,6 +11,7 @@ import jp.aquafactory.gunweaversarmament.spell.QuickBulletSpell;
 import jp.aquafactory.gunweaversarmament.spell.QuickReloadSpell;
 import jp.aquafactory.gunweaversarmament.spell.RecoilJumpSpell;
 import jp.aquafactory.gunweaversarmament.spell.RiggedSoulSpell;
+import jp.aquafactory.gunweaversarmament.spell.SparkChainSpell;
 import jp.aquafactory.gunweaversarmament.spell.TripleBurstSpell;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -38,6 +39,8 @@ public final class SpellRegistry {
             SPELLS.register("condense_bullet", CondenseBulletSpell::new);
     public static final DeferredHolder<AbstractSpell, JointMagazineSpell> JOINT_MAGAZINE =
             SPELLS.register("joint_magazine", JointMagazineSpell::new);
+    public static final DeferredHolder<AbstractSpell, SparkChainSpell> SPARK_CHAIN =
+            SPELLS.register("spark_chain", SparkChainSpell::new);
 
     private SpellRegistry() {
     }

@@ -14,6 +14,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 public final class MagicRegistry {
     public static final ResourceKey<DamageType> GUNWEAVING_MAGIC = ResourceKey.create(Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID, "gunweaving_magic"));
+    public static final ResourceKey<DamageType> SPARK_CHAIN = ResourceKey.create(Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID, "spark_chain"));
     public static final ResourceKey<UpgradeOrbType> GUNWEAVING_POWER = ResourceKey.create(
             UpgradeOrbTypeRegistry.UPGRADE_ORB_REGISTRY_KEY,
             ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID, "gunweaving_power"));
@@ -24,6 +26,7 @@ public final class MagicRegistry {
     public static void bootstrapDamageTypes(BootstrapContext<DamageType> context) {
         context.register(GUNWEAVING_MAGIC,
                 new DamageType("gunweaving_spell", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0));
+        context.register(SPARK_CHAIN, new DamageType("gunweaversarmament.spark_chain", DamageScaling.NEVER, 0));
     }
 
     public static void bootstrapUpgradeOrbTypes(BootstrapContext<UpgradeOrbType> context) {
