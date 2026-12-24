@@ -11,7 +11,7 @@ Iron's Arms 'n ArtificeとIron's Spells 'n Spellbooksの二つのMODの要素を
 
 ## 導入方法
 
-Minecraft 1.21.1 / NeoForge 21.1.238 以降で、本 MOD と依存 MOD の JAR を `mods` フォルダーに入れます。
+Minecraft 1.21.1 / NeoForge 21.1.265 以降で、本 MOD と依存 MOD の JAR を `mods` フォルダーに入れます。
 
 - 必須は Iron's Spells 'n Spellbooks、Iron's Arms 'n Artifice、GeckoLib と、それらが要求する前提 MOD です。
 - Iron's Gems 'n Jewelry は任意です。導入する場合は Atlas API など、Jewelry が要求する前提 MOD も揃えてください。
