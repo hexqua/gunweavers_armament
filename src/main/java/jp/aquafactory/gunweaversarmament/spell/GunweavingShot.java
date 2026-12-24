@@ -48,6 +48,7 @@ public final class GunweavingShot {
     private final @Nullable Double fireRateMultiplier;
     private final @Nullable CondenseBulletShot condensedShot;
     private final @Nullable MagicData jointMagazineCast;
+    private final @Nullable Integer sparkChainCount;
     private boolean enteredContinuousShot;
     private ShotProfile profile;
     private Vec2 permanentRecoil = Vec2.ZERO;
@@ -57,7 +58,7 @@ public final class GunweavingShot {
                            AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
                            float damageMultiplier, @Nullable Float precisionSpreadMultiplier, float recoilMultiplier,
                            @Nullable Double fireRateMultiplier, @Nullable CondenseBulletShot condensedShot,
-                           @Nullable MagicData jointMagazineCast) {
+                           @Nullable MagicData jointMagazineCast, @Nullable Integer sparkChainCount) {
         this.shooter = shooter;
         this.gun = shooter.getMainHandItem();
         this.slot = shooter.getInventory().selected;
@@ -70,31 +71,38 @@ public final class GunweavingShot {
         this.fireRateMultiplier = fireRateMultiplier;
         this.condensedShot = condensedShot;
         this.jointMagazineCast = jointMagazineCast;
+        this.sparkChainCount = sparkChainCount;
     }
 
     static boolean fire(ServerPlayer shooter, AbstractGunweavingSpell.Ammunition ammunition,
                         AbstractGunweavingSpell.FireDelay fireDelay, @Nullable Float downwardBlowbackMultiplier,
                         float damageMultiplier, @Nullable Float precisionSpreadMultiplier, float recoilMultiplier) {
         return fire(new GunweavingShot(shooter, ammunition, fireDelay, downwardBlowbackMultiplier, damageMultiplier,
-                precisionSpreadMultiplier, recoilMultiplier, null, null, null)).fired();
+                precisionSpreadMultiplier, recoilMultiplier, null, null, null, null)).fired();
     }
 
     static FireOutcome fireTurretShot(ServerPlayer shooter, AbstractGunweavingSpell.FireDelay fireDelay,
                                       double fireRateMultiplier, float recoilMultiplier) {
         return fire(new GunweavingShot(shooter, AbstractGunweavingSpell.Ammunition.NORMAL, fireDelay,
-                null, 1.0F, null, recoilMultiplier, fireRateMultiplier, null, null));
+                null, 1.0F, null, recoilMultiplier, fireRateMultiplier, null, null, null));
     }
 
     static boolean fireCondensedShot(ServerPlayer shooter, AbstractGunweavingSpell.FireDelay fireDelay,
                                       float spellPower) {
         return fire(new GunweavingShot(shooter, AbstractGunweavingSpell.Ammunition.NORMAL, fireDelay,
-                null, 1.0F, null, 1.0F, null, new CondenseBulletShot(spellPower), null)).fired();
+                null, 1.0F, null, 1.0F, null, new CondenseBulletShot(spellPower), null, null)).fired();
+    }
+
+    static boolean fireSparkChainShot(ServerPlayer shooter, AbstractGunweavingSpell.FireDelay fireDelay,
+                                     int baseChainCount) {
+        return fire(new GunweavingShot(shooter, AbstractGunweavingSpell.Ammunition.NORMAL, fireDelay,
+                null, 1.0F, null, 1.0F, null, null, null, baseChainCount)).fired();
     }
 
     static FireOutcome fireJointMagazineShot(ServerPlayer shooter, MagicData magicData,
                                             AbstractGunweavingSpell.FireDelay fireDelay) {
         return fire(new GunweavingShot(shooter, AbstractGunweavingSpell.Ammunition.FREE, fireDelay,
-                null, 1.0F, null, 1.0F, null, null, magicData));
+                null, 1.0F, null, 1.0F, null, null, magicData, null));
     }
 
     private static FireOutcome fire(GunweavingShot shot) {
@@ -258,6 +266,9 @@ public final class GunweavingShot {
             event.setDirection(DOWN);
             profile.modifyValue(ShotComponents.CHARACTER_BLOWBACK,
                     new ValueModifier(shot.downwardBlowbackMultiplier - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
+        }
+        if (shot.sparkChainCount != null) {
+            SparkChainOnHit.prepare(profile, shot.sparkChainCount);
         }
     }
 
