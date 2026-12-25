@@ -1,4 +1,4 @@
-package jp.aquafactory.gunweaversarmament.spell;
+package jp.aquafactory.gunweaversarmament.spell.quickreload;
 
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.GunplayManager;
@@ -15,6 +15,7 @@ import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.compat.SpellbulletChamber;
 import jp.aquafactory.gunweaversarmament.registry.GunweavingSchoolRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
+import jp.aquafactory.gunweaversarmament.spell.AbstractGunweavingSpell;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;

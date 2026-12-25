@@ -1,4 +1,4 @@
-package jp.aquafactory.gunweaversarmament.spell;
+package jp.aquafactory.gunweaversarmament.spell.riggedsoul;
 
 import io.redspace.irons_artifice.entity.SoulfireCoin;
 import io.redspace.irons_artifice.registry.IronsArtificeEntities;

@@ -1,6 +1,7 @@
-package jp.aquafactory.gunweaversarmament.spell;
+package jp.aquafactory.gunweaversarmament.spell.jointmagazine;
 
 import io.redspace.irons_artifice.data.FireMode;
+import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.FireOutcome;
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.GunplayManager;
@@ -19,6 +20,10 @@ import jp.aquafactory.gunweaversarmament.config.ServerConfig;
 import jp.aquafactory.gunweaversarmament.item.spellbook.MarshalManualReload;
 import jp.aquafactory.gunweaversarmament.registry.GunweavingSchoolRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
+import jp.aquafactory.gunweaversarmament.spell.AbstractGunweavingSpell;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShot;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShotEffect;
+import jp.aquafactory.gunweaversarmament.spell.tripleburst.TripleBurstSpell;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -128,7 +133,7 @@ public final class JointMagazineSpell extends AbstractGunweavingSpell {
 
     @Override
     protected @Nullable Component checkCastStart(ServerPlayer player) {
-        return TripleBurstSequence.isActive(player)
+        return TripleBurstSpell.isBurstActive(player)
                 ? Component.translatable("ui.gunweaversarmament.denied_by_spell") : null;
     }
 
@@ -172,7 +177,7 @@ public final class JointMagazineSpell extends AbstractGunweavingSpell {
             return;
         }
         if (cast.fireCountLimit > 0) {
-            var outcome = GunweavingShot.fireJointMagazineShot(player, magicData, fireDelay());
+            var outcome = GunweavingShot.fire(player, shotOptions().free().continuous(1), new MagazineShot(magicData));
             if (!isActive(magicData, cast) || outcome == FireOutcome.FIRE_DELAY_ACTIVE) {
                 return;
             }
@@ -194,7 +199,7 @@ public final class JointMagazineSpell extends AbstractGunweavingSpell {
                 && magicData.getAdditionalCastData() == cast;
     }
 
-    static boolean payForShot(ServerPlayer player, MagicData magicData) {
+    private static boolean payForShot(ServerPlayer player, MagicData magicData) {
         if (!(magicData.getAdditionalCastData() instanceof JointMagazineCast cast) || !cast.started
                 || !cast.matches(player) || !isActive(magicData, cast)) {
             return false;
@@ -235,6 +240,13 @@ public final class JointMagazineSpell extends AbstractGunweavingSpell {
         protected boolean matches(ServerPlayer player) {
             return player.level() == level && player.isAlive() && !player.isRemoved() && !player.isSpectator()
                     && super.matches(player);
+        }
+    }
+
+    private record MagazineShot(MagicData data) implements GunweavingShotEffect {
+        @Override
+        public boolean pay(ServerPlayer shooter, ShotProfile profile) {
+            return profile.fireMode() == FireMode.AUTO && payForShot(shooter, data);
         }
     }
 }

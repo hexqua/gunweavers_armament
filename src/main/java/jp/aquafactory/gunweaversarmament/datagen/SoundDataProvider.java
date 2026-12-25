@@ -34,5 +34,8 @@ final class SoundDataProvider extends SoundDefinitionsProvider {
         add(SoundRegistry.GUNWEAVERS_ACCEL.getId(), definition()
                 .subtitle("subtitle.gunweaversarmament.sound.gunweavers_accel")
                 .with(sound(SoundEvents.ENCHANTMENT_TABLE_USE.getLocation(), SoundType.EVENT)));
+        add(SoundRegistry.HIT_FRAGILE.getId(), definition()
+                .subtitle("subtitle.gunweaversarmament.sound.hit_fragile")
+                .with(sound(SoundEvents.ANVIL_LAND.getLocation(), SoundType.EVENT)));
     }
 }

@@ -30,6 +30,10 @@ public final class SoundRegistry {
             ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID, "gunweavers_accel");
     public static final DeferredHolder<SoundEvent, SoundEvent> GUNWEAVERS_ACCEL =
             SOUNDS.register(GUNWEAVERS_ACCEL_ID.getPath(), () -> SoundEvent.createVariableRangeEvent(GUNWEAVERS_ACCEL_ID));
+    private static final ResourceLocation HIT_FRAGILE_ID =
+            ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID, "hit_fragile");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HIT_FRAGILE =
+            SOUNDS.register(HIT_FRAGILE_ID.getPath(), () -> SoundEvent.createVariableRangeEvent(HIT_FRAGILE_ID));
 
     private SoundRegistry() {
     }

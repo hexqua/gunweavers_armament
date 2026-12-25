@@ -1,4 +1,4 @@
-package jp.aquafactory.gunweaversarmament.spell;
+package jp.aquafactory.gunweaversarmament.spell.tripleburst;
 
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.GunplayManager;
@@ -12,6 +12,8 @@ import io.redspace.ironsspellbooks.api.util.Utils;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.registry.GunweavingSchoolRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
+import jp.aquafactory.gunweaversarmament.spell.AbstractGunweavingSpell;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShotEffect;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -34,6 +36,10 @@ public final class TripleBurstSpell extends AbstractGunweavingSpell {
             .setMaxLevel(5)
             .setCooldownSeconds(5)
             .build();
+
+    public static boolean isBurstActive(ServerPlayer player) {
+        return TripleBurstSequence.isActive(player);
+    }
 
     public TripleBurstSpell() {
         baseSpellPower = 0;
@@ -106,7 +112,7 @@ public final class TripleBurstSpell extends AbstractGunweavingSpell {
             var power = getSpellPower(spellLevel, caster);
             float damage = damagePercent(power) / 100.0F;
             float recoil = recoilPercent(power) / 100.0F;
-            if (fireBurstOpeningShot(player, magicData, damage, recoil)) {
+            if (fireGun(player, magicData, shotOptions().withDamageAndRecoil(damage, recoil), GunweavingShotEffect.NONE)) {
                 TripleBurstSequence.start(player, level, gun, slot, damage, recoil);
             }
         }

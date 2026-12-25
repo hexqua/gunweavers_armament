@@ -1,6 +1,5 @@
 package jp.aquafactory.gunweaversarmament.gametest;
 
-import com.mojang.authlib.GameProfile;
 import io.redspace.irons_artifice.data.ShotComponents;
 import io.redspace.irons_artifice.data.Value;
 import io.redspace.irons_artifice.entity.Bullet;
@@ -11,7 +10,6 @@ import io.redspace.irons_artifice.item.GunplayManager;
 import io.redspace.irons_artifice.menu.GunContainer;
 import io.redspace.irons_artifice.modifier.on_hit_handlers.ChainLightningOnHit;
 import io.redspace.irons_artifice.registry.IronsArtificeItems;
-import io.redspace.ironsspellbooks.api.config.SpellConfigManager;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
@@ -30,8 +28,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -39,8 +35,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.UUID;
-import java.util.function.Consumer;
 
 @GameTestHolder(GunweaversArmament.MODID)
 @PrefixGameTestTemplate(false)
@@ -58,7 +52,7 @@ public final class SparkChainGameTests {
         for (int level = 1; level <= expected.length; level++) {
             assertTooltip(helper, null, level, 25, expected[level - 1]);
         }
-        withPlayer(helper, player -> {
+        GunSpellTestHelper.withPlayer(helper, MANA, player -> {
             assertTooltip(helper, player, 1, 25, 1);
             var gun = equip(player, IronsArtificeItems.MUSKET.get().getDefaultInstance(), 1);
             assertTooltip(helper, player, 1, 25, 1);
@@ -76,7 +70,7 @@ public final class SparkChainGameTests {
 
     @GameTest(template = "gametest/basic_floor")
     public static void sparkChainSubstitutesOnlyTheSpellShot(GameTestHelper helper) {
-        withPlayer(helper, player -> {
+        GunSpellTestHelper.withPlayer(helper, MANA, player -> {
             var gun = equip(player, IronsArtificeItems.MUSKET.get().getDefaultInstance(), 0);
             addCore(gun, 0);
             helper.assertTrue(!start(player, 1), "An empty magazine must reject Spark Chain");
@@ -89,7 +83,7 @@ public final class SparkChainGameTests {
             helper.assertTrue(GunplayManager.tryFire(player, player.getLookAngle()).fired(),
                     "Ordinary fire must be allowed while casting Spark Chain");
             var data = MagicData.getPlayerMagicData(player);
-            var ordinary = bullets(player).getFirst();
+            var ordinary = GunSpellTestHelper.bullets(player).getFirst();
             helper.assertTrue(!data.isCasting()
                             && !data.getPlayerCooldowns().isOnCooldown(SpellRegistry.SPARK_CHAIN.get()),
                     "Ordinary fire must cancel without starting the spell's cooldown");
@@ -116,7 +110,7 @@ public final class SparkChainGameTests {
 
     @GameTest(template = "gametest/basic_floor")
     public static void sparkChainReturnsWithHalfDamageAndStopsWithoutLiveTargets(GameTestHelper helper) {
-        withPlayer(helper, player -> {
+        GunSpellTestHelper.withPlayer(helper, MANA, player -> {
             equip(player, IronsArtificeItems.MUSKET.get().getDefaultInstance(), 1);
             var bullet = cast(helper, player, 5).getFirst();
             var direct = helper.spawn(EntityType.PIG, new BlockPos(2, 2, 2));
@@ -157,7 +151,7 @@ public final class SparkChainGameTests {
 
     @GameTest(template = "gametest/basic_floor")
     public static void sparkChainGivesEachPelletItsOwnChainCount(GameTestHelper helper) {
-        withPlayer(helper, player -> {
+        GunSpellTestHelper.withPlayer(helper, MANA, player -> {
             var gun = equip(player, IronsArtificeItems.BLUNDERBUSS.get().getDefaultInstance(), 1);
             addCore(gun, 0);
             var pellets = cast(helper, player, 1);
@@ -233,30 +227,6 @@ public final class SparkChainGameTests {
         NeoForge.EVENT_BUS.post(new LevelTickEvent.Pre(() -> true, player.level()));
         helper.assertTrue(!data.isCasting() && SpellRegistry.SPARK_CHAIN.get().getSpellCooldown() == 160,
                 "Spark Chain must complete and retain an eight-second cooldown");
-        return bullets(player);
-    }
-
-    private static List<Bullet> bullets(ServerPlayer player) {
-        return player.serverLevel().getEntitiesOfClass(Bullet.class, player.getBoundingBox().inflate(8),
-                bullet -> bullet.getOwner() == player);
-    }
-
-    private static void withPlayer(GameTestHelper helper, Consumer<ServerPlayer> verify) {
-        var level = helper.getLevel();
-        var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "spark-chain-test"));
-        var position = helper.absolutePos(new BlockPos(1, 2, 1));
-        player.moveTo(position.getX() + 0.5, position.getY(), position.getZ() + 0.5, 0, 0);
-        level.addNewPlayer(player);
-        try {
-            SpellConfigManager.onDatapackSync(new OnDatapackSyncEvent(level.getServer().getPlayerList(), player));
-            var data = MagicData.getPlayerMagicData(player);
-            data.setServerPlayer(player);
-            data.setMana(MANA);
-            Objects.requireNonNull(player.getAttribute(AttributeRegistry.MANA_REGEN)).setBaseValue(0);
-            verify.accept(player);
-        } finally {
-            bullets(player).forEach(Bullet::discard);
-            player.discard();
-        }
+        return GunSpellTestHelper.bullets(player);
     }
 }

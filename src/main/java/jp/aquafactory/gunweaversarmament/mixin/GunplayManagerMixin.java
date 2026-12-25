@@ -58,10 +58,10 @@ abstract class GunplayManagerMixin {
     @Inject(method = "tryFire", at = @At(value = "INVOKE",
             target = "Lio/redspace/irons_artifice/item/GunplayManager;beginFireDelay(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;IF)V"),
             cancellable = true)
-    private static void gunweaversarmament$payForJointMagazineShot(LivingEntity shooter, Vec3 direction,
+    private static void gunweaversarmament$payForShot(LivingEntity shooter, Vec3 direction,
                                                                   CallbackInfoReturnable<FireOutcome> callback,
                                                                   @Local(name = "profile") ShotProfile profile) {
-        if (!GunweavingShot.payForJointMagazineShot(shooter, profile)) {
+        if (!GunweavingShot.payForShot(shooter, profile)) {
             callback.setReturnValue(FireOutcome.EVENT_CANCELLED);
         }
     }
@@ -69,7 +69,7 @@ abstract class GunplayManagerMixin {
     @WrapOperation(method = "fireShot", at = @At(value = "INVOKE",
             target = "Lio/redspace/irons_artifice/item/GunplayManager;getSpreadForEntity(Lio/redspace/irons_artifice/gun/ShotProfile;Lnet/minecraft/world/entity/Entity;)F"))
     private static float gunweaversarmament$resolveSpread(ShotProfile profile, Entity shooter, Operation<Float> original) {
-        var spread = GunweavingShot.precisionSpread(shooter, profile);
+        var spread = GunweavingShot.overrideSpread(shooter, profile);
         return spread != null ? spread : original.call(profile, shooter);
     }
 

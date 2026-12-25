@@ -1,7 +1,18 @@
 package jp.aquafactory.gunweaversarmament.registry;
 
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import jp.aquafactory.gunweaversarmament.spell.*;
+import jp.aquafactory.gunweaversarmament.spell.attachfragile.AttachFragileSpell;
+import jp.aquafactory.gunweaversarmament.spell.condensebullet.CondenseBulletSpell;
+import jp.aquafactory.gunweaversarmament.spell.jointmagazine.JointMagazineSpell;
+import jp.aquafactory.gunweaversarmament.spell.liketurret.LikeTurretSpell;
+import jp.aquafactory.gunweaversarmament.spell.manabullet.ManaBulletSpell;
+import jp.aquafactory.gunweaversarmament.spell.precisionshot.PrecisionShotSpell;
+import jp.aquafactory.gunweaversarmament.spell.quickbullet.QuickBulletSpell;
+import jp.aquafactory.gunweaversarmament.spell.quickreload.QuickReloadSpell;
+import jp.aquafactory.gunweaversarmament.spell.recoiljump.RecoilJumpSpell;
+import jp.aquafactory.gunweaversarmament.spell.riggedsoul.RiggedSoulSpell;
+import jp.aquafactory.gunweaversarmament.spell.sparkchain.SparkChainSpell;
+import jp.aquafactory.gunweaversarmament.spell.tripleburst.TripleBurstSpell;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;

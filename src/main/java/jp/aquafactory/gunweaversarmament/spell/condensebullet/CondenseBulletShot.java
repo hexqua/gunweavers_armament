@@ -1,4 +1,4 @@
-package jp.aquafactory.gunweaversarmament.spell;
+package jp.aquafactory.gunweaversarmament.spell.condensebullet;
 
 import io.redspace.irons_artifice.damage.DamageSources;
 import io.redspace.irons_artifice.data.ComponentType;
@@ -10,6 +10,8 @@ import io.redspace.irons_artifice.item.GunItem;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.compat.AssortieReserveAmmo;
 import jp.aquafactory.gunweaversarmament.registry.GunweavingSchoolRegistry;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShotEffect;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -17,9 +19,10 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import org.jetbrains.annotations.Nullable;
 
 @EventBusSubscriber(modid = GunweaversArmament.MODID)
-public final class CondenseBulletShot {
+public final class CondenseBulletShot implements GunweavingShotEffect {
     private static final ComponentType<Boolean> APPLY_RESISTANCE = new ComponentType<>(
             ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID, "condense_bullet_resistance"), () -> false);
     private static final ResourceLocation SPELL_IMBUEMENT_COUNT =
@@ -52,7 +55,14 @@ public final class CondenseBulletShot {
         return Math.max(0.0, 100.0 + effectiveExtraRounds * extraRoundPercent(spellPower));
     }
 
-    void prepare(ServerPlayer shooter, ShotProfile profile) {
+    @Override
+    public @Nullable Component validate(ServerPlayer shooter, ShotProfile profile, EventPriority priority) {
+        return priority == EventPriority.HIGH && !hasAmmo(shooter, profile.itemStack())
+                ? CondenseBulletSpell.insufficientAmmo(shooter) : null;
+    }
+
+    @Override
+    public void prepare(ServerPlayer shooter, ShotProfile profile) {
         ItemStack gun = profile.itemStack();
         var magazine = GunItem.getMagazine(gun);
         reserveToConsume = AssortieReserveAmmo.count(shooter, gun);
@@ -70,7 +80,8 @@ public final class CondenseBulletShot {
         }
     }
 
-    void finish(ServerPlayer shooter, ItemStack gun) {
+    @Override
+    public void finish(ServerPlayer shooter, ItemStack gun) {
         // Juggling Reload が最終弾を判定する前に、予備弾の消費を確定する。
         if (reserveToConsume > 0) {
             AssortieReserveAmmo.consume(shooter, gun, reserveToConsume);

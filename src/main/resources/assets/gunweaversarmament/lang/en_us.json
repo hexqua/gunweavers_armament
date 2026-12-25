@@ -62,7 +62,7 @@
   "spell.gunweaversarmament.condense_bullet.guide": "Infuse a shot from your main-hand gun with mana. Its damage scales with the round count, and it always consumes all loaded and usable reserve rounds. The shot uses Gunweaving magic unless a modifier has already imbued it, and spell resistance applies accordingly.",
   "spell.gunweaversarmament.joint_magazine.guide": "Channels magic to feed ammunition from your inventory directly into your main-hand gun. The gun must support full-auto fire, and its base magazine capacity determines the maximum number of shots. Each shot consumes mana and a reserve round, even if an effect would normally save ammunition. Rounds already loaded in the gun cannot be used.",
   "spell.gunweaversarmament.spark_chain.guide": "Charge the gun in your main hand with magic and fire. Like the Voltaic Core Modifier, the shot arcs to nearby mobs. The arcs bypass damage immunity frames and can jump again from targets they hit. Voltaic Core Modifiers increase the arc damage and add their possible arcs to the spell's limit.",
-  "spell.gunweaversarmament.attach_fragile.guide": "(todo:翻訳)利き手に持っている銃に魔力を込めて脆弱性を付与する魔力を固めた特殊弾を射撃する。特殊弾はマナで構成されるため、銃弾を消費しない。モブに命中時、一定時間命中した箇所を銃弾に対して脆弱な状態にする。脆弱箇所は同時に二つ以上存在できず、後から付与されたものに上書きされる。",
+  "spell.gunweaversarmament.attach_fragile.guide": "Fire a magical round from the gun in your main hand without consuming ammunition. The impact marks a weak spot on the target for a limited time. Normal bullets that hit the spot deal increased damage. Each target can have only one weak spot. A new hit replaces the previous mark.",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "No Ammo Required",
   "ui.gunweaversarmament.tooltip.require_ammo": "Ammo Required",
@@ -80,7 +80,7 @@
   "ui.gunweaversarmament.tooltip.fire_count_limit": "Maximum shots: %s",
   "ui.gunweaversarmament.tooltip.fire_count_limit.no_gun": "Maximum shots: Base magazine capacity × %s",
   "ui.gunweaversarmament.tooltip.chain_damage": "%s%% Chain Damage",
-  "ui.gunweaversarmament.tooltip.fragile_amplifier": "(todo:翻訳)銃ダメージ増幅率: %s%%",
+  "ui.gunweaversarmament.tooltip.fragile_amplifier": "Bullet Damage Multiplier: %s%%",
 
   "ui.gunweaversarmament.require_firearm": "Hold a gun in the main hand to cast %s.",
   "ui.gunweaversarmament.failed_by_firerate": "Can't cast %s while the gun is cycling.",
@@ -109,5 +109,6 @@
   "subtitle.gunweaversarmament.sound.weaving_reload": "Guns magically reload",
   "subtitle.gunweaversarmament.sound.weaving_quick": "Instantly Gunweaving",
   "subtitle.gunweaversarmament.sound.weaving_coin": "Coin shot",
-  "subtitle.gunweaversarmament.sound.gunweavers_accel": "Field Manual gathers magic"
+  "subtitle.gunweaversarmament.sound.gunweavers_accel": "Field Manual gathers magic",
+  "subtitle.gunweaversarmament.sound.hit_fragile": "Exploit fragile"
 }
