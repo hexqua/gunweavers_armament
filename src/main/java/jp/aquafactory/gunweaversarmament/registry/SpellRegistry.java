@@ -1,18 +1,8 @@
 package jp.aquafactory.gunweaversarmament.registry;
 
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import jp.aquafactory.gunweaversarmament.spell.JointMagazineSpell;
+import jp.aquafactory.gunweaversarmament.spell.*;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
-import jp.aquafactory.gunweaversarmament.spell.CondenseBulletSpell;
-import jp.aquafactory.gunweaversarmament.spell.LikeTurretSpell;
-import jp.aquafactory.gunweaversarmament.spell.ManaBulletSpell;
-import jp.aquafactory.gunweaversarmament.spell.PrecisionShotSpell;
-import jp.aquafactory.gunweaversarmament.spell.QuickBulletSpell;
-import jp.aquafactory.gunweaversarmament.spell.QuickReloadSpell;
-import jp.aquafactory.gunweaversarmament.spell.RecoilJumpSpell;
-import jp.aquafactory.gunweaversarmament.spell.RiggedSoulSpell;
-import jp.aquafactory.gunweaversarmament.spell.SparkChainSpell;
-import jp.aquafactory.gunweaversarmament.spell.TripleBurstSpell;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -41,6 +31,8 @@ public final class SpellRegistry {
             SPELLS.register("joint_magazine", JointMagazineSpell::new);
     public static final DeferredHolder<AbstractSpell, SparkChainSpell> SPARK_CHAIN =
             SPELLS.register("spark_chain", SparkChainSpell::new);
+    public static final DeferredHolder<AbstractSpell, AttachFragileSpell> ATTACH_FRAGILE =
+            SPELLS.register("attach_fragile", AttachFragileSpell::new);
 
     private SpellRegistry() {
     }
