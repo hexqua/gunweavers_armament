@@ -1,5 +1,6 @@
-package jp.aquafactory.gunweaversarmament.spell;
+package jp.aquafactory.gunweaversarmament.spell.sparkchain;
 
+import io.redspace.irons_artifice.api.GunShootEvent;
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.GunplayManager;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
@@ -11,6 +12,8 @@ import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.registry.GunweavingSchoolRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
+import jp.aquafactory.gunweaversarmament.spell.AbstractGunweavingSpell;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShotEffect;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -101,12 +104,19 @@ public final class SparkChainSpell extends AbstractGunweavingSpell {
     @Override
     public void onCast(Level level, int spellLevel, LivingEntity caster, CastSource source, MagicData magicData) {
         if (caster instanceof ServerPlayer player
-                && fireSparkChainShot(player, magicData, baseChainCount(spellLevel, player))) {
+                && fireGun(player, magicData, shotOptions(), new ChainShot(baseChainCount(spellLevel, player)))) {
             super.onCast(level, spellLevel, caster, source, magicData);
         }
     }
 
     private int baseChainCount(int spellLevel, @Nullable LivingEntity caster) {
         return Math.max(1, (int) Math.floor(1.0 + getSpellPower(spellLevel, caster) / 10.0));
+    }
+
+    private record ChainShot(int count) implements GunweavingShotEffect {
+        @Override
+        public void apply(GunShootEvent.Pre event) {
+            SparkChainOnHit.prepare(event.getShotProfile(), count);
+        }
     }
 }

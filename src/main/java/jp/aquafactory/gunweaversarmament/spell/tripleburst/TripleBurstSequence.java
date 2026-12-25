@@ -1,14 +1,20 @@
-package jp.aquafactory.gunweaversarmament.spell;
+package jp.aquafactory.gunweaversarmament.spell.tripleburst;
 
+import io.redspace.irons_artifice.api.GunAboutToShootEvent;
 import io.redspace.irons_artifice.item.FireDelayState;
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.PendingShot;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.network.GunBurstPayload;
-import net.minecraft.server.level.ServerPlayer;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShot;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShotEffect;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShotOptions.FireDelay;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShotOptions;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -34,9 +40,14 @@ final class TripleBurstSequence {
         return ACTIVE.containsKey(player);
     }
 
-    static boolean blocksOrdinaryFire(ServerPlayer player, ItemStack gun) {
-        var burst = ACTIVE.get(player);
-        return burst != null && burst.gun == gun && burst.isStillHeld(player);
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void blockOrdinaryFire(GunAboutToShootEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && !GunweavingShot.isSpellShot(player, event.getShotProfile())) {
+            var burst = ACTIVE.get(player);
+            if (burst != null && burst.gun == event.getShotProfile().itemStack() && burst.isStillHeld(player)) {
+                event.setCanceled(true);
+            }
+        }
     }
 
     static void start(ServerPlayer player, Level level, ItemStack gun, int slot, float damage, float recoil) {
@@ -70,8 +81,8 @@ final class TripleBurstSequence {
         if (!burst.canContinue(player) || now > burst.nextShot) {
             finish(player);
         } else if (now == burst.nextShot) {
-            boolean fired = GunweavingShot.fire(player, AbstractGunweavingSpell.Ammunition.FREE,
-                    AbstractGunweavingSpell.FireDelay.IGNORE, null, burst.damage, null, burst.recoil);
+            boolean fired = GunweavingShot.fire(player, GunweavingShotOptions.standard(FireDelay.IGNORE)
+                    .free().withDamageAndRecoil(burst.damage, burst.recoil), GunweavingShotEffect.NONE).fired();
             if (!fired || burst.shotsLeft == 1 || !burst.canContinue(player)) {
                 finish(player);
             } else {

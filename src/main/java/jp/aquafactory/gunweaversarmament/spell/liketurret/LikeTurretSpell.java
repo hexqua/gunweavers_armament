@@ -1,4 +1,4 @@
-package jp.aquafactory.gunweaversarmament.spell;
+package jp.aquafactory.gunweaversarmament.spell.liketurret;
 
 import io.redspace.irons_artifice.item.FireOutcome;
 import io.redspace.irons_artifice.item.GunItem;
@@ -14,6 +14,12 @@ import io.redspace.ironsspellbooks.api.util.Utils;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.registry.GunweavingSchoolRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
+import jp.aquafactory.gunweaversarmament.spell.AbstractGunweavingSpell;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShot;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShotEffect;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShotOptions.FireDelay;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShotOptions;
+import jp.aquafactory.gunweaversarmament.spell.tripleburst.TripleBurstSpell;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -106,7 +112,7 @@ public final class LikeTurretSpell extends AbstractGunweavingSpell {
 
     @Override
     protected @Nullable Component checkCastStart(ServerPlayer player) {
-        return TripleBurstSequence.isActive(player)
+        return TripleBurstSpell.isBurstActive(player)
                 ? Component.translatable("ui.gunweaversarmament.denied_by_spell") : null;
     }
 
@@ -147,8 +153,10 @@ public final class LikeTurretSpell extends AbstractGunweavingSpell {
             return;
         }
         float power = getSpellPower(cast.effectiveSpellLevel, player);
-        var outcome = GunweavingShot.fireTurretShot(player, cast.fired ? FireDelay.RESPECT : FireDelay.IGNORE,
-                fireRatePercent(power) / 100.0, recoilPercent(power) / 100.0F);
+        var outcome = GunweavingShot.fire(player,
+                GunweavingShotOptions.standard(cast.fired ? FireDelay.RESPECT : FireDelay.IGNORE)
+                        .continuous(fireRatePercent(power) / 100.0)
+                        .withDamageAndRecoil(1, recoilPercent(power) / 100.0F), GunweavingShotEffect.NONE);
         if (outcome.fired()) {
             cast.fired = true;
         } else if (outcome != FireOutcome.FIRE_DELAY_ACTIVE) {

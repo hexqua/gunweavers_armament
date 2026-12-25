@@ -49,6 +49,7 @@
   "spell.gunweaversarmament.condense_bullet": "コンデンスバレット",
   "spell.gunweaversarmament.joint_magazine": "ジョイントマガジン",
   "spell.gunweaversarmament.spark_chain": "スパークチェイン",
+  "spell.gunweaversarmament.attach_fragile": "アタッチフラジール",
 
   "spell.gunweaversarmament.mana_bullet.guide": "利き手に持っている銃に魔力を込めて銃弾を消費せずに射撃する。あくまでも銃弾代わりにマナを込めるだけのため、攻撃性能は使用する銃のみに依存する。",
   "spell.gunweaversarmament.recoil_jump.guide": "利き手に持っている銃を視線に関係なく真下へ撃ち、後退反動で上へ跳ぶ。銃の発射間隔を無視して撃てるが、弾を一発消費する。",
@@ -61,6 +62,7 @@
   "spell.gunweaversarmament.condense_bullet.guide": "利き手に持っている銃の銃弾に直接魔力を込めて威力を増幅させて射撃する。装填された銃弾を魔力で結合させるため、装填されている弾数に応じて威力が増幅するが予備弾含めたマガジン内の弾を全て消費する。この消費は如何なる手段でも無効化することができない。銃弾に魔力が込められるためこの魔法の系統の魔法耐性の影響を受けるようになるが、既にモディファイアによって魔力が帯びている場合はその魔力と系統を利用する。",
   "spell.gunweaversarmament.joint_magazine.guide": "利き手に持っている銃と手荷物を魔力で接続し続け、インベントリの銃弾を直接消費して連射し続ける。銃側がフルオート射撃に対応していないと使用できず、最大連射数も基礎装弾数に影響される。既に装填された銃弾は使用できないため、インベントリに銃弾が無いと使用できなくなる。弾の消費は如何なる手段でも無効化することができない。インベントリから銃弾を消費する時にもマナを消費する。",
   "spell.gunweaversarmament.spark_chain.guide": "利き手に持っている銃に魔力を込めて帯電させ発射する。帯電コアモディファイアと同様に近くのモブに連鎖する。通常の帯電とは異なり対象の無敵時間を無視し、連鎖対象から更に連鎖する可能性がある。帯電コアモディファイアがあるとダメージが増加し、連鎖数がそのまま加算される。",
+  "spell.gunweaversarmament.attach_fragile.guide": "利き手に持っている銃に魔力を込めて脆弱性を付与する魔力を固めた特殊弾を射撃する。特殊弾はマナで構成されるため、銃弾を消費しない。モブに命中時、一定時間命中した箇所を銃弾に対して脆弱な状態にする。脆弱箇所は同時に二つ以上存在できず、後から付与されたものに上書きされる。",
 
   "ui.gunweaversarmament.tooltip.free_ammo": "弾薬を消費しない",
   "ui.gunweaversarmament.tooltip.require_ammo": "弾薬を消費する",
@@ -78,6 +80,7 @@
   "ui.gunweaversarmament.tooltip.fire_count_limit": "最大発射数: %s",
   "ui.gunweaversarmament.tooltip.fire_count_limit.no_gun": "最大発射数: 基礎装弾数 × %s",
   "ui.gunweaversarmament.tooltip.chain_damage": "連鎖ダメージ: %s%%",
+  "ui.gunweaversarmament.tooltip.fragile_amplifier": "銃ダメージ増幅率: %s%%",
 
   "ui.gunweaversarmament.require_firearm": "%sを詠唱するには利き手に銃を持つ必要がある！",
   "ui.gunweaversarmament.failed_by_firerate": "%sは手持ちの銃の連射速度を無視して詠唱できない！",
@@ -106,5 +109,6 @@
   "subtitle.gunweaversarmament.sound.weaving_reload": "魔法でリロードされる",
   "subtitle.gunweaversarmament.sound.weaving_quick": "瞬時に紡ぐ",
   "subtitle.gunweaversarmament.sound.weaving_coin": "コインを弾く",
-  "subtitle.gunweaversarmament.sound.gunweavers_accel": "教本が魔力を帯びる"
+  "subtitle.gunweaversarmament.sound.gunweavers_accel": "教本が魔力を帯びる",
+  "subtitle.gunweaversarmament.sound.hit_fragile": "脆弱性を突く"
 }

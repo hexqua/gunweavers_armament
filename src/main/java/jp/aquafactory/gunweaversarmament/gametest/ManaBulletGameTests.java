@@ -17,7 +17,7 @@ import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.network.GunShotPayload;
 import jp.aquafactory.gunweaversarmament.registry.SpellRegistry;
-import jp.aquafactory.gunweaversarmament.spell.ManaBulletSpell;
+import jp.aquafactory.gunweaversarmament.spell.manabullet.ManaBulletSpell;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;

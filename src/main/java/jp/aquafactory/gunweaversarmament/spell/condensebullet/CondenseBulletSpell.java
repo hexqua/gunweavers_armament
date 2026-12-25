@@ -1,4 +1,4 @@
-package jp.aquafactory.gunweaversarmament.spell;
+package jp.aquafactory.gunweaversarmament.spell.condensebullet;
 
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
@@ -13,6 +13,7 @@ import jp.aquafactory.gunweaversarmament.compat.AssortieReserveAmmo;
 import jp.aquafactory.gunweaversarmament.registry.GunweavingSchoolRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SpellRegistry;
+import jp.aquafactory.gunweaversarmament.spell.AbstractGunweavingSpell;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -121,7 +122,7 @@ public final class CondenseBulletSpell extends AbstractGunweavingSpell {
     @Override
     public void onCast(Level level, int spellLevel, LivingEntity caster, CastSource source, MagicData magicData) {
         if (caster instanceof ServerPlayer player
-                && fireCondensedShot(player, magicData, getSpellPower(spellLevel, player))) {
+                && fireGun(player, magicData, shotOptions().free(), new CondenseBulletShot(getSpellPower(spellLevel, player)))) {
             super.onCast(level, spellLevel, caster, source, magicData);
         }
     }

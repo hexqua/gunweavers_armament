@@ -1,4 +1,4 @@
-package jp.aquafactory.gunweaversarmament.spell;
+package jp.aquafactory.gunweaversarmament.spell.quickbullet;
 
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
@@ -10,6 +10,8 @@ import io.redspace.ironsspellbooks.api.util.Utils;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.registry.GunweavingSchoolRegistry;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
+import jp.aquafactory.gunweaversarmament.spell.AbstractGunweavingSpell;
+import jp.aquafactory.gunweaversarmament.spell.GunweavingShotEffect;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -90,7 +92,8 @@ public final class QuickBulletSpell extends AbstractGunweavingSpell {
     public void onCast(Level level, int spellLevel, LivingEntity caster, CastSource source, MagicData magicData) {
         if (caster instanceof ServerPlayer player) {
             float damageMultiplier = damagePercent(spellLevel, player) / 100.0F;
-            if (fireGun(player, magicData, Ammunition.FREE, null, damageMultiplier)) {
+            if (fireGun(player, magicData, shotOptions().free().withDamageAndRecoil(damageMultiplier, 1),
+                    GunweavingShotEffect.NONE)) {
                 super.onCast(level, spellLevel, caster, source, magicData);
             }
         }
