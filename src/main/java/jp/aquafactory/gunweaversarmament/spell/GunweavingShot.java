@@ -3,7 +3,6 @@ package jp.aquafactory.gunweaversarmament.spell;
 import io.redspace.irons_artifice.api.AmmoEvent;
 import io.redspace.irons_artifice.api.GunAboutToShootEvent;
 import io.redspace.irons_artifice.api.GunShootEvent;
-import io.redspace.irons_artifice.data.ComponentType;
 import io.redspace.irons_artifice.data.ShotComponents;
 import io.redspace.irons_artifice.data.ValueModifier;
 import io.redspace.irons_artifice.gun.ShotProfile;
@@ -16,7 +15,6 @@ import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.network.GunShotPayload;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,8 +31,6 @@ import software.bernie.geckolib.animatable.GeoItem;
 
 @EventBusSubscriber(modid = GunweaversArmament.MODID)
 public final class GunweavingShot {
-    private static final ComponentType<Boolean> SPELL_SHOT = new ComponentType<>(
-            ResourceLocation.fromNamespaceAndPath(GunweaversArmament.MODID, "spell_shot"), () -> false);
     private static final ThreadLocal<GunweavingShot> ACTIVE = new ThreadLocal<>();
 
     private final ServerPlayer shooter;
@@ -117,7 +113,6 @@ public final class GunweavingShot {
         if (shot != null && shot.profile == null && shot.shooter == event.getEntity()
                 && shot.gun == profile.itemStack()) {
             shot.profile = profile;
-            profile.components().set(SPELL_SHOT, true);
             if (shot.options.freeAmmo()) {
                 // Assortie が予備弾を選ぶ LOWEST より先に必要弾数をゼロにする。
                 event.setAmmoToConsume(0);
@@ -192,10 +187,6 @@ public final class GunweavingShot {
     public static @Nullable Float overrideSpread(Entity shooter, ShotProfile profile) {
         var shot = findShot(shooter, profile);
         return shot == null ? null : shot.effect.spread(shooter, profile);
-    }
-
-    public static boolean isSpellProjectile(ShotProfile profile) {
-        return profile.peek(SPELL_SHOT);
     }
 
     public static boolean isSpellShot(ServerPlayer player, ShotProfile profile) {

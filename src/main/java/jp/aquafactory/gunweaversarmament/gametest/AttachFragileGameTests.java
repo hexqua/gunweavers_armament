@@ -1,5 +1,7 @@
 package jp.aquafactory.gunweaversarmament.gametest;
 
+import com.ironsspellbullet.component.SpellChamberData;
+import com.ironsspellbullet.event.GunplayEvents;
 import com.mojang.authlib.GameProfile;
 import io.netty.buffer.Unpooled;
 import io.redspace.irons_artifice.advancement.ShotRecord;
@@ -34,6 +36,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -131,10 +134,13 @@ public final class AttachFragileGameTests {
                 target.yBodyRot = 180;
                 checkDamage(helper, normal, target, front, 0, 2);
                 checkDamage(helper, normal, target, front.reverse(), 0, boosted);
-                checkDamage(helper, mark, target, front.reverse(), 0, 2);
+                checkDamage(helper, mark, target, front.reverse(), 0, boosted);
                 strike(helper, mark, target, front, 0);
                 checkDamage(helper, normal, target, front.reverse(), 0, 2);
                 checkDamage(helper, normal, target, front, 0, boosted);
+                if (ModList.get().isLoaded("irons_spell_bullet")) {
+                    SpellbulletTests.checkMagicRound(helper, normal, target, front);
+                }
             });
         });
         helper.succeed();
@@ -278,6 +284,15 @@ public final class AttachFragileGameTests {
                 .subtract(direction.normalize().scale(target.getBbWidth() / 2 + 0.25));
         shot.setPos(impact.subtract(direction));
         shot.hit(new EntityHitResult(target, impact));
+    }
+
+    private static final class SpellbulletTests {
+        static void checkMagicRound(GameTestHelper helper, Bullet bullet, LivingEntity target, Vec3 direction) {
+            var heal = io.redspace.ironsspellbooks.api.registry.SpellRegistry.HEAL_SPELL.get();
+            bullet.getProfile().components().set(GunplayEvents.SHOT_SPELL,
+                    new SpellChamberData.SpellSlotEntry(heal.getSpellResource().toString(), 1));
+            checkDamage(helper, bullet, target, direction, 0, 0);
+        }
     }
 
     private static final class TestBullet extends Bullet {

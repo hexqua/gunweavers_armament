@@ -7,7 +7,6 @@ import io.redspace.irons_artifice.entity.Bullet;
 import jp.aquafactory.gunweaversarmament.GunweaversArmament;
 import jp.aquafactory.gunweaversarmament.network.FragileSpotPayload;
 import jp.aquafactory.gunweaversarmament.registry.SoundRegistry;
-import jp.aquafactory.gunweaversarmament.spell.GunweavingShot;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -83,8 +82,7 @@ public final class FragileSpotHandler {
         // 貫通・跳弾では同じ弾が次の衝突に進む。直前の結果を持ち越さない。
         bullet.removeData(HIT);
         if (!event.isCanceled() && event.getRayTraceResult() instanceof EntityHitResult hit
-                && hit.getEntity() instanceof LivingEntity target && active(target) != null
-                && !GunweavingShot.isSpellProjectile(bullet.getProfile())) {
+                && hit.getEntity() instanceof LivingEntity target && active(target) != null) {
             Vec3 point = FragileSpot.contact(target, hit.getLocation(), bullet.getDeltaMovement());
             bullet.setData(HIT, new DirectHit(target.getId(), bullet.level().getGameTime(), point, null));
         }
